@@ -68,7 +68,7 @@ h3{font-size:1.05rem}
 .steps span.on{background:var(--brand)}
 .status{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.92rem;margin-bottom:14px;min-height:1.6em;flex-wrap:wrap}
 .countdown-pill{background:#1c2235;border:1px solid #3c476b;color:#fde68a;padding:4px 10px;border-radius:999px;font-weight:800;font-variant-numeric:tabular-nums}
-.pad, button.pad{width:100%;min-height:280px;border:2px solid var(--line);border-radius:18px;background:var(--stage);color:#f8fafc;font-size:1.45rem;font-weight:800;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;transition:background .12s ease,border-color .12s ease}
+.pad, button.pad{width:100%;min-height:280px;border:2px solid var(--line);border-radius:18px;background:var(--stage);color:#f8fafc;font-size:1.45rem;font-weight:800;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;transition:background .12s ease,border-color .12s ease}
 .pad .live-ms{font-size:2.4rem;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;letter-spacing:.03em}
 .pad.wait, button.pad.wait, button.pad.wait:hover{background:#b91c1c;border-color:#ef4444;color:#fef2f2}
 .pad.go, button.pad.go, button.pad.go:hover{background:#15803d;border-color:#22c55e;color:#f0fdf4}
@@ -80,7 +80,7 @@ h3{font-size:1.05rem}
 .shape-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .word{font-size:clamp(3rem,16vw,4.6rem);font-weight:900}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.answers button{min-height:62px;font-size:1.05rem;touch-action:none;background:#181d2c;color:#eef2ff}
+.answers button{min-height:62px;font-size:1.05rem;touch-action:manipulation;background:#181d2c;color:#eef2ff}
 .answers button:hover:not(:disabled){background:#22293e}
 .digits{font-size:clamp(1.8rem,9vw,3.6rem);font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 input.num, input.txt{width:100%;margin-top:10px;padding:12px 14px;font-size:1.05rem;border:2px solid var(--line);border-radius:12px;background:#0e121c;color:var(--ink)}
@@ -175,19 +175,16 @@ dt{color:var(--muted)} dd{font-weight:700;text-align:end}
 "use strict";
 (function(){
 
-/* ========== إعدادات الإدارة والنظام والدفع و Firebase ========== */
 const DEFAULT_ADMIN_PIN = "ADMIN-2026";
 const MAX_RT_MS = 2000;
 const DARK_ACCENTS = ["#6366f1", "#0d9488", "#c27803", "#7e22ce", "#2563eb"];
 
-// عدّل هذه الروابط والرقم حسب حساباتك الفعلية
 const PAYMENT_CFG = {
-  globalUrl: "https://gumroad.com", // ضع رابط منتجك على Gumroad أو Lemon Squeezy
-  cliqWhatsapp: "962790000000", // ضع رقم الواتساب بصيغة دولية بدون + لاستقبال إشعار CliQ
+  globalUrl: "https://gumroad.com",
+  cliqWhatsapp: "962790000000",
   cliqAlias: "FOCUSPULSEJO"
 };
 
-// إعدادات مشروع Firebase المجاني (Spark Plan) المربوطة بتطبيقك
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBwMIcJluqrVlLM0G4-0VKTu32qTSsVh9o",
   authDomain: "focus-pulse-app.firebaseapp.com",
@@ -285,7 +282,6 @@ async function syncUserCloud(user){
   } catch(e){}
 }
 
-/* ========== النصوص / Strings ========== */
 const STR = {
 ar:{
   brand:"Focus Test & IQ — نبض التركيز", other:"English",
@@ -754,7 +750,6 @@ en:{
   colors:{red:"Red",blue:"Blue",green:"Green",yellow:"Yellow"}
 }};
 
-/* ========== مخزن البيانات ========== */
 const getJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } };
 const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
@@ -848,7 +843,6 @@ function saveLog(entry){
   if (currentUser) syncUserCloud(currentUser);
 }
 
-/* ========== بنك أسئلة IQ المتنوع والصعب (24 سؤالاً — 15 سؤالاً لكل جلسة بحد أقصى 150) ========== */
 const IQ_BANK = [
   { cat:"Pattern", qAr:"ما الرقم التالي في المتسلسلة: 2، 6، 12، 20، 30، ؟", qEn:"Next in sequence: 2, 6, 12, 20, 30, ?", opts:["36","40","42","48"], ans:2, whyAr:"الفرق يتزايد بمقدار 2 كل مرة (+4، +6، +8، +10، ثم +12 → 30 + 12 = 42).", whyEn:"Differences increase by +2 each step (+4, +6, +8, +10, +12 → 30 + 12 = 42)." },
   { cat:"Pattern", qAr:"ما العدد المفقود: 1، 1، 2، 3، 5، 8، 13، ؟", qEn:"Missing number: 1, 1, 2, 3, 5, 8, 13, ?", opts:["18","20","21","24"], ans:2, whyAr:"كل حد يساوي مجموع الحدين السابقين له (8 + 13 = 21).", whyEn:"Each term equals the sum of the two preceding terms (8 + 13 = 21)." },
@@ -895,7 +889,6 @@ function pickIqSession15(){
   return shuffled.slice(0, 15);
 }
 
-/* ========== عناصر الواجهة والملاحة ========== */
 const app = document.getElementById("app");
 const mainNav = document.getElementById("mainNav");
 const brandEl = document.getElementById("brand");
@@ -1048,11 +1041,13 @@ function renderPermissibleAdCard(){
     a.textContent = `${cfg.adBtn || t("adVisit")} ↗`;
     box.append(a);
   }
-  box.append(el("p", "muted small", t("adminAdRuleNote"), { style:"margin-top:10px;font-size:.78rem" }));
+  const note = el("p", "muted small", t("adminAdRuleNote"));
+  note.style.marginTop = "10px";
+  note.style.fontSize = ".78rem";
+  box.append(note);
   return box;
 }
 
-/* ========== صفحة تسجيل الدخول والحساب ========== */
 function renderAuthPage(){
   const card = el("section", "card");
   card.append(el("h1", "", t("authTitle")), el("p", "muted", t("authSub")));
@@ -1102,7 +1097,7 @@ function renderAuthPage(){
         await syncUserCloud(res.user);
         await finishLogin(res.user.email || em);
         return;
-      } catch(e){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+      } catch(e){ msg.className = "feedback bad"; msg.textContent = `${t("authErr")} (${e.code || ""})`; return; }
     }
     await finishLogin(em);
   };
@@ -1116,7 +1111,7 @@ function renderAuthPage(){
         await syncUserCloud(res.user);
         await finishLogin(res.user.email || em);
         return;
-      } catch(e){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+      } catch(e){ msg.className = "feedback bad"; msg.textContent = `${t("authErr")} (${e.code || ""})`; return; }
     }
     await finishLogin(em);
   };
@@ -1129,7 +1124,7 @@ function renderAuthPage(){
         await syncUserCloud(res.user);
         await finishLogin(res.user.email || "Google User");
         return;
-      } catch(e){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+      } catch(e){ msg.className = "feedback bad"; msg.textContent = `${t("authErr")} (${e.code || ""})`; return; }
     }
     await finishLogin("demo.google@focuspulse.app");
   };
@@ -1138,7 +1133,6 @@ function renderAuthPage(){
   app.replaceChildren(card);
 }
 
-/* ========== الصفحة الرئيسية ========== */
 function renderHome(){
   const cfg = getCfg();
   const hero = el("section", "card hero");
@@ -1165,7 +1159,9 @@ function renderHome(){
   freeSec.append(ulFree);
 
   const proSec = el("section", "card");
-  proSec.append(el("span", "badge pro", "PRO — 30 DAYS"), el("h2", "", t("proSecTitle"), { style:"margin-top:8px" }), el("p", "muted", t("proSecSub")));
+  const proTitle = el("h2", "", t("proSecTitle"));
+  proTitle.style.marginTop = "8px";
+  proSec.append(el("span", "badge pro", "PRO — 30 DAYS"), proTitle, el("p", "muted", t("proSecSub")));
   const ulPro = document.createElement("ul");
   ulPro.style.cssText = "padding-inline-start:20px;margin-top:10px;display:grid;gap:6px";
   [t("proF1"), t("proF2"), t("proF3"), t("proF4")].forEach(line => { const li = document.createElement("li"); li.textContent = line; ulPro.appendChild(li); });
@@ -1180,10 +1176,11 @@ function renderHome(){
   app.replaceChildren(frag);
 }
 
-/* ========== صفحة معاني النتائج و IQ ========== */
 function renderGuidePage(){
   const c1 = el("section", "card");
-  c1.append(el("h1", "", t("guideTitle")), el("p", "muted", t("guideSub")), el("h2", "", t("guideFocusTitle"), { style:"margin-top:18px" }));
+  const gTitle = el("h2", "", t("guideFocusTitle"));
+  gTitle.style.marginTop = "18px";
+  c1.append(el("h1", "", t("guideTitle")), el("p", "muted", t("guideSub")), gTitle);
   const ulF = document.createElement("ul");
   ulF.style.cssText = "padding-inline-start:20px;display:grid;gap:8px";
   [t("gf90"), t("gf70"), t("gf50"), t("gfLow")].forEach(x => { const li = document.createElement("li"); li.textContent = x; ulF.appendChild(li); });
@@ -1199,7 +1196,6 @@ function renderGuidePage(){
   app.replaceChildren(c1, c2);
 }
 
-/* ========== الاختبار الرباعي الأساسي ========== */
 const STEP_META = [
   { name: "n1", help: "h1" },
   { name: "n2", help: "h2" },
@@ -1266,43 +1262,57 @@ function renderTest(){
     const eLbl = el("span", "", t("early_n", { a: res.early }));
     card.querySelector(".status").replaceChildren(tLbl, eLbl);
 
-    const pad = el("button", "pad", t("tapStart"));
+    const pad = el("button", "pad", "");
     pad.type = "button";
+    const statusLine = el("span", "", t("tapStart"));
     const liveMs = el("span", "live-ms", "");
-    pad.appendChild(liveMs);
+    pad.append(statusLine, liveMs);
     const fb = el("p", "feedback");
 
-    function clearTimers(){ clearTimeout(timer); timer = null; }
+    function clearTimers(){
+      if (timer){ clearTimeout(timer); timer = null; }
+    }
+
     function armWait(){
       clearTimers();
       state = "wait";
       pad.className = "pad wait";
-      pad.firstChild.textContent = t("waitG");
+      statusLine.textContent = t("waitG");
       liveMs.textContent = "";
       fb.textContent = "";
       const delay = 1100 + Math.random() * 1900;
       timer = setTimeout(() => {
+        if (state !== "wait") return;
         state = "go";
         pad.className = "pad go";
-        pad.firstChild.textContent = t("goNow");
+        statusLine.textContent = t("goNow");
         startT = performance.now();
         timer = setTimeout(() => {
           if (state !== "go") return;
           state = "done";
           res.rt.push(MAX_RT_MS);
           pad.className = "pad timeout";
-          pad.firstChild.textContent = t("timeoutDone");
+          statusLine.textContent = t("timeoutDone");
           liveMs.textContent = MAX_RT_MS + " ms";
           fb.className = "feedback bad";
           fb.textContent = t("timeoutMsg");
-          if (trial < TRIALS){ trial++; tLbl.textContent = t("trial", { a: trial, b: TRIALS }); }
-          else nextBtn.disabled = false;
+          if (trial < TRIALS){
+            trial++;
+            tLbl.textContent = t("trial", { a: trial, b: TRIALS });
+          } else {
+            nextBtn.disabled = false;
+          }
         }, MAX_RT_MS);
       }, delay);
     }
 
-    pad.addEventListener("pointerdown", e => {
-      e.preventDefault();
+    let lastFire = 0;
+    function onPress(e){
+      if (e && e.cancelable) e.preventDefault();
+      const now = performance.now();
+      if (now - lastFire < 80) return;
+      lastFire = now;
+
       if (state === "idle"){ armWait(); return; }
       if (state === "wait"){
         clearTimers();
@@ -1310,7 +1320,7 @@ function renderTest(){
         eLbl.textContent = t("early_n", { a: res.early });
         state = "early";
         pad.className = "pad early";
-        pad.firstChild.textContent = t("tooSoon");
+        statusLine.textContent = t("tooSoon");
         liveMs.textContent = "";
         return;
       }
@@ -1321,19 +1331,33 @@ function renderTest(){
         res.rt.push(elapsed);
         state = "done";
         pad.className = "pad";
-        pad.firstChild.textContent = t("msDone", { a: elapsed });
+        statusLine.textContent = t("msDone", { a: elapsed });
         liveMs.textContent = elapsed + " ms";
         fb.className = "feedback ok";
         fb.textContent = t("msNext", { a: elapsed });
-        if (trial < TRIALS){ trial++; tLbl.textContent = t("trial", { a: trial, b: TRIALS }); }
-        else nextBtn.disabled = false;
+        if (trial < TRIALS){
+          trial++;
+          tLbl.textContent = t("trial", { a: trial, b: TRIALS });
+        } else {
+          nextBtn.disabled = false;
+        }
+        return;
       }
-    });
+      if (state === "done" && nextBtn.disabled){
+        armWait();
+      }
+    }
+
+    pad.addEventListener("pointerdown", onPress, { passive: false });
+    pad.addEventListener("click", onPress);
 
     nextBtn = el("button", "primary block", t("next"));
     nextBtn.disabled = true;
-    nextBtn.onclick = () => { stepIdx++; startStep(); };
-    onAway = () => { clearTimers(); state = "idle"; pad.className = "pad"; pad.firstChild.textContent = t("tapStart"); liveMs.textContent = ""; fb.textContent = ""; };
+    nextBtn.onclick = () => { clearTimers(); stepIdx++; startStep(); };
+    onAway = () => {
+      clearTimers(); state = "idle"; pad.className = "pad";
+      statusLine.textContent = t("tapStart"); liveMs.textContent = ""; fb.textContent = "";
+    };
     stopFn = clearTimers;
     card.append(pad, fb, nextBtn);
     app.replaceChildren(card);
@@ -1505,7 +1529,8 @@ function renderTest(){
     const tmLbl = el("span", "countdown-pill", t("secLeft", { a: left.toFixed(1) }));
     card.querySelector(".status").replaceChildren(rLbl, tmLbl);
 
-    const prompt = el("p", "muted center", t("find"), { style:"margin-bottom:10px" });
+    const prompt = el("p", "muted center", t("find"));
+    prompt.style.marginBottom = "10px";
     const grid = el("div", "hunt");
     const fb = el("p", "feedback");
 
@@ -1623,7 +1648,9 @@ function renderTest(){
       s: total, r: Math.round(avgRt), a: acc,
       d: res.spanMax, h: avgHt.toFixed(2)
     });
-    const copyBox = el("p", "notice small", "", { style:"display:none;user-select:all" });
+    const copyBox = el("p", "notice small", "");
+    copyBox.style.display = "none";
+    copyBox.style.userSelect = "all";
     const row = el("div", "row");
     const copyBtn = el("button", "primary", t("copy"));
     copyBtn.onclick = async () => {
@@ -1641,7 +1668,6 @@ function renderTest(){
   startStep();
 }
 
-/* ========== ساحة تدريب سرعة رد الفعل ========== */
 function renderTrain(){
   const cfg = getCfg();
   const usage = getDailyUsage();
@@ -1658,7 +1684,8 @@ function renderTrain(){
   const card = el("section", "card");
   card.append(el("h1", "", t("trainTitle")), el("p", "muted", t("trainSub")));
 
-  const modeRow = el("div", "row", { style:"align-items:center" });
+  const modeRow = el("div", "row");
+  modeRow.style.alignItems = "center";
   modeRow.append(el("label", "small", t("modeLbl")));
   const sel = document.createElement("select");
   sel.style.cssText = "padding:8px 12px;border-radius:10px;background:#10141f;border:1px solid var(--line)";
@@ -1682,31 +1709,33 @@ function renderTrain(){
   const eLbl = el("span", "", t("early_n", { a: early }));
   st.append(rLbl, eLbl);
 
-  const pad = el("button", "pad", t("tapStart")); pad.type = "button";
+  const pad = el("button", "pad", ""); pad.type = "button";
+  const statusLine = el("span", "", t("tapStart"));
   const liveMs = el("span", "live-ms", "");
-  pad.appendChild(liveMs);
+  pad.append(statusLine, liveMs);
   const fb = el("p", "feedback");
 
-  function clr(){ clearTimeout(timer); timer = null; }
+  function clr(){ if (timer){ clearTimeout(timer); timer = null; } }
   function arm(){
     clr();
     state = "wait";
     pad.className = "pad wait";
-    pad.firstChild.textContent = t("waitG");
+    statusLine.textContent = t("waitG");
     liveMs.textContent = "";
     const minD = sel.value === "var" ? 650 : 1050;
     const spanD = sel.value === "var" ? 1300 : 1850;
     timer = setTimeout(() => {
+      if (state !== "wait") return;
       state = "go";
       pad.className = "pad go";
-      pad.firstChild.textContent = t("goNow");
+      statusLine.textContent = t("goNow");
       t0 = performance.now();
       timer = setTimeout(() => {
         if (state !== "go") return;
         list.push(MAX_RT_MS);
         state = "done";
         pad.className = "pad timeout";
-        pad.firstChild.textContent = t("timeoutDone");
+        statusLine.textContent = t("timeoutDone");
         liveMs.textContent = MAX_RT_MS + " ms";
         stepDone();
       }, MAX_RT_MS);
@@ -1728,13 +1757,18 @@ function renderTrain(){
       rLbl.textContent = t("trial", { a: rIdx, b: TOTAL });
       eLbl.textContent = t("early_n", { a: early });
       pad.className = "pad";
-      pad.firstChild.textContent = t("tapStart");
+      statusLine.textContent = t("tapStart");
       renderStatsBox();
     }
   }
 
-  pad.addEventListener("pointerdown", e => {
-    e.preventDefault();
+  let lastFire = 0;
+  function onTrainPress(e){
+    if (e && e.cancelable) e.preventDefault();
+    const now = performance.now();
+    if (now - lastFire < 80) return;
+    lastFire = now;
+
     if (state === "idle"){ arm(); return; }
     if (state === "wait"){
       clr();
@@ -1742,7 +1776,7 @@ function renderTrain(){
       eLbl.textContent = t("early_n", { a: early });
       state = "early";
       pad.className = "pad early";
-      pad.firstChild.textContent = t("tooSoon");
+      statusLine.textContent = t("tooSoon");
       liveMs.textContent = "";
       return;
     }
@@ -1753,14 +1787,17 @@ function renderTrain(){
       list.push(ms);
       state = "done";
       pad.className = "pad";
-      pad.firstChild.textContent = t("msDone", { a: ms });
+      statusLine.textContent = t("msDone", { a: ms });
       liveMs.textContent = ms + " ms";
       stepDone();
     }
-  });
+  }
+
+  pad.addEventListener("pointerdown", onTrainPress, { passive: false });
+  pad.addEventListener("click", onTrainPress);
 
   stopFn = clr;
-  onAway = () => { clr(); state = "idle"; pad.className = "pad"; pad.firstChild.textContent = t("tapStart"); liveMs.textContent = ""; };
+  onAway = () => { clr(); state = "idle"; pad.className = "pad"; statusLine.textContent = t("tapStart"); liveMs.textContent = ""; };
 
   const statsCard = el("section", "card");
   function renderStatsBox(){
@@ -1824,7 +1861,6 @@ function renderTrain(){
   app.replaceChildren(card, statsCard);
 }
 
-/* ========== اختبار IQ (15 سؤالاً — بحد أقصى 150) ========== */
 function renderIqPage(){
   const cfg = getCfg();
   if (!cfg.iqEnabled){
@@ -1835,7 +1871,9 @@ function renderIqPage(){
   }
   if (!isPro()){
     const c = el("section", "card center");
-    c.append(el("span", "badge pro", "PRO"), el("h2", "", t("iqLockedTitle"), { style:"margin-top:8px" }), el("p", "muted", t("iqLockedText")));
+    const lTitle = el("h2", "", t("iqLockedTitle"));
+    lTitle.style.marginTop = "8px";
+    c.append(el("span", "badge pro", "PRO"), lTitle, el("p", "muted", t("iqLockedText")));
     const b = el("button", "gold block", t("goProPage")); b.onclick = () => go("events");
     c.append(b);
     app.replaceChildren(c);
@@ -1869,7 +1907,8 @@ function renderIqPage(){
     b1.append(el("span", "muted small", t("iqEstLabel")), el("div", "iq-num", `${estIq} / 150`));
 
     const b2 = el("div", "stat-box");
-    b2.append(el("span", "muted small", t("iqRatingLabel")), el("div", "num-big", rating, { style:"font-size:1.05rem" }));
+    const rBig = el("div", "num-big", rating); rBig.style.fontSize = "1.05rem";
+    b2.append(el("span", "muted small", t("iqRatingLabel")), rBig);
 
     const b3 = el("div", "stat-box");
     b3.append(el("span", "muted small", t("iqCorrectLabel")), el("div", "num-big", `${st.correct} / ${st.qs.length}`));
@@ -1889,12 +1928,12 @@ function renderIqPage(){
 
   const q = st.qs[st.idx];
   const qStart = performance.now();
-  card.append(
-    el("h1", "", t("iqTitle")),
-    el("p", "muted small", t("iqSub")),
-    el("div", "status", "", { style:"margin-top:12px" }).appendChild(el("span", "badge", t("iqQNum", { a: st.idx + 1, b: st.qs.length }))),
-    el("h2", "", lang === "ar" ? q.qAr : q.qEn, { style:"margin-top:8px" })
-  );
+  const stBar = el("div", "status");
+  stBar.style.marginTop = "12px";
+  stBar.appendChild(el("span", "badge", t("iqQNum", { a: st.idx + 1, b: st.qs.length })));
+  const qHeading = el("h2", "", lang === "ar" ? q.qAr : q.qEn);
+  qHeading.style.marginTop = "8px";
+  card.append(el("h1", "", t("iqTitle")), el("p", "muted small", t("iqSub")), stBar, qHeading);
 
   const ansGrid = el("div", "answers");
   const explainBox = el("div", "explain-box");
@@ -1920,11 +1959,13 @@ function renderIqPage(){
 
       explainBox.hidden = false;
       explainBox.innerHTML = "";
+      const whyP = el("p", "muted small", `${t("iqWhy")} ${lang === "ar" ? q.whyAr : q.whyEn}`);
+      whyP.style.marginTop = "6px";
       explainBox.append(
         el("p", isRight ? "ok" : "bad", isRight ? t("correct") : t("wrong")),
         el("p", "small", t("iqYourAns", { a: q.opts[i] })),
         el("p", "small", t("iqRightAns", { a: q.opts[q.ans] })),
-        el("p", "muted small", `${t("iqWhy")} ${lang === "ar" ? q.whyAr : q.whyEn}`, { style:"margin-top:6px" })
+        whyP
       );
 
       const nextBtn = el("button", "primary block", st.idx + 1 < st.qs.length ? t("iqNextQ") : t("iqShowFinal"));
@@ -1943,7 +1984,6 @@ function renderIqPage(){
   app.replaceChildren(card);
 }
 
-/* ========== الفعاليات وبريميوم وتحديات بريميوم الـ 4 ========== */
 function renderEventsPage(){
   const cfg = getCfg();
   const card = el("section", "card");
@@ -1989,9 +2029,11 @@ function renderEventsPage(){
 
   const payCard = el("section", "card");
   if (isPro()){
+    const actTitle = el("h2", "", t("proActiveTitle"));
+    actTitle.style.marginTop = "8px";
     payCard.append(
       el("span", "badge pro", "PRO ACTIVE"),
-      el("h2", "", t("proActiveTitle"), { style:"margin-top:8px" }),
+      actTitle,
       el("p", "muted", t("proActiveText", { d: new Date(getProExp()).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US") }))
     );
   } else {
@@ -2032,7 +2074,6 @@ function renderEventsPage(){
   app.replaceChildren(card, labCard, payCard);
 }
 
-/* ========== تحديات بريميوم الـ 4 ========== */
 function buildProRating(score100){
   if (score100 >= 88) return t("ratePro");
   if (score100 >= 72) return t("rateGood");
@@ -2298,7 +2339,6 @@ function renderProLabGame(){
     return;
   }
 
-  // p4: مطابقة الرموز المزدوجة بمؤقت لكل مرحلة
   card.append(el("h1", "", t("p4T")), el("p", "muted", t("p4H")));
   const STAGES = 4, stageSec = Number(getCfg().pairSec) || 10;
   let stageIdx = 0, okStages = 0, left = stageSec, iv = null, firstIdx = null, locked = false;
@@ -2387,7 +2427,6 @@ function renderProLabGame(){
   buildStage();
 }
 
-/* ========== لوحة تحكم المدير المتقدمة ========== */
 let adminUnlocked = false;
 function renderAdminPage(){
   if (!adminUnlocked){
@@ -2445,7 +2484,9 @@ function renderAdminPage(){
   }
   genBtn.onclick = () => { genNewCode(); refreshCodes(); };
   refreshCodes();
-  codeBox.append(genBtn, el("p", "muted small", t("adminCodes"), { style:"margin-top:10px" }), listEl);
+  const codesLbl = el("p", "muted small", t("adminCodes"));
+  codesLbl.style.marginTop = "10px";
+  codeBox.append(genBtn, codesLbl, listEl);
   c.appendChild(codeBox);
 
   const subBox = el("div", "section");
@@ -2493,14 +2534,12 @@ function renderAdminPage(){
     alert(t("adminDone"));
   };
 
-  subBox.append(
-    el("p", "muted small", t("adminLimLbl"), { style:"margin-top:12px" }), limRow,
-    el("p", "muted small", t("adminTimersLbl"), { style:"margin-top:12px" }), tmRow,
-    el("p", "muted small", t("adminIqPoolInfo", { a: getUsedIqIds().length, b: IQ_BANK.length }), { style:"margin-top:10px" }),
-    iqRow,
-    el("p", "muted small", t("adminEventsCtrl"), { style:"margin-top:12px" }), evRow,
-    saveParamsBtn
-  );
+  const l1 = el("p", "muted small", t("adminLimLbl")); l1.style.marginTop = "12px";
+  const l2 = el("p", "muted small", t("adminTimersLbl")); l2.style.marginTop = "12px";
+  const l3 = el("p", "muted small", t("adminIqPoolInfo", { a: getUsedIqIds().length, b: IQ_BANK.length })); l3.style.marginTop = "10px";
+  const l4 = el("p", "muted small", t("adminEventsCtrl")); l4.style.marginTop = "12px";
+
+  subBox.append(l1, limRow, l2, tmRow, l3, iqRow, l4, evRow, saveParamsBtn);
   c.appendChild(subBox);
 
   const adBox = el("div", "section");
@@ -2520,7 +2559,8 @@ function renderAdminPage(){
     saveCfg(cfg);
     alert(t("adminDone"));
   };
-  adBox.append(adTog, adTInp, adBInp, adUInp, adBtnInp, adSave, el("p", "muted small", t("adminAdRuleNote"), { style:"margin-top:8px" }));
+  const adNote = el("p", "muted small", t("adminAdRuleNote")); adNote.style.marginTop = "8px";
+  adBox.append(adTog, adTInp, adBInp, adUInp, adBtnInp, adSave, adNote);
   c.appendChild(adBox);
 
   const pinBox = el("div", "section");
@@ -2541,7 +2581,6 @@ function renderAdminPage(){
   app.replaceChildren(c);
 }
 
-/* ========== الموجه الرئيسي ========== */
 function renderView(){
   if (view === "home") renderHome();
   else if (view === "test") renderTest();
