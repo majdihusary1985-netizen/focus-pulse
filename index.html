@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>Focus Test and Games and IQ Test — نبض التركيز</title>
-<meta name="description" content="Focus Test and Games and IQ Test — منصة مجانية لاختبار التركيز، الألعاب الذهنية، سرعة رد الفعل، واختبار معدل الذكاء IQ مع حفظ الإحصائيات.">
-<meta name="keywords" content="focus test, brain games, IQ test, reaction time test, اختبار التركيز, ألعاب ذهنية, اختبار الذكاء, اختبار رد الفعل">
+<title>Focus & IQ Test — فوكاس و IQ تيست</title>
+<meta name="description" content="Focus & IQ Test — فوكاس و IQ تيست: منصة مجانية لاختبار التركيز، الألعاب الذهنية، سرعة رد الفعل، واختبار معدل الذكاء IQ مع حفظ الإحصائيات.">
+<meta name="keywords" content="focus iq test, focus test, brain games, IQ test, reaction time test, فوكاس و IQ تيست, اختبار التركيز, ألعاب ذهنية, اختبار الذكاء, اختبار رد الفعل">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="Focus Test and Games and IQ Test — نبض التركيز">
+<meta property="og:title" content="Focus & IQ Test — فوكاس و IQ تيست">
 <meta property="og:description" content="اختبر تركيزك وسرعة استجابتك ومعدل ذكائك IQ واحفظ إحصائياتك.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235b5ce6'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2310131e'/%3E%3C/svg%3E">
@@ -127,7 +127,7 @@ dt{color:var(--muted)} dd{font-weight:700;text-align:end}
 <body>
 <div class="wrap">
   <header>
-    <div class="logo" id="logoBtn" title="Focus Test and Games and IQ Test"><i aria-hidden="true"></i><span id="brand"></span></div>
+    <div class="logo" id="logoBtn" title="Focus & IQ Test — فوكاس و IQ تيست"><i aria-hidden="true"></i><span id="brand"></span></div>
     <div class="hdr-actions">
       <span class="badge free" id="planBadge"></span>
       <button type="button" id="authBtn" class="small"></button>
@@ -182,7 +182,7 @@ const DARK_ACCENTS = ["#6366f1", "#0d9488", "#c27803", "#7e22ce", "#2563eb"];
 const PAYMENT_CFG = {
   globalUrl: "https://gumroad.com",
   cliqWhatsapp: "962790000000",
-  cliqAlias: "FOCUSPULSEJO"
+  cliqAlias: "FOCUSIQTEST"
 };
 
 const FIREBASE_CONFIG = {
@@ -284,11 +284,11 @@ async function syncUserCloud(user){
 
 const STR = {
 ar:{
-  brand:"Focus Test & IQ — نبض التركيز", other:"English",
+  brand:"فوكاس و IQ تيست", other:"English",
   navHome:"الرئيسية", navTest:"الاختبار", navTrain:"تدريب السرعة", navIq:"اختبار IQ", navResultsGuide:"معاني النتائج و IQ", navEvents:"الفعاليات وبريميوم", navAdmin:"لوحة الإدارة",
-  loginBtn:"حسابي / دخول", logoutBtn:"خروج ({u})",
+  loginBtn:"فوكس آي كيو", logoutBtn:"فوكس آي كيو",
   planFree:"الخطة المجانية", planPro:"بريميوم — باقي {d} يوم",
-  heroTitle:"اختبار التركيز والألعاب الذهنية ومعدل الذكاء IQ",
+  heroTitle:"فوكاس و IQ تيست — التركيز والألعاب الذهنية ومعدل الذكاء IQ",
   heroSub:"منصة مجانية لاختبار التركيز اللحظي، سرعة الاستجابة، التحديات الذهنية، واختبار IQ بحد أقصى علمي 150، مع حفظ الإحصائيات في حسابك.",
   heroCtaTest:"ابدأ الاختبار الرباعي",
   heroCtaTrain:"افتح تدريب السرعة",
@@ -351,7 +351,7 @@ ar:{
   w_herr:"عدد الضغطات الخاطئة في البحث البصري: {a}.",
   w_hslow:"متوسط عثورك على الهدف {a} ثانية.",
   copy:"انسخ الملخص", again:"العودة للرئيسية", copied:"تم النسخ ✓", manual:"حدد النص وانسخه:",
-  share:"نتيجتي في Focus Test & IQ: {s}/100\nرد الفعل: {r} ms\nستروب: {a}%\nأطول تسلسل: {d}\nالبحث البصري: {h} ثانية",
+  share:"نتيجتي في فوكاس و IQ تيست: {s}/100\nرد الفعل: {r} ms\nستروب: {a}%\nأطول تسلسل: {d}\nالبحث البصري: {h} ثانية",
 
   guideTitle:"دليل تفسير نسب التركيز ومقياس IQ (الحد الأقصى 150)",
   guideSub:"قراءة عملية وعلمية لنتائجك داخل المنصة لفهم مستوى انتباهك الذهني وتقدير ذكائك.",
@@ -369,14 +369,14 @@ ar:{
   giSub90:"أقل من 90 (مرحلة تطوير الأساس): يُنصح بقراءة المعطيات بهدوء وتفكيك الأنماط خطوة بخطوة.",
   guideSciNote:"تنويه علمي: مؤشر IQ في هذا الموقع تقدير معرفي تقريبي مبني على سرعة ودقة حل الأنماط والمنطق داخل الجلسة، ولا يغني عن الاختبارات النفسية والسريرية المعتمدة.",
 
-  authTitle:"تسجيل الدخول وإنشاء حساب لحفظ الإحصائيات",
+  authTitle:"فوكس آي كيو — تسجيل الدخول وإنشاء حساب لحفظ الإحصائيات",
   authSub:"سجّل بحسابك حتى لا تضيع إحصائياتك ونتائجك وتفعيل البريميوم عند الخروج أو فتح الموقع من جهاز آخر.",
   authEmailPh:"البريد الإلكتروني",
   authPassPh:"كلمة المرور (6 أحرف فأكثر)",
   authSignIn:"تسجيل الدخول",
   authSignUp:"إنشاء حساب جديد",
   authGoogle:"الدخول بحساب Google",
-  authSignedIn:"مسجّل الدخول باسم: {e}",
+  authSignedIn:"حسابك (فوكس آي كيو) متصل وجاهز لمزامنة النتائج.",
   authSignOut:"تسجيل الخروج",
   authLocalMode:"ملاحظة: في حال عدم ربط مفاتيح Firebase بعد، يتم حفظ الحساب محلياً على متصفحك، وبمجرد ربط Firebase يعمل عبر كل الأجهزة.",
   authErr:"تعذر إتمام العملية، تأكد من البريد وكلمة المرور أو إعدادات Firebase.",
@@ -501,7 +501,7 @@ ar:{
   adminPinSaved:"تم تغيير كود لوحة الإدارة بنجاح ✓",
   adminDone:"تم تنفيذ الأمر.",
 
-  footerCopy:"Focus Test and Games and IQ Test — نسخة مجانية بالكامل",
+  footerCopy:"Focus & IQ Test — فوكاس و IQ تيست",
   privacyBtn:"سياسة الخصوصية",
   termsBtn:"شروط الاستخدام",
   contactBtn:"التواصل",
@@ -517,11 +517,11 @@ ar:{
   colors:{red:"أحمر",blue:"أزرق",green:"أخضر",yellow:"أصفر"}
 },
 en:{
-  brand:"Focus Test & IQ", other:"العربية",
+  brand:"Focus & IQ Test", other:"العربية",
   navHome:"Home", navTest:"Test", navTrain:"Speed Lab", navIq:"IQ Test", navResultsGuide:"Score & IQ Guide", navEvents:"Events & Pro", navAdmin:"Admin",
-  loginBtn:"Account / Sign in", logoutBtn:"Sign out ({u})",
+  loginBtn:"Focus IQ", logoutBtn:"Focus IQ",
   planFree:"Free Plan", planPro:"Pro — {d}d left",
-  heroTitle:"Focus Test, Brain Games & IQ Test",
+  heroTitle:"Focus & IQ Test — Focus, Brain Games & IQ",
   heroSub:"Measure instant focus, reaction speed, cognitive games, and a 150-capped IQ test with account sync.",
   heroCtaTest:"Start 4-Part Test",
   heroCtaTrain:"Open Speed Lab",
@@ -584,7 +584,7 @@ en:{
   w_herr:"{a} misclick(s) in visual search.",
   w_hslow:"Mean search time was {a} s.",
   copy:"Copy summary", again:"Back to Home", copied:"Copied ✓", manual:"Select and copy:",
-  share:"My Focus Test & IQ score: {s}/100\nReaction: {r} ms\nStroop: {a}%\nSpan: {d}\nSearch: {h} s",
+  share:"My Focus & IQ Test score: {s}/100\nReaction: {r} ms\nStroop: {a}%\nSpan: {d}\nSearch: {h} s",
 
   guideTitle:"Focus Percentage & IQ Scale Guide (Max 150)",
   guideSub:"Practical interpretation of your focus score and estimated IQ within this platform.",
@@ -602,14 +602,14 @@ en:{
   giSub90:"Below 90 (Foundational): Read prompts calmly and break patterns down step by step.",
   guideSciNote:"Scientific note: The IQ index here is an in-session analytical estimate (capped at 150) and not a clinical or psychometric diagnosis.",
 
-  authTitle:"Sign In & Create Account to Save Stats",
+  authTitle:"Focus IQ — Sign In & Create Account to Save Stats",
   authSub:"Sign in so your stats, scores, and Pro code stay synced across sessions and devices.",
   authEmailPh:"Email address",
   authPassPh:"Password (6+ characters)",
   authSignIn:"Sign In",
   authSignUp:"Create Account",
   authGoogle:"Continue with Google",
-  authSignedIn:"Signed in as: {e}",
+  authSignedIn:"Focus IQ account connected and ready to sync results.",
   authSignOut:"Sign Out",
   authLocalMode:"Note: Without Firebase keys configured, account data saves locally in this browser; once Firebase is connected, it syncs across devices.",
   authErr:"Could not complete sign-in. Check credentials or Firebase settings.",
@@ -734,7 +734,7 @@ en:{
   adminPinSaved:"Admin PIN updated ✓",
   adminDone:"Action applied.",
 
-  footerCopy:"Focus Test and Games and IQ Test — Free Edition",
+  footerCopy:"Focus & IQ Test — فوكاس و IQ تيست",
   privacyBtn:"Privacy Policy",
   termsBtn:"Terms of Use",
   contactBtn:"Contact",
@@ -965,7 +965,7 @@ function updateHeader(){
   langBtn.textContent = t("other");
 
   const acc = getActiveAccountLabel();
-  authBtn.textContent = acc ? t("logoutBtn", { u: acc.split("@")[0] }) : t("loginBtn");
+  authBtn.textContent = acc ? t("logoutBtn") : t("loginBtn");
 
   if (isPro()){
     planBadge.className = "badge pro";
@@ -1054,7 +1054,7 @@ function renderAuthPage(){
 
   const acc = getActiveAccountLabel();
   if (acc){
-    card.append(el("div", "notice ok", t("authSignedIn", { e: acc })));
+    card.append(el("div", "notice ok", t("authSignedIn")));
     const outBtn = el("button", "danger block", t("authSignOut"));
     outBtn.onclick = async () => {
       try { if (fbAuth && currentUser) await fbAuth.signOut(); } catch(e){}
@@ -1865,7 +1865,7 @@ function renderTrain(){
       const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "focus-pulse-30d-stats.csv";
+      a.download = "focus-iq-test-30d-stats.csv";
       a.click();
     };
     const clrBtn = el("button", "danger", t("clearStats"));
@@ -2518,7 +2518,7 @@ function renderAdminPage(){
 
   const limRow = el("div", "grid2");
   const ftInp = document.createElement("input"); ftInp.className = "txt"; ftInp.type = "number"; ftInp.min = "1"; ftInp.max = "50"; ftInp.value = cfg.freeTests;
-  const trInp = document.createElement("input"); trInp.className = "txt"; trInp.type = "number"; trInp.min = "1"; ftInp.max = "50"; trInp.value = cfg.freeTrains;
+  const trInp = document.createElement("input"); trInp.className = "txt"; trInp.type = "number"; trInp.min = "1"; trInp.max = "50"; trInp.value = cfg.freeTrains;
   limRow.append(ftInp, trInp);
 
   const tmRow = el("div", "grid3");
