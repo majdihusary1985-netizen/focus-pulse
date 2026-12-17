@@ -314,14 +314,14 @@ ar:{
   limitTrainText:"انتهت جلستك المجانية لهذا اليوم. فعّل بريميوم لفتح التدريب المفتوح وجميع الأنماط وإحصائيات الشهر.",
   begin:"ابدأ التحدي",
   n1:"سرعة رد الفعل", n2:"مقاومة التشتت اللوني", n3:"ذاكرة الأرقام", n4:"الانتباه الانتقائي",
-  h1:"يكون اللون أحمر أثناء الانتظار؛ انتظر حتى يتحول إلى اللون الأخضر ثم اضغط فوراً. إذا ضغطت مبكراً يتحول إلى البرتقالي.",
+  h1:"يكون اللون أحمر أثناء الانتظار؛ انتظر حتى يتحول إلى اللون الأخضر ثم اضغط فوراً (بالماوس أو اللمس أو زر المسافة Space). إذا ضغطت مبكراً يتحول إلى البرتقالي.",
   h2:"ستظهر كلمة لون مطبوعة بلون مختلف. اختر لون الخط الذي تراه خلال المؤقت التنازلي (انتهاء الوقت = خسارة الجولة). مفاتيح 1 إلى 4 متاحة.",
   h3:"نبدأ بـ 3 أرقام ثم 4 ثم 5 وهكذا، ومضة سريعة جداً ثم تختفي. خطآن عند نفس الطول ينهيان التحدي.",
   h4:"في كل شبكة رمز واحد مختلف. اعثر عليه واضغط عليه قبل انتهاء المؤقت التنازلي (انتهاء الوقت = خسارة الجولة).",
   step:"التحدي {a} من 4", trial:"المحاولة {a} من {b}", question:"السؤال {a} من {b}", round:"الجولة {a} من {b}",
   secLeft:"الوقت: {a}ث",
   length:"طول التسلسل: {a}", early_n:"ضغط مبكر: {a}", errors_n:"الأخطاء: {a}",
-  tapStart:"اضغط لتبدأ", waitG:"أحمر — انتظر اللون الأخضر…", goNow:"أخضر — اضغط الآن!",
+  tapStart:"اضغط أو اضغط Space لتبدأ", waitG:"أحمر — انتظر اللون الأخضر…", goNow:"أخضر — اضغط الآن!",
   tooSoon:"برتقالي — ضغطت مبكراً! اضغط للمحاولة من جديد",
   timeoutMsg:"انتهى الوقت (2000 مللي ثانية) — اضغط للمتابعة",
   timeoutDone:"انتهى الوقت (2000 مللي ثانية) — تم",
@@ -403,7 +403,7 @@ ar:{
   iqRetry:"إعادة اختبار IQ بمجموعة أسئلة أخرى",
 
   trainTitle:"ساحة تدريب سرعة رد الفعل",
-  trainSub:"أحمر عند الانتظار، أخضر عند إشارة الضغط، وبرتقالي عند الضغط المبكر (ثابت حتى مع وجود المؤشر). سقف المحاولة 2000ms.",
+  trainSub:"أحمر عند الانتظار، أخضر عند إشارة الضغط، وبرتقالي عند الضغط المبكر (بالنقر أو بزر المسافة Space). سقف المحاولة 2000ms.",
   modeLbl:"نمط التدريب:",
   modeNorm:"عادي (مجاني + بريميوم)",
   modeVar:"متغير سريع (بريميوم 🔒)",
@@ -547,18 +547,18 @@ en:{
   limitTrainText:"Free training limit reached for today. Activate Pro for unlimited sessions and all modes.",
   begin:"Start Challenge",
   n1:"Reaction Time", n2:"Color Stroop", n3:"Digit Span", n4:"Visual Search",
-  h1:"Red while waiting; click immediately when it turns Green. Clicking early turns Orange.",
+  h1:"Red while waiting; click or press Space immediately when it turns Green. Clicking early turns Orange.",
   h2:"Color word in a different ink color. Pick the ink color before the timer expires (timeout = round loss). Keys 1–4 supported.",
   h3:"Starts at 3 digits, then 4, 5… brief flash then hidden. Two misses at the same length end this part.",
   h4:"One odd symbol per grid. Click it before the timer expires (timeout = round loss).",
   step:"Part {a} of 4", trial:"Trial {a} of {b}", question:"Question {a} of {b}", round:"Round {a} of {b}",
   secLeft:"Time: {a}s",
   length:"Length: {a}", early_n:"Early clicks: {a}", errors_n:"Errors: {a}",
-  tapStart:"Tap to start", waitG:"Red — wait for Green…", goNow:"Green — tap now!",
-  tooSoon:"Orange — too early! Tap to retry",
-  timeoutMsg:"Timed out (2000 ms) — tap to continue",
+  tapStart:"Tap or press Space to start", waitG:"Red — wait for Green…", goNow:"Green — tap or Space now!",
+  tooSoon:"Orange — too early! Tap or Space to retry",
+  timeoutMsg:"Timed out (2000 ms) — tap or Space to continue",
   timeoutDone:"Timed out (2000 ms) — done",
-  msNext:"{a} ms — tap to continue", msDone:"{a} ms — done",
+  msNext:"{a} ms — tap or Space to continue", msDone:"{a} ms — done",
   next:"Next challenge",
   red:"Red", blue:"Blue", green:"Green", yellow:"Yellow",
   pick:"Ink color before time runs out?", correct:"Correct ✓", wrong:"Wrong ✗", timeOutLoss:"Time out — round lost ✗",
@@ -636,7 +636,7 @@ en:{
   iqRetry:"Retake IQ with a Fresh Question Set",
 
   trainTitle:"Reaction Speed Lab",
-  trainSub:"Red while waiting, Green on cue, Orange on early click (persists even with cursor). 2000ms cap.",
+  trainSub:"Red while waiting, Green on cue, Orange on early click (tap or Space key). 2000ms cap.",
   modeLbl:"Training mode:",
   modeNorm:"Normal (Free + Pro)",
   modeVar:"Fast Variable (Pro 🔒)",
@@ -1306,7 +1306,7 @@ function renderTest(){
       }, delay);
     }
 
-    pad.onclick = () => {
+    function triggerReactionAction(){
       if (state === "idle"){ armWait(); return; }
       if (state === "wait"){
         clearTimers();
@@ -1340,7 +1340,26 @@ function renderTest(){
       if (state === "done" && nextBtn.disabled){
         armWait();
       }
+    }
+
+    pad.onclick = () => triggerReactionAction();
+
+    const onKeyDown = e => {
+      if (e.code === "Space" || e.key === " "){
+        const tag = (e.target && e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        e.preventDefault();
+        if (e.repeat) return;
+        if (state === "done" && !nextBtn.disabled){
+          clearTimers();
+          stepIdx++;
+          startStep();
+          return;
+        }
+        triggerReactionAction();
+      }
     };
+    document.addEventListener("keydown", onKeyDown);
 
     nextBtn = el("button", "primary block", t("next"));
     nextBtn.disabled = true;
@@ -1353,7 +1372,7 @@ function renderTest(){
       clearTimers(); state = "idle"; pad.className = "pad";
       statusLine.textContent = t("tapStart"); liveMs.textContent = ""; fb.textContent = "";
     };
-    stopFn = clearTimers;
+    stopFn = () => { clearTimers(); document.removeEventListener("keydown", onKeyDown); };
     card.append(pad, fb, nextBtn);
     app.replaceChildren(card);
   }
@@ -1757,7 +1776,7 @@ function renderTrain(){
     }
   }
 
-  pad.onclick = () => {
+  function triggerTrainAction(){
     if (state === "idle"){ arm(); return; }
     if (state === "wait"){
       clr();
@@ -1780,9 +1799,22 @@ function renderTrain(){
       liveMs.textContent = ms + " ms";
       stepDone();
     }
-  };
+  }
 
-  stopFn = clr;
+  pad.onclick = () => triggerTrainAction();
+
+  const onTrainKeyDown = e => {
+    if (e.code === "Space" || e.key === " "){
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      e.preventDefault();
+      if (e.repeat) return;
+      triggerTrainAction();
+    }
+  };
+  document.addEventListener("keydown", onTrainKeyDown);
+
+  stopFn = () => { clr(); document.removeEventListener("keydown", onTrainKeyDown); };
   onAway = () => { clr(); state = "idle"; pad.className = "pad"; statusLine.textContent = t("tapStart"); liveMs.textContent = ""; };
 
   const statsCard = el("section", "card");
