@@ -11,6 +11,7 @@
 <meta property="og:title" content="Focus & IQ Test — فوكاس و IQ تيست">
 <meta property="og:description" content="اختبر تركيزك وسرعة استجابتك ومعدل ذكائك IQ واحفظ إحصائياتك.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://focus-iq-test.netlify.app/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235b5ce6'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2310131e'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -179,10 +180,11 @@ const DEFAULT_ADMIN_PIN = "ADMIN-2026";
 const MAX_RT_MS = 2000;
 const DARK_ACCENTS = ["#6366f1", "#0d9488", "#c27803", "#7e22ce", "#2563eb"];
 
+// أماكن مخصصة لروابط الدفع العالمي وبيانات CliQ والواتساب — عدّلها متى شئت
 const PAYMENT_CFG = {
-  globalUrl: "https://gumroad.com",
-  cliqWhatsapp: "962790000000",
-  cliqAlias: "FOCUSIQTEST"
+  globalUrl: "https://gumroad.com",       // ضع رابط الدفع العالمي هنا
+  cliqWhatsapp: "962790000000",          // ضع رقم واتساب CliQ بالصيغة الدولية هنا
+  cliqAlias: "FOCUSIQTEST"               // ضع اسم مستعار أو حساب CliQ هنا
 };
 
 const FIREBASE_CONFIG = {
@@ -965,7 +967,8 @@ function updateHeader(){
   langBtn.textContent = t("other");
 
   const acc = getActiveAccountLabel();
-  authBtn.textContent = acc ? t("logoutBtn") : t("loginBtn");
+  authBtn.textContent = acc ? acc : t("loginBtn");
+  authBtn.title = acc ? `${t("logoutBtn")}: ${acc}` : t("loginBtn");
 
   if (isPro()){
     planBadge.className = "badge pro";
@@ -1054,7 +1057,11 @@ function renderAuthPage(){
 
   const acc = getActiveAccountLabel();
   if (acc){
-    card.append(el("div", "notice ok", t("authSignedIn")));
+    const stBox = el("div", "notice ok", t("authSignedIn"));
+    const emLine = el("p", "small", acc);
+    emLine.style.marginTop = "6px";
+    stBox.append(emLine);
+    card.append(stBox);
     const outBtn = el("button", "danger block", t("authSignOut"));
     outBtn.onclick = async () => {
       try { if (fbAuth && currentUser) await fbAuth.signOut(); } catch(e){}
