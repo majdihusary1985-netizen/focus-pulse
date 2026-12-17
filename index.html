@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>نبض التركيز</title>
+<title>Focus Test and Games and IQ Test — نبض التركيز</title>
+<meta name="description" content="Focus Test and Games and IQ Test — منصة مجانية لاختبار التركيز، الألعاب الذهنية، سرعة رد الفعل، واختبار معدل الذكاء IQ مع حفظ الإحصائيات.">
+<meta name="keywords" content="focus test, brain games, IQ test, reaction time test, اختبار التركيز, ألعاب ذهنية, اختبار الذكاء, اختبار رد الفعل">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Focus Test and Games and IQ Test — نبض التركيز">
+<meta property="og:description" content="اختبر تركيزك وسرعة استجابتك ومعدل ذكائك IQ واحفظ إحصائياتك.">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%235b5ce6'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2310131e'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -14,10 +20,10 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;min-height:100vh;-webkit-tap-highlight-color:transparent;transition:background .3s ease}
-.wrap{max-width:780px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 56px}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;cursor:pointer;user-select:none}
-.logo i{width:28px;height:28px;border-radius:50%;background:var(--brand);box-shadow:inset 0 0 0 7px var(--brand),inset 0 0 0 13px var(--card)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;cursor:pointer;user-select:none}
+.logo i{width:28px;height:28px;border-radius:50%;background:var(--brand);box-shadow:inset 0 0 0 7px var(--brand),inset 0 0 0 13px var(--card);flex-shrink:0}
 .hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
 .nav button{white-space:nowrap;min-height:40px;padding:8px 14px;font-size:.92rem}
@@ -40,7 +46,7 @@ button.block{width:100%;margin-top:16px;font-size:1.05rem;min-height:52px}
 .badge.free{background:rgba(52,211,153,.14);color:var(--ok);border-color:rgba(52,211,153,.3)}
 .badge.err{background:rgba(248,113,113,.14);color:var(--bad);border-color:rgba(248,113,113,.3)}
 .badge.ad{background:rgba(99,102,241,.14);color:#c7d2fe;border-color:rgba(99,102,241,.35)}
-h1{font-size:clamp(1.5rem,5.5vw,2.1rem);line-height:1.3;margin:10px 0}
+h1{font-size:clamp(1.45rem,5vw,2.05rem);line-height:1.3;margin:10px 0}
 h2{font-size:1.3rem;margin-bottom:8px}
 h3{font-size:1.05rem}
 .muted{color:var(--muted)}
@@ -60,7 +66,8 @@ h3{font-size:1.05rem}
 .steps{display:flex;gap:6px;margin-bottom:12px}
 .steps span{flex:1;height:6px;border-radius:9px;background:var(--line)}
 .steps span.on{background:var(--brand)}
-.status{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.92rem;margin-bottom:14px;min-height:1.6em}
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:.92rem;margin-bottom:14px;min-height:1.6em;flex-wrap:wrap}
+.countdown-pill{background:#1c2235;border:1px solid #3c476b;color:#fde68a;padding:4px 10px;border-radius:999px;font-weight:800;font-variant-numeric:tabular-nums}
 .pad, button.pad{width:100%;min-height:280px;border:2px solid var(--line);border-radius:18px;background:var(--stage);color:#f8fafc;font-size:1.45rem;font-weight:800;touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;transition:background .12s ease,border-color .12s ease}
 .pad .live-ms{font-size:2.4rem;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;letter-spacing:.03em}
 .pad.wait, button.pad.wait, button.pad.wait:hover{background:#b91c1c;border-color:#ef4444;color:#fef2f2}
@@ -109,23 +116,40 @@ dt{color:var(--muted)} dd{font-weight:700;text-align:end}
 .col i{display:block;width:100%;min-height:6px;border-radius:6px 6px 2px 2px;background:var(--brand)}
 .col span.lbl{font-size:.72rem;color:var(--muted)}
 .code-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:#10141f;border:1px solid var(--line);font-family:monospace;font-size:.92rem;direction:ltr;color:#cbd5e1}
+.footer-bar{margin-top:24px;padding:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:.86rem;color:var(--muted)}
+.link-btn{background:none;border:none;padding:2px 4px;min-height:0;color:#a5b4fc;text-decoration:underline;font-size:.86rem}
+.cookie-banner{position:fixed;bottom:14px;inset-inline:14px;max-width:750px;margin:0 auto;background:#161b29;border:1px solid #3c476b;border-radius:16px;padding:14px 18px;box-shadow:0 14px 32px rgba(0,0,0,.6);z-index:15;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 .overlay{position:fixed;inset:0;background:rgba(6,8,15,.9);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
-.overlay .card{max-width:420px;width:100%;text-align:center}
+.overlay .card{max-width:460px;width:100%;text-align:center}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="logo" id="logoBtn" title="Focus Pulse"><i aria-hidden="true"></i><span id="brand"></span></div>
+    <div class="logo" id="logoBtn" title="Focus Test and Games and IQ Test"><i aria-hidden="true"></i><span id="brand"></span></div>
     <div class="hdr-actions">
       <span class="badge free" id="planBadge"></span>
+      <button type="button" id="authBtn" class="small"></button>
       <button type="button" id="langBtn" class="small"></button>
     </div>
   </header>
   <nav class="nav" aria-label="Main navigation" id="mainNav"></nav>
   <main id="app"></main>
+  <footer class="footer-bar" id="siteFooter">
+    <span id="footerCopy"></span>
+    <div class="row" style="margin-top:0;gap:12px">
+      <button type="button" class="link-btn" id="openPrivacyBtn"></button>
+      <button type="button" class="link-btn" id="openTermsBtn"></button>
+      <button type="button" class="link-btn" id="openContactBtn"></button>
+    </div>
+  </footer>
   <noscript><p class="card">هذا الاختبار يحتاج إلى تفعيل JavaScript. / Please enable JavaScript.</p></noscript>
+</div>
+
+<div class="cookie-banner" id="cookieBanner" hidden>
+  <span class="small" id="cookieText"></span>
+  <button type="button" class="primary small" id="cookieAcceptBtn"></button>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -136,34 +160,152 @@ dt{color:var(--muted)} dd{font-weight:700;text-align:end}
   </div>
 </div>
 
+<div class="overlay" id="infoOverlay" hidden>
+  <div class="card" role="dialog" aria-modal="true" style="text-align:start">
+    <h2 id="infoTitle"></h2>
+    <div id="infoBody" class="muted small" style="margin-top:10px;line-height:1.75"></div>
+    <button type="button" class="primary block" id="closeInfoBtn"></button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
 (function(){
 
-/* ========== إعدادات الإدارة والنظام / Admin & System Config ========== */
+/* ========== إعدادات الإدارة والنظام والدفع و Firebase ========== */
 const DEFAULT_ADMIN_PIN = "ADMIN-2026";
 const MAX_RT_MS = 2000;
 const DARK_ACCENTS = ["#6366f1", "#0d9488", "#c27803", "#7e22ce", "#2563eb"];
 
+// عدّل هذه الروابط والرقم حسب حساباتك الفعلية
+const PAYMENT_CFG = {
+  globalUrl: "https://gumroad.com", // ضع رابط منتجك على Gumroad أو Lemon Squeezy
+  cliqWhatsapp: "962790000000", // ضع رقم الواتساب بصيغة دولية بدون + لاستقبال إشعار CliQ
+  cliqAlias: "FOCUSPULSEJO"
+};
+
+// إعدادات مشروع Firebase المجاني (Spark Plan) المربوطة بتطبيقك
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBwMIcJluqrVlLM0G4-0VKTu32qTSsVh9o",
+  authDomain: "focus-pulse-app.firebaseapp.com",
+  projectId: "focus-pulse-app",
+  storageBucket: "focus-pulse-app.firebasestorage.app",
+  messagingSenderId: "29634112634",
+  appId: "1:29634112634:web:afd6e60a44b1aebeed1fc3",
+  measurementId: "G-4LVDN1XLPK"
+};
+
+let fbApp = null, fbAuth = null, fbDb = null, currentUser = null;
+function initFirebase(){
+  try {
+    if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId && window.firebase){
+      fbApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(FIREBASE_CONFIG);
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+      recordGlobalVisit();
+      fbAuth.onAuthStateChanged(async user => {
+        currentUser = user;
+        if (user) await syncUserCloud(user);
+        updateHeader();
+      });
+    } else {
+      recordLocalVisitFallback();
+    }
+  } catch(e){
+    recordLocalVisitFallback();
+  }
+}
+
+function recordLocalVisitFallback(){
+  const vid = localStorage.getItem("fp-vid") || ("v_" + Math.random().toString(36).slice(2,10));
+  localStorage.setItem("fp-vid", vid);
+  const stats = getJSON("fp-global-stats", { totalVisits: 1, uniqueDevices: 1, seenIds: [vid] });
+  stats.totalVisits = (stats.totalVisits || 0) + 1;
+  if (!Array.isArray(stats.seenIds)) stats.seenIds = [vid];
+  if (!stats.seenIds.includes(vid)){
+    stats.seenIds.push(vid);
+    stats.uniqueDevices = stats.seenIds.length;
+  }
+  setJSON("fp-global-stats", stats);
+}
+
+async function recordGlobalVisit(){
+  recordLocalVisitFallback();
+  if (!fbDb) return;
+  try {
+    const vid = localStorage.getItem("fp-vid");
+    const ref = fbDb.collection("meta").doc("analytics");
+    await fbDb.runTransaction(async tx => {
+      const snap = await tx.get(ref);
+      const d = snap.exists ? snap.data() : { totalVisits: 0, uniqueDevices: 0 };
+      const seenKey = "fp-seen-cloud-" + vid;
+      const isNewDevice = !localStorage.getItem(seenKey);
+      if (isNewDevice) localStorage.setItem(seenKey, "1");
+      tx.set(ref, {
+        totalVisits: (d.totalVisits || 0) + 1,
+        uniqueDevices: (d.uniqueDevices || 0) + (isNewDevice ? 1 : 0),
+        updatedAt: Date.now()
+      }, { merge: true });
+    });
+  } catch(e){}
+}
+
+async function syncUserCloud(user){
+  if (!fbDb || !user) return;
+  try {
+    const uRef = fbDb.collection("users").doc(user.uid);
+    const snap = await uRef.get();
+    const localExp = getProExp();
+    const localLogs = loadLogs();
+    if (snap.exists){
+      const remote = snap.data();
+      const maxExp = Math.max(localExp, Number(remote.proExp || 0));
+      if (maxExp > 0) localStorage.setItem("fp-pro-exp", String(maxExp));
+      if (Array.isArray(remote.logs) && remote.logs.length > localLogs.length){
+        setJSON("fp-rt-logs", remote.logs.slice(-100));
+      }
+      await uRef.set({
+        email: user.email || "",
+        proExp: Math.max(getProExp(), maxExp),
+        logs: loadLogs().slice(-100),
+        updatedAt: Date.now()
+      }, { merge: true });
+    } else {
+      await uRef.set({
+        email: user.email || "",
+        proExp: localExp,
+        logs: localLogs.slice(-100),
+        createdAt: Date.now()
+      });
+    }
+    updateHeader();
+  } catch(e){}
+}
+
 /* ========== النصوص / Strings ========== */
 const STR = {
 ar:{
-  brand:"نبض التركيز", other:"English",
-  navHome:"الرئيسية", navTest:"الاختبار", navTrain:"تدريب السرعة", navIq:"اختبار IQ", navEvents:"الفعاليات وبريميوم", navAdmin:"لوحة الإدارة",
+  brand:"Focus Test & IQ — نبض التركيز", other:"English",
+  navHome:"الرئيسية", navTest:"الاختبار", navTrain:"تدريب السرعة", navIq:"اختبار IQ", navResultsGuide:"معاني النتائج و IQ", navEvents:"الفعاليات وبريميوم", navAdmin:"لوحة الإدارة",
+  loginBtn:"حسابي / دخول", logoutBtn:"خروج ({u})",
   planFree:"الخطة المجانية", planPro:"بريميوم — باقي {d} يوم",
-  heroTitle:"منصة قياس وتدريب الانتباه والذاكرة اللحظية",
-  heroSub:"اختبار مجاني محدود يومياً، وبريميوم يفتح التدريب غير المحدود، اختبار معدل الذكاء IQ (15 سؤالاً متجدداً)، 4 تحديات حصرية، وإحصائيات 30 يوماً.",
+  heroTitle:"اختبار التركيز والألعاب الذهنية ومعدل الذكاء IQ",
+  heroSub:"منصة مجانية لاختبار التركيز اللحظي، سرعة الاستجابة، التحديات الذهنية، واختبار IQ بحد أقصى علمي 150، مع حفظ الإحصائيات في حسابك.",
   heroCtaTest:"ابدأ الاختبار الرباعي",
   heroCtaTrain:"افتح تدريب السرعة",
-  disclaimer:"الأداء يُقاس لحظياً داخل هذا الاختبار فقط وليس تشخيصاً طبياً. تُحفظ البيانات محلياً في متصفحك.",
+  heroCtaGuide:"دليل النتائج و IQ",
+  disclaimer:"الأداء يُقاس لحظياً داخل هذا الاختبار فقط وليس تشخيصاً طبياً. تُحفظ البيانات محلياً وفي حسابك عند تسجيل الدخول.",
   freeSecTitle:"حدود النظام المجاني",
   freeSecSub:"يمكنك استخدام المنصة مجاناً ضمن حدود يومية قابلة للضبط من الإدارة:",
   fLim1:"اختبار رباعي كامل ({a}) يومياً",
   fLim2:"جلسة تدريبية ({a}) يومياً (النمط العادي فقط)",
   fLim3:"اختبار IQ، إحصائيات 30 يوماً، وتحديات بريميوم مقفلة للمستخدم المجاني",
   proSecTitle:"ما الذي يفتحه بريميوم فعلياً؟",
-  proSecSub:"بمجرد تفعيل كود بريميوم، يستمر الاشتراك 30 يوماً ولا يُلغى بزر عادي:",
-  proF1:"اختبار معدل الذكاء (IQ) من 15 سؤالاً متنوعاً وأصعب (أنماط، أشكال، قواعد ذكية، مسائل كلامية) مع شرح لكل إجابة",
+  proSecSub:"بمجرد تفعيل كود بريميوم، يستمر الاشتراك 30 يوماً ويبقى مرتبطاً بحسابك وجهازك:",
+  proF1:"اختبار معدل الذكاء (IQ) من 15 سؤالاً متنوعاً وأصعب (أنماط، أشكال، قواعد منطقية، مسائل كلامية) مع شرح لكل إجابة",
   proF2:"4 تحديات حصرية (التركيز وسط التشتت، ذاكرة الأنماط 6 جولات، ضغط الوقت 10 جولات، مطابقة الرموز بمؤقت)",
   proF3:"سجل 30 يوماً مع رسم بياني ومؤشر تحسن حقيقي",
   proF4:"تقييمات احترافية لكل تحدٍّ + اختبارات وتدريب غير محدود + تصدير CSV",
@@ -177,10 +319,11 @@ ar:{
   begin:"ابدأ التحدي",
   n1:"سرعة رد الفعل", n2:"مقاومة التشتت اللوني", n3:"ذاكرة الأرقام", n4:"الانتباه الانتقائي",
   h1:"يكون اللون أحمر أثناء الانتظار؛ انتظر حتى يتحول إلى اللون الأخضر ثم اضغط فوراً. إذا ضغطت مبكراً يتحول إلى البرتقالي.",
-  h2:"ستظهر كلمة لون مطبوعة بلون مختلف. اختر لون الخط الذي تراه بأسرع ما يمكن. يمكنك استخدام المفاتيح 1 إلى 4.",
+  h2:"ستظهر كلمة لون مطبوعة بلون مختلف. اختر لون الخط الذي تراه خلال المؤقت التنازلي (انتهاء الوقت = خسارة الجولة). مفاتيح 1 إلى 4 متاحة.",
   h3:"نبدأ بـ 3 أرقام ثم 4 ثم 5 وهكذا، ومضة سريعة جداً ثم تختفي. خطآن عند نفس الطول ينهيان التحدي.",
-  h4:"في كل شبكة رمز واحد مختلف. اضغط عليه بأسرع وقت.",
+  h4:"في كل شبكة رمز واحد مختلف. اعثر عليه واضغط عليه قبل انتهاء المؤقت التنازلي (انتهاء الوقت = خسارة الجولة).",
   step:"التحدي {a} من 4", trial:"المحاولة {a} من {b}", question:"السؤال {a} من {b}", round:"الجولة {a} من {b}",
+  secLeft:"الوقت: {a}ث",
   length:"طول التسلسل: {a}", early_n:"ضغط مبكر: {a}", errors_n:"الأخطاء: {a}",
   tapStart:"اضغط لتبدأ", waitG:"أحمر — انتظر اللون الأخضر…", goNow:"أخضر — اضغط الآن!",
   tooSoon:"برتقالي — ضغطت مبكراً! اضغط للمحاولة من جديد",
@@ -189,10 +332,10 @@ ar:{
   msNext:"{a} مللي ثانية — اضغط للمتابعة", msDone:"{a} مللي ثانية — تم",
   next:"التحدي التالي",
   red:"أحمر", blue:"أزرق", green:"أخضر", yellow:"أصفر",
-  pick:"ما لون الخط؟", correct:"صحيح ✓", wrong:"خطأ ✗",
+  pick:"ما لون الخط قبل انتهاء الوقت؟", correct:"صحيح ✓", wrong:"خطأ ✗", timeOutLoss:"انتهى الوقت — خسرت الجولة ✗",
   memorize:"احفظ الأرقام بسرعة", typeIt:"اكتب التسلسل", submit:"تأكيد", forgot:"لا أتذكر",
   empty:"اكتب رقماً واحداً على الأقل، أو اختر «لا أتذكر».", was:"خطأ ✗ — التسلسل كان {a}",
-  find:"اضغط على الرمز المختلف", found:"وجدته ✓",
+  find:"اضغط على الرمز المختلف قبل انتهاء الوقت", found:"وجدته ✓",
   pausedT:"توقف مؤقت", pausedX:"غادرت الصفحة، لذا ستُعاد المحاولة الحالية.", resume:"متابعة",
   result:"نتيجتك", score:"درجة التركيز من 100",
   b4:"أداء ممتاز في هذه الجلسة", b3:"أداء جيد في هذه الجلسة", b2:"أداء متوسط في هذه الجلسة", b1:"أداء يحتاج إلى تحسين في هذه الجلسة",
@@ -212,10 +355,39 @@ ar:{
   w_herr:"عدد الضغطات الخاطئة في البحث البصري: {a}.",
   w_hslow:"متوسط عثورك على الهدف {a} ثانية.",
   copy:"انسخ الملخص", again:"العودة للرئيسية", copied:"تم النسخ ✓", manual:"حدد النص وانسخه:",
-  share:"نتيجتي في «نبض التركيز»: {s}/100\nرد الفعل: {r} ms\nستروب: {a}%\nأطول تسلسل: {d}\nالبحث البصري: {h} ثانية",
+  share:"نتيجتي في Focus Test & IQ: {s}/100\nرد الفعل: {r} ms\nستروب: {a}%\nأطول تسلسل: {d}\nالبحث البصري: {h} ثانية",
 
-  iqTitle:"اختبار معدل الذكاء (IQ) — 15 سؤالاً (مستوى تحليلي متقدم)",
-  iqSub:"15 سؤالاً متنوعاً وأصعب (أنماط مركبة، أشكال، قواعد منطقية مثل «5 + 7 = 20»، ومسائل كلامية مثل الأعمار)؛ يظهر الشرح بعد كل إجابة ثم تنتقل بزر.",
+  guideTitle:"دليل تفسير نسب التركيز ومقياس IQ (الحد الأقصى 150)",
+  guideSub:"قراءة عملية وعلمية لنتائجك داخل المنصة لفهم مستوى انتباهك الذهني وتقدير ذكائك.",
+  guideFocusTitle:"ماذا تعني نسبة التركيز؟",
+  gf90:"90% – 100% (تركيز عالٍ جداً): سرعة استجابة عصبية ممتازة وثبات انتباه مرتفع؛ مناسب للمهام الدقيقة والقرارات السريعة.",
+  gf70:"70% – 89% (تركيز جيد ومستقر): أداء متماسك ومقبول، ويمكن رفع دقته بالتدريب اليومي المنتظم.",
+  gf50:"50% – 69% (تركيز متوسط / إرهاق ذهني خفيف): قد يشير إلى إرهاق ذهني بسيط أو قلة نوم أو تشتت؛ يُنصح بأخذ استراحة قصيرة، شرب الماء، أو شرب فنجان قهوة باعتدال ثم إعادة المحاولة.",
+  gfLow:"أقل من 50% (تشتت أو إجهاد ملحوظ): انخفاض في اليقظة اللحظية؛ يُفضّل الابتعاد عن المشتتات والراحة قبل إجراء اختبار جديد.",
+  guideIqTitle:"مقياس الذكاء التقديري (IQ) — السقف الأقصى 150",
+  gi140:"140 – 150 (استثنائي للغاية — الحد الأقصى للمنصة): قدرة تحليلية ومنطقية فائقة وسرعة استنتاج عالية جداً.",
+  gi130:"130 – 139 (متفوق جداً): تفكير تحليلي متقدم وقدرة عالية على اكتشاف الأنماط المعقدة.",
+  gi120:"120 – 129 (متفوق / أعلى من المتوسط بوضوح): أداء معرفي قوي جداً؛ مثلاً 125 يُعد مستوى متفوقاً ومرتفعاً مقارنة بالمتوسط العام.",
+  gi110:"110 – 119 (فوق المتوسط): استيعاب منطقي جيد وسرعة مناسبة في حل المشكلات.",
+  gi90:"90 – 109 (ضمن النطاق المتوسط الطبيعي): هنا يقع النطاق الطبيعي المعتاد لمعظم الناس وفق المقاييس الشائعة.",
+  giSub90:"أقل من 90 (مرحلة تطوير الأساس): يُنصح بقراءة المعطيات بهدوء وتفكيك الأنماط خطوة بخطوة.",
+  guideSciNote:"تنويه علمي: مؤشر IQ في هذا الموقع تقدير معرفي تقريبي مبني على سرعة ودقة حل الأنماط والمنطق داخل الجلسة، ولا يغني عن الاختبارات النفسية والسريرية المعتمدة.",
+
+  authTitle:"تسجيل الدخول وإنشاء حساب لحفظ الإحصائيات",
+  authSub:"سجّل بحسابك حتى لا تضيع إحصائياتك ونتائجك وتفعيل البريميوم عند الخروج أو فتح الموقع من جهاز آخر.",
+  authEmailPh:"البريد الإلكتروني",
+  authPassPh:"كلمة المرور (6 أحرف فأكثر)",
+  authSignIn:"تسجيل الدخول",
+  authSignUp:"إنشاء حساب جديد",
+  authGoogle:"الدخول بحساب Google",
+  authSignedIn:"مسجّل الدخول باسم: {e}",
+  authSignOut:"تسجيل الخروج",
+  authLocalMode:"ملاحظة: في حال عدم ربط مفاتيح Firebase بعد، يتم حفظ الحساب محلياً على متصفحك، وبمجرد ربط Firebase يعمل عبر كل الأجهزة.",
+  authErr:"تعذر إتمام العملية، تأكد من البريد وكلمة المرور أو إعدادات Firebase.",
+  authOk:"تم تسجيل الدخول وحفظ الإحصائيات بنجاح ✓",
+
+  iqTitle:"اختبار معدل الذكاء (IQ) — 15 سؤالاً (الحد الأقصى 150)",
+  iqSub:"15 سؤالاً متنوعاً وأصعب (أنماط مركبة، أشكال، قواعد منطقية، ومسائل كلامية)؛ يظهر الشرح بعد كل إجابة ثم تنتقل بزر.",
   iqLockedTitle:"اختبار IQ حصري لمشتركي بريميوم",
   iqLockedText:"فعّل كود بريميوم أولاً لفتح اختبار الذكاء ومعرفة نتيجتك.",
   iqDisabledByAdmin:"اختبار IQ متوقف حالياً من لوحة تحكم المدير.",
@@ -223,11 +395,11 @@ ar:{
   iqYourAns:"إجابتك: {a}", iqRightAns:"الإجابة الصحيحة: {a}", iqWhy:"لماذا؟",
   iqNextQ:"السؤال التالي", iqShowFinal:"عرض نتيجة IQ النهائية",
   iqResultTitle:"التقييم النهائي لاختبار الذكاء (15 سؤالاً)",
-  iqEstLabel:"معدل الذكاء التقديري (IQ)",
+  iqEstLabel:"معدل الذكاء التقديري (IQ — بحد أقصى 150)",
   iqRatingLabel:"التقييم الاحترافي",
   iqCorrectLabel:"الإجابات الصحيحة",
   iqAvgTimeLabel:"متوسط زمن الإجابة",
-  iqNote:"ملاحظة: هذا تقدير تحليلي داخل هذه الجلسة في المنصة وليس مقياساً سريرياً معتمداً.",
+  iqNote:"ملاحظة: هذا تقدير تحليلي داخل هذه الجلسة في المنصة (بحد أقصى 150) وليس مقياساً سريرياً معتمداً.",
   iqLvlHigh:"استثنائي للغاية — قدرة تحليلية ومنطقية عالية جداً في الأنماط والاستنتاج",
   iqLvlGood:"متفوق — تفكير منطقي متماسك وسرعة استنتاج قوية",
   iqLvlMid:"متوسط — أداء منطقي جيد مع مجال لتعميق تحليل الأنماط",
@@ -286,8 +458,10 @@ ar:{
   rateFair:"تقييم متوسط — تحسّن ملحوظ مع ضرورة رفع السرعة أو الدقة",
   rateNeeds:"تقييم يحتاج تطوير — راقب السرعة والالتزام بالقواعد جيداً",
 
-  redeemTitle:"تفعيل عضوية بريميوم بكود",
-  redeemSub:"أدخل كود التفعيل الصحيح لتفعيل الاشتراك لمدة 30 يوماً (لا يمكن الرجوع للمجاني حتى انتهاء الشهر).",
+  redeemTitle:"تفعيل عضوية بريميوم وطرق الدفع",
+  redeemSub:"يمكنك الدفع عالمياً أو محلياً عبر CliQ ثم إدخال كود التفعيل لتفعيل بريميوم لمدة 30 يوماً.",
+  payGlobalBtn:"الدفع العالمي (Gumroad / Lemon Squeezy) ↗",
+  payCliqBtn:"الدفع المحلي CliQ عبر واتساب 💬",
   redeemPlaceholder:"أدخل كود بريميوم هنا (مثال: FP-XXXX-XXXX)",
   redeemBtn:"تفعيل الكود الآن",
   redeemBad:"كود غير صحيح أو مستخدم مسبقاً.",
@@ -300,6 +474,9 @@ ar:{
   adminPinPh:"اكتب كود المدير هنا",
   adminEnter:"دخول",
   adminWrong:"كود المدير غير صحيح.",
+  adminVisitsTitle:"إحصائيات الزوار (عالمياً / عبر الأجهزة):",
+  adminTotalVisits:"إجمالي الزيارات",
+  adminUniqueDevices:"عدد الأجهزة الفريدة",
   adminGen:"توليد كود بريميوم جديد",
   adminCodes:"الأكواد المتاحة (غير المستخدمة):",
   adminNoCodes:"لا توجد أكواد بعد.",
@@ -308,7 +485,7 @@ ar:{
   adminCancel:"إنهاء بريميوم (للإدارة فقط)",
   adminResetLim:"تصفير حدود اليوم المجانية",
   adminLimLbl:"الحد المجاني اليومي (اختبارات / تدريب):",
-  adminPairSecLbl:"مؤقت جولة مطابقة الرموز (ثوانٍ):",
+  adminTimersLbl:"مؤقتات الجولات بالثواني (ستروب / بحث بصري / مطابقة الرموز):",
   adminToggleIq:"تفعيل / إيقاف قسم اختبار IQ",
   adminResetIqPool:"تصفير سجل أسئلة IQ المستخدمة",
   adminIqPoolInfo:"الأسئلة المستخدَمة سابقاً: {a} من {b}",
@@ -326,1993 +503,2063 @@ ar:{
   adminSavePinBtn:"حفظ الكود الجديد",
   adminPinShort:"يجب أن يكون الكود 4 أحرف/أرقام على الأقل.",
   adminPinSaved:"تم تغيير كود لوحة الإدارة بنجاح ✓",
-  adminDone:"تم تنفيذ الأمر."
+  adminDone:"تم تنفيذ الأمر.",
+
+  footerCopy:"Focus Test and Games and IQ Test — نسخة مجانية بالكامل",
+  privacyBtn:"سياسة الخصوصية",
+  termsBtn:"شروط الاستخدام",
+  contactBtn:"التواصل",
+  cookieText:"نستخدم التخزين المحلي ومزامنة الحساب لحفظ نتائجك وتفضيلاتك.",
+  cookieAccept:"موافق",
+  privacyTitle:"سياسة الخصوصية",
+  privacyBody:"تُستخدم البيانات المخزنة محلياً وفي قاعدة بيانات الحساب لعرض نتائجك، إحصائياتك، وحالة الاشتراك فقط، ولا تُباع لأي طرف ثالث.",
+  termsTitle:"شروط الاستخدام",
+  termsBody:"المنصة مخصصة للتدريب الذهني والاختبارات التفاعلية والترفيهية، ولا تُعد استشارة أو تشخيصاً طبياً. يُمنع استخدام أدوات أتمتة أو محاولات تجاوز القيود.",
+  contactTitle:"التواصل والدعم",
+  contactBody:"للاستفسارات حول الأكواد أو التفعيل عبر CliQ أو الدفع العالمي، يمكنك التواصل عبر قناة الدعم المربوطة في صفحة بريميوم.",
+  closeBtn:"إغلاق",
+  colors:{red:"أحمر",blue:"أزرق",green:"أخضر",yellow:"أصفر"}
 },
 en:{
-  brand:"Focus Pulse", other:"العربية",
-  navHome:"Home", navTest:"Test", navTrain:"Speed Trainer", navIq:"IQ Test", navEvents:"Events & Pro", navAdmin:"Admin",
+  brand:"Focus Test & IQ", other:"العربية",
+  navHome:"Home", navTest:"Test", navTrain:"Speed Lab", navIq:"IQ Test", navResultsGuide:"Score & IQ Guide", navEvents:"Events & Pro", navAdmin:"Admin",
+  loginBtn:"Account / Sign in", logoutBtn:"Sign out ({u})",
   planFree:"Free Plan", planPro:"Pro — {d}d left",
-  heroTitle:"Attention & Short-Term Memory Platform",
-  heroSub:"Daily-limited free test; Premium unlocks unlimited runs, a 15-question IQ test, 4 Pro challenges, and 30-day stats.",
-  heroCtaTest:"Start 4-Challenge Test",
-  heroCtaTrain:"Open Speed Trainer",
-  disclaimer:"Momentary in-test performance only, not a medical diagnosis. Stored locally in your browser.",
+  heroTitle:"Focus Test, Brain Games & IQ Test",
+  heroSub:"Measure instant focus, reaction speed, cognitive games, and a 150-capped IQ test with account sync.",
+  heroCtaTest:"Start 4-Part Test",
+  heroCtaTrain:"Open Speed Lab",
+  heroCtaGuide:"Score & IQ Guide",
+  disclaimer:"Measured in-session only; not a medical diagnosis. Saved locally and to your account when signed in.",
   freeSecTitle:"Free Plan Limits",
-  freeSecSub:"Configurable daily limits on the free tier:",
-  fLim1:"{a} full 4-challenge test(s) per day",
-  fLim2:"{a} training session(s) per day (standard mode only)",
-  fLim3:"IQ test, 30-day chart, and Pro challenges are locked on Free",
-  proSecTitle:"What Premium Unlocks",
-  proSecSub:"Once activated with a valid key, Premium lasts 30 days and cannot be reverted by the user:",
-  proF1:"15-question harder IQ test (multi-step patterns, shapes, logic rules like '5 + 7 = 20', word/age problems) with explanations",
-  proF2:"4 dynamic Pro challenges (Distraction Shield, 6-round Pattern Memory, 10-round Fast Pulse, Timed Twin Match)",
-  proF3:"30-day history log, chart, and real improvement delta",
-  proF4:"Pro evaluations after challenges + unlimited runs + CSV export",
-  goProPage:"Activate Pro & Events",
+  freeSecSub:"Free daily limits configurable in Admin:",
+  fLim1:"Full 4-part test ({a}) per day",
+  fLim2:"Training session ({a}) per day (Normal mode only)",
+  fLim3:"IQ test, 30-day stats, and Pro lab challenges are locked on Free",
+  proSecTitle:"What Pro Unlocks",
+  proSecSub:"Once activated, Pro lasts 30 days and stays linked to your account & device:",
+  proF1:"15-question IQ test (patterns, shapes, logic rules, word problems) with full explanations",
+  proF2:"4 exclusive challenges (Distraction Focus, 6-round Pattern Memory, 10-round Time Rush, Timed Pair Match)",
+  proF3:"30-day history chart & improvement trend",
+  proF4:"Pro ratings for every challenge + unlimited runs + CSV export",
+  goProPage:"Events & Pro Activation",
   adBadge:"Permissible Ad",
-  adVisit:"Open Ad",
+  adVisit:"Visit sponsor",
   limitTestTitle:"Daily Free Limit Reached",
-  limitTestText:"Come back tomorrow or activate Premium for unlimited tests.",
+  limitTestText:"Come back tomorrow or activate Pro for unlimited tests.",
   limitTrainTitle:"Daily Free Limit Reached",
-  limitTrainText:"Your free training session for today is done. Activate Premium for unlimited training.",
-  begin:"Start challenge",
-  n1:"Reaction speed", n2:"Stroop challenge", n3:"Digit span", n4:"Visual hunt",
-  h1:"Red while waiting; wait until Green appears then tap immediately. Early taps turn Orange.",
-  h2:"Pick the ink color you see quickly. Keys 1–4 work.",
-  h3:"Starts at 3 digits, then 4, 5, etc. Very brief flash.",
-  h4:"Tap the one different symbol as fast as you can.",
-  step:"Challenge {a} of 4", trial:"Trial {a} of {b}", question:"Question {a} of {b}", round:"Round {a} of {b}",
-  length:"Length: {a}", early_n:"False starts: {a}", errors_n:"Errors: {a}",
+  limitTrainText:"Free training limit reached for today. Activate Pro for unlimited sessions and all modes.",
+  begin:"Start Challenge",
+  n1:"Reaction Time", n2:"Color Stroop", n3:"Digit Span", n4:"Visual Search",
+  h1:"Red while waiting; click immediately when it turns Green. Clicking early turns Orange.",
+  h2:"Color word in a different ink color. Pick the ink color before the timer expires (timeout = round loss). Keys 1–4 supported.",
+  h3:"Starts at 3 digits, then 4, 5… brief flash then hidden. Two misses at the same length end this part.",
+  h4:"One odd symbol per grid. Click it before the timer expires (timeout = round loss).",
+  step:"Part {a} of 4", trial:"Trial {a} of {b}", question:"Question {a} of {b}", round:"Round {a} of {b}",
+  secLeft:"Time: {a}s",
+  length:"Length: {a}", early_n:"Early clicks: {a}", errors_n:"Errors: {a}",
   tapStart:"Tap to start", waitG:"Red — wait for Green…", goNow:"Green — tap now!",
-  tooSoon:"Orange — too soon! Tap to retry",
-  timeoutMsg:"Time up (2000 ms) — tap to continue",
-  timeoutDone:"Time up (2000 ms) — done",
+  tooSoon:"Orange — too early! Tap to retry",
+  timeoutMsg:"Timed out (2000 ms) — tap to continue",
+  timeoutDone:"Timed out (2000 ms) — done",
   msNext:"{a} ms — tap to continue", msDone:"{a} ms — done",
   next:"Next challenge",
   red:"Red", blue:"Blue", green:"Green", yellow:"Yellow",
-  pick:"What is the ink color?", correct:"Correct ✓", wrong:"Wrong ✗",
-  memorize:"Memorize fast", typeIt:"Type the sequence", submit:"Confirm", forgot:"I don't remember",
-  empty:"Enter at least one digit, or choose I don't remember.", was:"Wrong ✗ — was {a}",
-  find:"Tap the different symbol", found:"Found it ✓",
-  pausedT:"Paused", pausedX:"You left the page; current trial restarts.", resume:"Resume",
-  result:"Your result", score:"Focus score / 100",
-  b4:"Excellent", b3:"Good", b2:"Moderate", b1:"Needs improvement",
-  details:"Details", advice:"Findings & tips",
-  noWeak:"Balanced performance in this session.",
-  avgRt:"Average response", bestWorst:"Fastest / slowest", earlyL:"False starts",
-  acc:"Accuracy", avgCorrect:"Avg correct time", errorsL:"Errors",
-  longest:"Longest sequence", attempts:"Correct attempts",
-  avgFind:"Avg search time", slowest:"Slowest round",
+  pick:"Ink color before time runs out?", correct:"Correct ✓", wrong:"Wrong ✗", timeOutLoss:"Time out — round lost ✗",
+  memorize:"Memorize quickly", typeIt:"Type the sequence", submit:"Submit", forgot:"Can't recall",
+  empty:"Enter at least one digit, or press Can't recall.", was:"Wrong ✗ — It was {a}",
+  find:"Click the odd symbol before time runs out", found:"Found ✓",
+  pausedT:"Paused", pausedX:"You left the page, so this trial will restart.", resume:"Resume",
+  result:"Your Result", score:"Focus score out of 100",
+  b4:"Strong performance in this session", b3:"Good performance in this session", b2:"Moderate performance in this session", b1:"Needs improvement in this session",
+  details:"Breakdown", advice:"Diagnostics & Tips",
+  noWeak:"Balanced performance within this test.",
+  avgRt:"Mean reaction", bestWorst:"Fastest / Slowest", earlyL:"Early clicks",
+  acc:"Accuracy", avgCorrect:"Mean time (correct)", errorsL:"Errors",
+  longest:"Longest span", attempts:"Correct trials",
+  avgFind:"Mean find time", slowest:"Slowest round",
   ms:"{a} ms", sec:"{a} s", digitsN:"{a} digits", none:"None",
-  w_slow:"Avg {a} ms (>350). Keep finger close.", w_early:"{a} false start(s).", w_vary:"Spread {a} ms.",
-  w_serr:"{a} Stroop error(s).", w_sslow:"Stroop avg {a} s.", w_span:"Longest {a}. Group digits.",
-  w_herr:"{a} hunt error(s).", w_hslow:"Hunt avg {a} s.",
-  copy:"Copy summary", again:"Home", copied:"Copied ✓", manual:"Select and copy:",
-  share:"Focus Pulse: {s}/100\nReaction: {r} ms\nStroop: {a}%\nDigits: {d}\nHunt: {h} s",
+  w_slow:"Mean reaction {a} ms (>350). Keep your finger close to the pad.",
+  w_early:"{a} early click(s). React only to Green.",
+  w_vary:"Reaction spread was {a} ms.",
+  w_serr:"{a} Stroop error(s).",
+  w_sslow:"Mean correct time was {a} s.",
+  w_span:"Longest span was {a}; chunk digits into groups.",
+  w_herr:"{a} misclick(s) in visual search.",
+  w_hslow:"Mean search time was {a} s.",
+  copy:"Copy summary", again:"Back to Home", copied:"Copied ✓", manual:"Select and copy:",
+  share:"My Focus Test & IQ score: {s}/100\nReaction: {r} ms\nStroop: {a}%\nSpan: {d}\nSearch: {h} s",
 
-  iqTitle:"IQ Test — 15 Questions (Higher Analytical Level)",
-  iqSub:"15 harder, varied questions (multi-step patterns, shapes, logic rules like '5 + 7 = 20', age/word puzzles); shows explanation after each answer.",
-  iqLockedTitle:"IQ Test is Exclusive to Premium",
-  iqLockedText:"Activate a Pro key first to take the IQ test and view your score.",
-  iqDisabledByAdmin:"IQ Test is currently disabled by Admin.",
+  guideTitle:"Focus Percentage & IQ Scale Guide (Max 150)",
+  guideSub:"Practical interpretation of your focus score and estimated IQ within this platform.",
+  guideFocusTitle:"What Does Focus % Mean?",
+  gf90:"90% – 100% (Very High Focus): Crisp response speed and steady attention for high-precision tasks.",
+  gf70:"70% – 89% (Good & Steady Focus): Solid performance that improves further with daily practice.",
+  gf50:"50% – 69% (Moderate Focus / Mild Fatigue): May indicate mild mental fatigue, low sleep, or distraction; take a short break, drink water, or have moderate coffee and retry.",
+  gfLow:"Below 50% (Noticeable Distraction or Strain): Lower momentary alertness; step away from distractions and rest before retesting.",
+  guideIqTitle:"Estimated IQ Scale — Platform Cap 150",
+  gi140:"140 – 150 (Exceptionally High — Platform Cap): High analytical and logical deduction speed.",
+  gi130:"130 – 139 (Very Superior): Advanced pattern recognition and structured reasoning.",
+  gi120:"120 – 129 (Superior): Strong cognitive performance; e.g. 125 is clearly above average.",
+  gi110:"110 – 119 (High Average): Solid logical grasp and steady problem solving.",
+  gi90:"90 – 109 (Average Range): Typical normative range across general populations.",
+  giSub90:"Below 90 (Foundational): Read prompts calmly and break patterns down step by step.",
+  guideSciNote:"Scientific note: The IQ index here is an in-session analytical estimate (capped at 150) and not a clinical or psychometric diagnosis.",
+
+  authTitle:"Sign In & Create Account to Save Stats",
+  authSub:"Sign in so your stats, scores, and Pro code stay synced across sessions and devices.",
+  authEmailPh:"Email address",
+  authPassPh:"Password (6+ characters)",
+  authSignIn:"Sign In",
+  authSignUp:"Create Account",
+  authGoogle:"Continue with Google",
+  authSignedIn:"Signed in as: {e}",
+  authSignOut:"Sign Out",
+  authLocalMode:"Note: Without Firebase keys configured, account data saves locally in this browser; once Firebase is connected, it syncs across devices.",
+  authErr:"Could not complete sign-in. Check credentials or Firebase settings.",
+  authOk:"Signed in and synced successfully ✓",
+
+  iqTitle:"IQ Test — 15 Questions (Max 150)",
+  iqSub:"15 varied, challenging questions (patterns, shapes, logic rules, word problems); explanation appears after each answer.",
+  iqLockedTitle:"IQ Test Is Exclusive to Pro",
+  iqLockedText:"Activate a Pro code to unlock the IQ test and view your score.",
+  iqDisabledByAdmin:"IQ test is currently disabled by Admin.",
   iqQNum:"Question {a} of {b}",
   iqYourAns:"Your answer: {a}", iqRightAns:"Correct answer: {a}", iqWhy:"Why?",
-  iqNextQ:"Next Question", iqShowFinal:"Show Final IQ Result",
+  iqNextQ:"Next Question", iqShowFinal:"View Final IQ Result",
   iqResultTitle:"Final IQ Assessment (15 Questions)",
-  iqEstLabel:"Estimated IQ",
-  iqRatingLabel:"Pro Evaluation",
+  iqEstLabel:"Estimated IQ (Max 150)",
+  iqRatingLabel:"Pro Rating",
   iqCorrectLabel:"Correct Answers",
-  iqAvgTimeLabel:"Avg Answer Time",
-  iqNote:"Note: In-session analytical estimate on this platform, not a clinical IQ test.",
-  iqLvlHigh:"Exceptional — high analytical & pattern reasoning",
-  iqLvlGood:"Strong — consistent logic and solid deduction speed",
-  iqLvlMid:"Moderate — steady reasoning with room for deeper pattern analysis",
-  iqLvlLow:"Foundational — read clues carefully and break down patterns step by step",
-  iqRetry:"Retake IQ Test with Another Question Set",
+  iqAvgTimeLabel:"Mean Answer Time",
+  iqNote:"Note: In-session analytical estimate capped at 150; not a certified clinical test.",
+  iqLvlHigh:"Exceptionally High — strong analytical & logical pattern reasoning",
+  iqLvlGood:"Superior — consistent logic and strong deduction speed",
+  iqLvlMid:"Average — solid reasoning with room to deepen pattern analysis",
+  iqLvlLow:"Foundational — read cues calmly and break patterns step by step",
+  iqRetry:"Retake IQ with a Fresh Question Set",
 
-  trainTitle:"Reaction Speed Trainer",
-  trainSub:"Red while waiting, Green on go, Orange on early tap (locked against hover). Capped at 2000 ms.",
-  modeLbl:"Mode:", modeNorm:"Standard (Free + Pro)", modeVar:"Varied pace (Pro 🔒)", modeDisc:"Discipline (Pro 🔒)",
-  sessDone:"Session done! Avg {a} ms (false starts: {b}).",
-  statsTitle:"30-Day Performance Log (Pro)",
-  stAvg30:"30-Day Avg", stBest:"Best Session", stDelta:"Change vs First", stCount:"Sessions",
-  noStats:"No sessions logged yet.", exportCsv:"Export CSV", clearStats:"Clear log",
-  proLockedStats:"30-day log, chart, and CSV export require Premium.",
+  trainTitle:"Reaction Speed Lab",
+  trainSub:"Red while waiting, Green on cue, Orange on early click (persists even with cursor). 2000ms cap.",
+  modeLbl:"Training mode:",
+  modeNorm:"Normal (Free + Pro)",
+  modeVar:"Fast Variable (Pro 🔒)",
+  modeDisc:"Anti-Rush Discipline (Pro 🔒)",
+  sessDone:"Session complete! Mean {a} ms (early: {b}).",
+  statsTitle:"30-Day Progress Log (Pro)",
+  stAvg30:"30-Day Mean", stBest:"Best Session", stDelta:"Gain vs Start", stCount:"Sessions",
+  noStats:"No sessions yet. Complete one run in the Speed Lab.",
+  exportCsv:"Export CSV", clearStats:"Clear Log",
+  proLockedStats:"30-day chart, history, and CSV export are Pro features.",
 
-  evTitle:"Events & Challenges", evSub:"Managed via Admin Panel.",
-  ev1B:"Weekly Event", ev1T:"300ms Consistency Sprint", ev1D:"5 sessions this week with low false starts.",
-  ev2B:"Skill Challenge", ev2T:"Focus Under Distraction", ev2D:"Test Stroop & Visual Hunt accuracy.",
-  ev3B:"Pro Challenge", ev3T:"Rapid Memory Lab", ev3D:"Beat your longest recalled digit span.",
+  evTitle:"Events & Challenges",
+  evSub:"Events managed from the Admin dashboard.",
+  ev1B:"Weekly Event", ev1T:"300ms Consistency Sprint", ev1D:"Complete 5 sessions this week with minimal early clicks.",
+  ev2B:"Skill Challenge", ev2T:"Focus Under Distraction", ev2D:"Test accuracy in Stroop and visual search.",
+  ev3B:"Pro Challenge", ev3T:"Instant Span Lab", ev3D:"Beat your highest digit span record.",
 
   proLabTitle:"4 Exclusive Pro Challenges",
-  proLabSub:"Dark high-contrast challenges with shifting rules and accurate evaluations.",
-  proLabLocked:"These 4 challenges are Pro-only. Activate a Pro key to play them.",
-  playBtn:"Play Challenge", lockedBtn:"Locked — Pro 🔒",
-  backPro:"Back to Pro & Events",
+  proLabSub:"Dark high-contrast interactive challenges with dynamic rules and Pro ratings.",
+  proLabLocked:"These 4 challenges are Pro-exclusive. Activate a Pro code to play and unlock all tools.",
+  playBtn:"Play Now", lockedBtn:"Locked — Pro 🔒",
+  backPro:"Back to Events & Pro",
 
-  p1T:"1. Distraction Shield", p1D:"Flash rules (~1s), decoys, and speed+rule-aware rating.",
-  p1H:"Read the flash rule banner before it disappears (single tap or double tap on green).",
-  p2T:"2. Pattern Sequence Memory (6 Rounds)", p2D:"6 escalating rounds with shifting colors & layouts.",
-  p2H:"Watch the 6 escalating rounds of lit tiles and replay them in exact order.",
-  p3T:"3. Timed Accuracy Pulse (10 Rounds)", p3D:"10 fast rounds under a strict 2.2s clock.",
-  p3H:"Pick the ink color within 2.2 seconds across 10 fast rounds.",
-  p4T:"4. Timed Twin Match", p4D:"Each round has a timer; if time runs out it counts as wrong and advances.",
-  p4H:"Match the two identical symbols before the timer hits zero; timeouts count as wrong and advance.",
+  p1T:"1. Distraction Focus", p1D:"Brief commands appear & vanish + distractors + rating from speed & rule adherence.",
+  p1H:"Read the brief command before it vanishes (e.g. single tap vs double tap on Green).",
+  p2T:"2. Sequential Pattern Memory (6 Rounds)", p2D:"6 rounds with escalating color/pattern sequences.",
+  p2H:"Watch the 6 progressive rounds then tap cells in the exact order.",
+  p3T:"3. Timed Rush Precision (10 Rounds)", p3D:"10 rapid rounds under a strict countdown timer.",
+  p3H:"Pick the ink color within 2.2s in each of the 10 rounds.",
+  p4T:"4. Timed Pair Match", p4D:"Each stage has a countdown timer; timeout marks the round wrong and advances.",
+  p4H:"Match identical symbols before the timer runs out; timeout marks the round wrong and moves on.",
 
-  ruleNormal:"Command: Tap immediately when Green appears!",
-  ruleDouble:"Command: DOUBLE TAP quickly when Green appears!",
-  ruleMissed:"Missed execution ✗",
-  ruleOk:"Executed ✓",
+  ruleNormal:"Command: Tap once immediately on Green!",
+  ruleDouble:"Command: Double-tap quickly on Green!",
+  ruleMissed:"Rule missed ✗",
+  ruleOk:"Executed cleanly ✓",
 
-  patternWatch:"Watch sequence…", patternPlay:"Tap in order",
-  patternRound:"Round {a} of 6", patternOk:"Sequence matched ✓", patternFail:"Wrong sequence ✗",
+  patternWatch:"Watch sequence…", patternPlay:"Repeat in order",
+  patternRound:"Round {a} of 6", patternOk:"Sequence correct ✓", patternFail:"Wrong order ✗",
   timeLeft:"Time left: {a}s",
-  pairPrompt:"Tap the two matching symbols", pairFirst:"Pick the matching twin", pairRound:"Round {a} of {b}",
-  pairMismatch:"Not matching ✗ — try again",
-  pairTimeout:"Time up ✗ — round marked wrong",
+  pairPrompt:"Tap matching symbols", pairFirst:"Pick the matching twin", pairRound:"Round {a} of {b}",
+  pairMismatch:"Not a match ✗ — try again",
+  pairTimeout:"Time out ✗ — round wrong",
 
-  rateTitle:"Pro Challenge Evaluation",
-  ratePro:"Pro Tier — Sharp speed, accuracy, and rule control",
-  rateGood:"Strong Tier — Solid composure under pressure",
-  rateFair:"Fair Tier — Good progress; tighten speed or accuracy",
-  rateNeeds:"Needs Work — Focus on faster reaction and strict rule compliance",
+  rateTitle:"Pro Challenge Rating",
+  ratePro:"Pro Rating: Elite — high speed, accuracy & rule control",
+  rateGood:"Pro Rating: Very Good — steady composure under pressure",
+  rateFair:"Pro Rating: Fair — good progress; improve speed or accuracy",
+  rateNeeds:"Pro Rating: Needs Work — watch speed and rule discipline",
 
-  redeemTitle:"Activate Premium with Key",
-  redeemSub:"Enter a valid activation code for 30 days of Premium. You cannot switch back to Free until it expires.",
-  redeemPlaceholder:"Enter Pro key here (e.g. FP-XXXX-XXXX)", redeemBtn:"Activate Key",
-  redeemBad:"Invalid or already used key.", redeemOk:"Premium activated for 30 days!",
-  proActiveTitle:"Premium is Active",
-  proActiveText:"Expires on: {d}. Reverting to Free is locked until expiry.",
+  redeemTitle:"Pro Activation & Payment Methods",
+  redeemSub:"Pay globally or locally via CliQ, then enter your activation code for 30 days of Pro.",
+  payGlobalBtn:"Global Payment (Gumroad / Lemon Squeezy) ↗",
+  payCliqBtn:"Local CliQ via WhatsApp 💬",
+  redeemPlaceholder:"Enter Pro code (e.g. FP-XXXX-XXXX)",
+  redeemBtn:"Activate Code",
+  redeemBad:"Invalid or already used code.",
+  redeemOk:"Pro activated for 30 days!",
+  proActiveTitle:"Pro Membership Active",
+  proActiveText:"Expires on: {d}. Cannot revert to Free before expiry.",
 
-  adminTitle:"Advanced Admin Control Panel", adminSub:"Enter your admin code to open the panel.",
-  adminPinPh:"Enter Admin PIN", adminEnter:"Unlock",
-  adminWrong:"Wrong PIN.", adminGen:"Generate New Key", adminCodes:"Active unused keys:",
-  adminNoCodes:"No keys yet.", adminSubCtrl:"Subscription & free limits:",
-  adminAct30:"Activate Pro (30 days)", adminCancel:"End Pro (Admin override)",
-  adminResetLim:"Reset today's free limits",
-  adminLimLbl:"Daily free limit (tests / trainings):",
-  adminPairSecLbl:"Twin Match round timer (seconds):",
-  adminToggleIq:"Enable / Disable IQ section",
-  adminResetIqPool:"Reset used IQ question history",
+  adminTitle:"Advanced Admin Dashboard",
+  adminSub:"Enter the Admin PIN to open controls.",
+  adminPinPh:"Enter Admin PIN",
+  adminEnter:"Unlock",
+  adminWrong:"Invalid Admin PIN.",
+  adminVisitsTitle:"Visitor Analytics (Global / Devices):",
+  adminTotalVisits:"Total Visits",
+  adminUniqueDevices:"Unique Devices",
+  adminGen:"Generate New Pro Code",
+  adminCodes:"Available Unused Codes:",
+  adminNoCodes:"No unused codes yet.",
+  adminSubCtrl:"Subscription & Free Limit Controls:",
+  adminAct30:"Activate Pro (30 days)",
+  adminCancel:"End Pro (Admin only)",
+  adminResetLim:"Reset Today's Free Limits",
+  adminLimLbl:"Daily Free Limits (Tests / Training):",
+  adminTimersLbl:"Round Timers in sec (Stroop / Search / Pair):",
+  adminToggleIq:"Enable / Disable IQ Section",
+  adminResetIqPool:"Reset Used IQ Question History",
   adminIqPoolInfo:"Previously used questions: {a} of {b}",
-  adminEventsCtrl:"Toggle Events:",
-  adminAdsCtrl:"Permissible Ad Slot Settings:",
-  adminAdToggle:"Enable / Disable Ad Slot",
-  adminAdTitlePh:"Ad headline",
+  adminEventsCtrl:"Enable / Disable Events:",
+  adminAdsCtrl:"Permissible Ad Slot Manager:",
+  adminAdToggle:"Enable / Disable Ad Banner",
+  adminAdTitlePh:"Permissible ad headline",
   adminAdBodyPh:"Short ad description",
   adminAdUrlPh:"Ad URL (https://...)",
   adminAdBtnPh:"Ad button text",
   adminAdSave:"Save Ad Settings",
-  adminAdRuleNote:"Guideline: Use only permissible products/services and avoid interest/riba, gambling, or prohibited content.",
-  adminChangePinTitle:"Change Admin PIN:", adminNewPinPh:"Enter new admin PIN",
-  adminSavePinBtn:"Save New PIN", adminPinShort:"PIN must be at least 4 characters.",
-  adminPinSaved:"Admin PIN updated ✓", adminDone:"Done."
+  adminAdRuleNote:"Policy note: Keep ads limited to lawful, permissible sponsorships and avoid interest/usury, gambling, or prohibited content.",
+  adminChangePinTitle:"Change Admin PIN:",
+  adminNewPinPh:"Enter new Admin PIN",
+  adminSavePinBtn:"Save New PIN",
+  adminPinShort:"PIN must be at least 4 characters.",
+  adminPinSaved:"Admin PIN updated ✓",
+  adminDone:"Action applied.",
+
+  footerCopy:"Focus Test and Games and IQ Test — Free Edition",
+  privacyBtn:"Privacy Policy",
+  termsBtn:"Terms of Use",
+  contactBtn:"Contact",
+  cookieText:"We use local storage and account sync to keep your results and settings.",
+  cookieAccept:"Accept",
+  privacyTitle:"Privacy Policy",
+  privacyBody:"Data stored locally and in your account is used solely to display your scores, stats, and subscription status without selling data.",
+  termsTitle:"Terms of Use",
+  termsBody:"For mental training and entertainment only; not medical advice. Automation or limit bypass attempts are prohibited.",
+  contactTitle:"Contact & Support",
+  contactBody:"For code activation via CliQ or global checkout support, use the support channel linked on the Pro page.",
+  closeBtn:"Close",
+  colors:{red:"Red",blue:"Blue",green:"Green",yellow:"Yellow"}
 }};
 
-/* ========== بنك أسئلة IQ المحددة المتنوعة والأصعب (أنماط مركبة، أشكال، قواعد ذكية، مسائل كلامية) ========== */
-const SVG_NS = "http://www.w3.org/2000/svg";
-function makeShapeSvg(shape, sidesOrDir){
-  const svg = document.createElementNS(SVG_NS,"svg");
-  svg.setAttribute("viewBox","0 0 64 64");
-  svg.setAttribute("width","54");
-  svg.setAttribute("height","54");
-  const add = (tag, attrs) => {
-    const el = document.createElementNS(SVG_NS, tag);
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
-    svg.append(el);
-    return el;
-  };
-  if (shape === "dots"){
-    const n = sidesOrDir || 1;
-    const pts = [[18,18],[46,18],[18,46],[46,46],[32,32],[32,16],[32,48]];
-    for (let i=0;i<Math.min(n,pts.length);i++){
-      add("circle",{cx:String(pts[i][0]),cy:String(pts[i][1]),r:"4.5",fill:"#f472b6"});
-    }
-  } else if (shape === "arrow"){
-    const deg = sidesOrDir || 0;
-    const g = add("g",{transform:`rotate(${deg} 32 32)`});
-    const p = document.createElementNS(SVG_NS,"path");
-    p.setAttribute("d","M32 9 L47 28 L37 28 L37 55 L27 55 L27 28 L17 28 Z");
-    p.setAttribute("fill","#60a5fa");
-    g.append(p);
-  } else if (shape === "poly"){
-    const sides = sidesOrDir || 3;
-    const pts = [];
-    for (let i=0;i<sides;i++){
-      const ang = -Math.PI/2 + (2*Math.PI*i)/sides;
-      pts.push((32 + 21*Math.cos(ang)).toFixed(1) + "," + (32 + 21*Math.sin(ang)).toFixed(1));
-    }
-    add("polygon",{points:pts.join(" "),fill:"none",stroke:"#34d399","stroke-width":"3.5"});
+/* ========== مخزن البيانات ========== */
+const getJSON = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") ?? d; } catch { return d; } };
+const setJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+let lang = localStorage.getItem("fp-lang") || "ar";
+const t = (k, m={}) => (STR[lang][k] || STR.ar[k] || k).replace(/\{(\w+)\}/g, (_, x) => m[x] ?? "");
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const fmt = n => Math.round(n).toLocaleString(lang === "ar" ? "ar-EG" : "en-US");
+const mean = a => a.length ? a.reduce((x,y) => x+y, 0) / a.length : 0;
+const todayKey = () => new Date().toISOString().slice(0,10);
+
+function getAdminPin(){ return localStorage.getItem("fp-admin-pin") || DEFAULT_ADMIN_PIN; }
+function setAdminPin(p){ localStorage.setItem("fp-admin-pin", p); }
+
+function getCfg(){
+  return getJSON("fp-cfg", {
+    freeTests: 2, freeTrains: 3, iqEnabled: true,
+    stroopSec: 4.5, searchSec: 12, pairSec: 10,
+    ev1: true, ev2: true, ev3: true,
+    adEnabled: true,
+    adTitle: "هل تبحث عن أدوات تركيز ومذاكرة عملية؟",
+    adBody: "مساحة إعلانية مباحة ومخصصة لدعم المنصة — يمكنك تعديلها أو إيقافها من لوحة الإدارة.",
+    adUrl: "https://example.com",
+    adBtn: "اكتشف المزيد",
+    accent: "#6366f1"
+  });
+}
+function saveCfg(c){ setJSON("fp-cfg", c); applyAccent(); }
+function applyAccent(){
+  const c = getCfg().accent;
+  const col = DARK_ACCENTS.includes(c) ? c : "#6366f1";
+  document.documentElement.style.setProperty("--brand", col);
+}
+
+function getLocalAccount(){ return getJSON("fp-local-user", null); }
+function setLocalAccount(u){ if (u) setJSON("fp-local-user", u); else localStorage.removeItem("fp-local-user"); }
+function getActiveAccountLabel(){
+  if (currentUser && currentUser.email) return currentUser.email;
+  const loc = getLocalAccount();
+  return loc ? loc.email : "";
+}
+
+function getProExp(){ return Number(localStorage.getItem("fp-pro-exp") || 0); }
+function isPro(){ return getProExp() > Date.now(); }
+function proDaysLeft(){ return Math.max(0, Math.ceil((getProExp() - Date.now()) / 86400000)); }
+function activatePro30Days(){
+  const base = Math.max(Date.now(), getProExp());
+  const nextExp = base + 30 * 86400000;
+  localStorage.setItem("fp-pro-exp", String(nextExp));
+  if (currentUser) syncUserCloud(currentUser);
+}
+function adminEndPro(){
+  localStorage.removeItem("fp-pro-exp");
+  if (currentUser && fbDb){
+    fbDb.collection("users").doc(currentUser.uid).set({ proExp: 0 }, { merge: true }).catch(()=>{});
   }
-  return svg;
 }
 
-function createHardIqCatalog(){
-  return [
-    {
-      id: "hard_rule_5_7_20",
-      ar:{
-        q:"في نمط قواعد منطقية مركبة: 2 ⊕ 3 = 10 ، و 4 ⊕ 5 = 26 ، و 5 + 7 = 20 (وفق قاعدة خاصة)؛ إذا كان A ⊕ B يضرب العددين ثم يضيف مجموعهما، فما ناتج 6 ⊕ 4 ؟",
-        opts:["34","24","30","28"],
-        why:"القاعدة هنا: (6 × 4) + (6 + 4) = 24 + 10 = 34."
-      },
-      en:{
-        q:"Under a custom rule where A ⊕ B = (A × B) + (A + B), what is 6 ⊕ 4?",
-        opts:["34","24","30","28"],
-        why:"(6 × 4) + (6 + 4) = 24 + 10 = 34."
-      },
-      ans:0
-    },
-    {
-      id: "hard_rule_10_5",
-      ar:{
-        q:"إذا كان في قاعدة أنماط: 5 + 7 = 20 (لأن 5×7 - 15 = 20)، و 6 + 4 = 9 (لأن 6×4 - 15 = 9)، فما ناتج 10 + 5 وفق نفس القاعدة؟",
-        opts:["35","15","50","25"],
-        why:"نطبق نفس القاعدة على الطرفين: (10 × 5) - 15 = 50 - 15 = 35."
-      },
-      en:{
-        q:"If a rule computes (A × B) - 15 so 5 + 7 = 20 and 6 + 4 = 9, what is 10 + 5 under the same rule?",
-        opts:["35","15","50","25"],
-        why:"(10 × 5) - 15 = 50 - 15 = 35."
-      },
-      ans:0
-    },
-    {
-      id: "hard_shape_arrow_135",
-      ar:{
-        q:"يبدأ السهم من 45° ثم يدور 135° مع عقارب الساعة في كل خطوة؛ أي اتجاه يظهر بعد خطوتين من 45°؟",
-        opts:["315°","180°","270°","90°"],
-        why:"الخطوة الأولى: 45° + 135° = 180°. الخطوة الثانية: 180° + 135° = 315°."
-      },
-      en:{
-        q:"An arrow starts at 45° and turns 135° clockwise each step. Which angle comes after 2 steps?",
-        opts:["315°","180°","270°","90°"],
-        why:"Step 1: 45° + 135° = 180°. Step 2: 180° + 135° = 315°."
-      },
-      ans:0
-    },
-    {
-      id: "hard_shape_dots_fib",
-      ar:{
-        q:"تتزايد النقاط في الأشكال وفق تسلسل: 1 نقطة ، ثم 2 نقطة ، ثم 3 نقاط ، ثم 5 نقاط. كم نقطة في الشكل الخامس؟",
-        shapeSeq:[{shape:"dots",val:1},{shape:"dots",val:2},{shape:"dots",val:3},{shape:"dots",val:5}],
-        opts:["8","6","7","10"],
-        why:"كل شكل يساوي مجموع النقاط في الشكلين السابقين له: 3 + 5 = 8 نقاط."
-      },
-      en:{
-        q:"Dots in shapes follow 1, 2, 3, 5. How many dots are in the 5th shape?",
-        shapeSeq:[{shape:"dots",val:1},{shape:"dots",val:2},{shape:"dots",val:3},{shape:"dots",val:5}],
-        opts:["8","6","7","10"],
-        why:"Each step sums the previous two: 3 + 5 = 8."
-      },
-      ans:0
-    },
-    {
-      id: "hard_shape_poly_sides",
-      ar:{
-        q:"تتغير الأشكال الهندسية بزيادة عدد الأضلاع: مثلث (3) ← مربع (4) ← خماسي (5) ← سداسي (6). ما عدد أضلاع الشكل التالي؟",
-        shapeSeq:[{shape:"poly",val:3},{shape:"poly",val:4},{shape:"poly",val:5},{shape:"poly",val:6}],
-        opts:["7","8","5","9"],
-        why:"عدد الأضلاع يزداد بمقدار 1 في كل شكل متتالٍ، فالشكل التالي له 7 أضلاع."
-      },
-      en:{
-        q:"Polygons increase by 1 side each step: 3, 4, 5, 6 sides. How many sides in the next shape?",
-        shapeSeq:[{shape:"poly",val:3},{shape:"poly",val:4},{shape:"poly",val:5},{shape:"poly",val:6}],
-        opts:["7","8","5","9"],
-        why:"Sides increase by 1 each step: 6 + 1 = 7."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_father_son_ratio",
-      ar:{
-        q:"عمر الأب الآن 42 سنة وعمر ابنه 12 سنة. بعد كم سنة يصبح عمر الأب ضعف عمر ابنه؟",
-        opts:["18 سنة","12 سنة","15 سنة","20 سنة"],
-        why:"الفرق العمري ثابت دائماً وهو 42 - 12 = 30 سنة؛ عندما يصبح الأب ضعف الابن يكون عمر الابن 30 سنة وعمر الأب 60 سنة، وذلك بعد 30 - 12 = 18 سنة."
-      },
-      en:{
-        q:"A father is 42 and his son is 12. In how many years will the father be twice the son's age?",
-        opts:["18 years","12 years","15 years","20 years"],
-        why:"Age gap is 30 years. When father is 2× son, son is 30 and father is 60 → 30 - 12 = 18 years."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_father_son_past",
-      ar:{
-        q:"قبل 6 سنوات كان عمر الأب 4 أضعاف عمر ابنه، وكان عمر الابن حينها 9 سنوات. ما عمر الأب الآن؟",
-        opts:["42 سنة","36 سنة","48 سنة","30 سنة"],
-        why:"قبل 6 سنوات كان عمر الأب 9 × 4 = 36 سنة؛ وبإضافة 6 سنوات للوصول للآن يصبح عمر الأب 36 + 6 = 42 سنة."
-      },
-      en:{
-        q:"6 years ago, a father was 4 times his son's age, and the son was 9 then. How old is the father now?",
-        opts:["42 years","36 years","48 years","30 years"],
-        why:"6 years ago father was 9 × 4 = 36; adding 6 years gives 42 now."
-      },
-      ans:0
-    },
-    {
-      id: "hard_seq_multi_rule_1",
-      ar:{
-        q:"أكمل النمط: 3 ، 7 ، 15 ، 31 ، 63 ، ؟",
-        opts:["127","126","95","125"],
-        why:"كل حد يساوي ضعف السابق زائد 1: (63 × 2) + 1 = 127."
-      },
-      en:{
-        q:"Complete the pattern: 3, 7, 15, 31, 63, ?",
-        opts:["127","126","95","125"],
-        why:"Each term is (previous × 2) + 1: (63 × 2) + 1 = 127."
-      },
-      ans:0
-    },
-    {
-      id: "hard_seq_interleaved_2",
-      ar:{
-        q:"ما الحد التالي في التسلسل المزدوج: 2 ، 30 ، 4 ، 25 ، 8 ، 20 ، 16 ، ؟",
-        opts:["15","32","10","24"],
-        why:"هناك نمطان متداخلان: أعداد تتضاعف (2، 4، 8، 16) وأخرى تنقص 5 كل مرة (30، 25، 20 ← 15)."
-      },
-      en:{
-        q:"Next in interleaved pattern: 2, 30, 4, 25, 8, 20, 16, ?",
-        opts:["15","32","10","24"],
-        why:"One sequence doubles (2, 4, 8, 16) and the other subtracts 5 (30, 25, 20 → 15)."
-      },
-      ans:0
-    },
-    {
-      id: "hard_seq_squares_shift",
-      ar:{
-        q:"لاحظ النمط: 2 ، 5 ، 10 ، 17 ، 26 ، ؟",
-        opts:["37","35","36","39"],
-        why:"الزيادة هي أعداد فردية متتالية (+3، +5، +7، +9، +11): 26 + 11 = 37."
-      },
-      en:{
-        q:"Pattern: 2, 5, 10, 17, 26, ?",
-        opts:["37","35","36","39"],
-        why:"Differences are consecutive odd numbers (+3, +5, +7, +9, +11): 26 + 11 = 37."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_brothers_ages",
-      ar:{
-        q:"مجموع أعمار ثلاثة إخوة الآن 39 سنة. بعد 4 سنوات، كم سيصبح مجموع أعمارهم الثلاثة معاً؟",
-        opts:["51 سنة","43 سنة","47 سنة","54 سنة"],
-        why:"كل أخ يكبر 4 سنوات خلال 4 سنوات، إذن يزداد المجموع بمقدار 3 × 4 = 12 سنة: 39 + 12 = 51 سنة."
-      },
-      en:{
-        q:"Three brothers' ages sum to 39 now. In 4 years, what will the sum of all three ages be?",
-        opts:["51 years","43 years","47 years","54 years"],
-        why:"Each of the 3 brothers ages by 4 years → 39 + (3 × 4) = 51."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_train_seats",
-      ar:{
-        q:"في عربة قطار 12 صفاً من المقاعد؛ إذا جلس في كل صف شخصان وبقيت 5 مقاعد فارغة في العربة كلها، فكم عدد الجالسين؟",
-        opts:["19 شخصاً","24 شخصاً","20 شخصاً","18 شخصاً"],
-        why:"إجمالي المقاعد 12 × 2 = 24 مقعداً، وبما أن 5 مقاعد فارغة فعدد الجالسين 24 - 5 = 19 شخصاً."
-      },
-      en:{
-        q:"A train car has 12 rows of 2 seats. If 5 seats are empty in total, how many people are seated?",
-        opts:["19 people","24 people","20 people","18 people"],
-        why:"Total seats = 12 × 2 = 24; minus 5 empty seats = 19 seated."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_logic_truth",
-      ar:{
-        q:"في مسابقة منطقية، يحصل الفائز على 5 نقاط لكل إجابة صحيحة ويُخصم منه نقطتان لكل إجابة خاطئة. إذا أجاب لاعب عن 8 أسئلة فكانت 5 صحيحة و3 خاطئة، فما نتيجته؟",
-        opts:["19 نقطة","25 نقطة","22 نقطة","15 نقطة"],
-        why:"نقاط الصحيحة: 5 × 5 = 25، وخصم الخاطئة: 3 × 2 = 6؛ الصافي 25 - 6 = 19 نقطة."
-      },
-      en:{
-        q:"A game awards +5 per right answer and -2 per wrong answer. With 5 right and 3 wrong, what is the score?",
-        opts:["19 points","25 points","22 points","15 points"],
-        why:"(5 × 5) - (3 × 2) = 25 - 6 = 19."
-      },
-      ans:0
-    },
-    {
-      id: "hard_rule_letter_skip",
-      ar:{
-        q:"في نمط الحروف: أ ، ج ، و ، ك ، ؟ (حيث تتزايد القفزة: تجاوز 1، ثم 2، ثم 3، ثم 4 أحرف هجائية)، ما الحرف التالي؟",
-        opts:["ص","ق","ر","س"],
-        why:"بعد «ك» نتجاوز 4 أحرف هجائية (ل، م، ن، هـ، و حسب الترتيب الهجائي المعتمد) فنصل إلى «ص»."
-      },
-      en:{
-        q:"In an alphabet step pattern where skips increase by 1 each step (A, C, F, J, ?), what comes next?",
-        opts:["O","N","P","M"],
-        why:"Skips are +1 (B), +2 (D,E), +3 (G,H,I), +4 (K,L,M,N) → O."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_clock_angle",
-      ar:{
-        q:"كم درجة يتحرك عقرب الدقائق خلال 25 دقيقة؟",
-        opts:["150°","125°","180°","90°"],
-        why:"عقرب الدقائق يتحرك 6 درجات في كل دقيقة (360° ÷ 60 دقيقة)؛ إذن في 25 دقيقة يتحرك 25 × 6 = 150°."
-      },
-      en:{
-        q:"How many degrees does a minute hand move in 25 minutes?",
-        opts:["150°","125°","180°","90°"],
-        why:"6° per minute × 25 minutes = 150°."
-      },
-      ans:0
-    },
-    {
-      id: "hard_seq_powers_plus",
-      ar:{
-        q:"أكمل النمط التحليلي: 1 ، 3 ، 7 ، 15 ، 31 ، ؟",
-        opts:["63","47","62","55"],
-        why:"مقدار الزيادة يتضاعف في كل خطوة (+2، +4، +8، +16، +32): 31 + 32 = 63."
-      },
-      en:{
-        q:"Complete the pattern: 1, 3, 7, 15, 31, ?",
-        opts:["63","47","62","55"],
-        why:"Differences double each step (+2, +4, +8, +16, +32): 31 + 32 = 63."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_relay_time",
-      ar:{
-        q:"بدأ عدّاء جولة تدريبية الساعة 08:40 واستمر 75 دقيقة، ثم أخذ استراحة 20 دقيقة. في أي ساعة انتهت استراحته؟",
-        opts:["10:15","09:55","10:05","10:25"],
-        why:"75 دقيقة + 20 دقيقة = 95 دقيقة (أي ساعة و35 دقيقة)؛ 08:40 + 1:35 = 10:15."
-      },
-      en:{
-        q:"A runner starts at 08:40, runs for 75 minutes, then rests 20 minutes. When does the rest end?",
-        opts:["10:15","09:55","10:05","10:25"],
-        why:"75 + 20 = 95 minutes (1h 35m); 08:40 + 1:35 = 10:15."
-      },
-      ans:0
-    },
-    {
-      id: "hard_word_two_buckets",
-      ar:{
-        q:"في وعاء أول 18 لتر ماء وفي وعاء ثانٍ 6 لترات. كم لتراً يجب نقلُه من الأول إلى الثاني ليصبح في الأول ضعف ما في الثاني؟",
-        opts:["2 لتر","4 لترات","3 لترات","6 لترات"],
-        why:"مجموع الماء 24 لتراً؛ ليكون الأول ضعف الثاني يصبح في الأول 16 لتراً وفي الثاني 8 لترات، أي نُنقل 2 لتر."
-      },
-      en:{
-        q:"Container A has 18L and B has 6L. How many liters move from A to B so A has twice as much as B?",
-        opts:["2L","4L","3L","6L"],
-        why:"Total is 24L; 2× split is 16L and 8L, so move 2L from 18L to 6L."
-      },
-      ans:0
-    }
-  ];
+function getDailyUsage(){
+  const d = getJSON("fp-daily", { date: todayKey(), tests: 0, trains: 0 });
+  if (d.date !== todayKey()) return { date: todayKey(), tests: 0, trains: 0 };
+  return d;
 }
-
-function getUsedIqIds(){
-  return getJSON("fp-used-iq-ids", []);
+function incDaily(kind){
+  const d = getDailyUsage();
+  if (kind === "test") d.tests++;
+  if (kind === "train") d.trains++;
+  setJSON("fp-daily", d);
 }
-function saveUsedIqIds(arr){
-  setJSON("fp-used-iq-ids", arr);
-}
-function resetUsedIqIds(){
-  saveUsedIqIds([]);
-}
+function resetDailyLimits(){ setJSON("fp-daily", { date: todayKey(), tests: 0, trains: 0 }); }
 
-function buildIqDeck(count = 15){
-  const catalog = createHardIqCatalog();
-  let used = getUsedIqIds();
-  let unused = catalog.filter(q => !used.includes(q.id));
-  if (unused.length < count){
-    used = [];
-    unused = [...catalog];
-  }
-  const picked = shuffle(unused).slice(0, count);
-  saveUsedIqIds([...used, ...picked.map(x => x.id)]);
-
-  return picked.map(item => {
-    const order = shuffle([0,1,2,3]);
-    return {
-      ar:{ ...item.ar, opts: order.map(i => item.ar.opts[i]) },
-      en:{ ...item.en, opts: order.map(i => item.en.opts[i]) },
-      ans: order.indexOf(item.ans)
-    };
-  });
-}
-
-/* ========== التخزين والحالة / Storage & State ========== */
-const $ = id => document.getElementById(id);
-const app = $("app");
-let lang = "ar";
-let adminUnlocked = false;
-
-try { const s = localStorage.getItem("fp-lang"); if (s === "en" || s === "ar") lang = s; } catch(e){}
-
-function getAdminPin(){
-  try { return localStorage.getItem("fp-admin-pin") || DEFAULT_ADMIN_PIN; } catch(e){ return DEFAULT_ADMIN_PIN; }
-}
-function setAdminPin(newPin){
-  try { localStorage.setItem("fp-admin-pin", newPin); } catch(e){}
-}
-function getSiteCfg(){
-  return getJSON("fp-site-cfg", {
-    freeTests: 1,
-    freeTrains: 1,
-    iqEnabled: true,
-    pairSeconds: 12
-  });
-}
-function setSiteCfg(c){ setJSON("fp-site-cfg", c); }
-
-function getAdCfg(){
-  return getJSON("fp-ad-cfg", {
-    enabled: false,
-    title: "أدوات دراسة وتنظيم وقت للطلاب",
-    body: "جدول مذاكرة وتنظيم مهام يومي يساعدك على التركيز وإنجاز أهدافك الدراسية.",
-    url: "https://example.com",
-    btn: "تصفح الإعلان"
-  });
-}
-function setAdCfg(c){ setJSON("fp-ad-cfg", c); }
-
-function renderPermissibleAdCard(){
-  const ad = getAdCfg();
-  if (!ad.enabled) return null;
-  const safeUrl = /^https?:\/\//i.test((ad.url || "").trim()) ? ad.url.trim() : "#";
-  return h("aside",{class:"ad-card","aria-label":t("adBadge")},
-    h("div",{class:"head"},
-      h("span",{class:"badge ad",t:"adBadge"}),
-      h("span",{class:"muted small"},"AD")
-    ),
-    h("h3",{style:"margin-top:8px"}, ad.title || ""),
-    h("p",{class:"muted small",style:"margin-top:4px"}, ad.body || ""),
-    h("a",{class:"ad-link small",href:safeUrl,target:"_blank",rel:"noopener noreferrer nofollow"}, ad.btn || t("adVisit"), " ↗")
-  );
-}
-
-function todayKey(){
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-}
-function getJSON(k, fallback){ try { return JSON.parse(localStorage.getItem(k) || "null") ?? fallback; } catch(e){ return fallback; } }
-function setJSON(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-
-function getProExp(){ return Number(localStorage.getItem("fp-pro-exp") || "0"); }
-function isPro(){ return Date.now() < getProExp(); }
-function proDaysLeft(){ return Math.max(0, Math.ceil((getProExp() - Date.now()) / (24*60*60*1000))); }
-function activatePro30(){ localStorage.setItem("fp-pro-exp", String(Date.now() + 30*24*60*60*1000)); updateHeader(); }
-function revokePro(){ localStorage.removeItem("fp-pro-exp"); updateHeader(); }
-
-function getLimits(){
-  const lim = getJSON("fp-limits", {});
-  const tk = todayKey();
-  return lim.day === tk ? lim : { day: tk, tests: 0, trains: 0 };
-}
-function incTestLimit(){ const l = getLimits(); l.tests++; setJSON("fp-limits", l); }
-function incTrainLimit(){ const l = getLimits(); l.trains++; setJSON("fp-limits", l); }
-function resetLimits(){ setJSON("fp-limits", { day: todayKey(), tests: 0, trains: 0 }); }
-
-function getEventsCfg(){ return getJSON("fp-events", { ev1:true, ev2:true, ev3:true }); }
-function setEventsCfg(c){ setJSON("fp-events", c); }
-
-function getKeys(){ return getJSON("fp-keys", []); }
-function setKeys(arr){ setJSON("fp-keys", arr); }
-function genKey(){
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const part = () => Array.from({length:4}, () => chars[randInt(chars.length)]).join("");
-  const k = "FP-" + part() + "-" + part();
-  const list = getKeys(); list.push(k); setKeys(list);
-  return k;
+function getCodes(){ return getJSON("fp-codes", ["FP-PRO-2026A", "FP-PRO-2026B"]); }
+function saveCodes(list){ setJSON("fp-codes", list); }
+function genNewCode(){
+  const part = () => Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4).padEnd(4,"X");
+  const code = `FP-${part()}-${part()}`;
+  const list = getCodes();
+  list.unshift(code);
+  saveCodes(list.slice(0, 50));
+  return code;
 }
 
 function loadLogs(){
-  const raw = getJSON("fp-rt-logs", []);
-  if (!Array.isArray(raw)) return [];
-  const cutoff = Date.now() - 30*24*60*60*1000;
-  return raw.filter(x => x && typeof x.avg === "number" && typeof x.ts === "number" && x.ts >= cutoff);
+  const logs = getJSON("fp-rt-logs", []);
+  const cutoff = Date.now() - 30 * 86400000;
+  return logs.filter(x => (x.ts || 0) >= cutoff);
 }
 function saveLog(entry){
-  const list = loadLogs(); list.push(entry); setJSON("fp-rt-logs", list.slice(-100));
+  const logs = loadLogs();
+  logs.push(Object.assign({ ts: Date.now() }, entry));
+  setJSON("fp-rt-logs", logs.slice(-100));
+  if (currentUser) syncUserCloud(currentUser);
 }
-function clearLogs(){ try { localStorage.removeItem("fp-rt-logs"); } catch(e){} }
 
-/* ========== أدوات عامة / Helpers ========== */
-function t(key, p){
-  return (STR[lang][key] || key).replace(/\{(\w)\}/g, (m,k) => p && k in p ? "\u2068" + p[k] + "\u2069" : m);
+/* ========== بنك أسئلة IQ المتنوع والصعب (24 سؤالاً — 15 سؤالاً لكل جلسة بحد أقصى 150) ========== */
+const IQ_BANK = [
+  { cat:"Pattern", qAr:"ما الرقم التالي في المتسلسلة: 2، 6، 12، 20، 30، ؟", qEn:"Next in sequence: 2, 6, 12, 20, 30, ?", opts:["36","40","42","48"], ans:2, whyAr:"الفرق يتزايد بمقدار 2 كل مرة (+4، +6، +8، +10، ثم +12 → 30 + 12 = 42).", whyEn:"Differences increase by +2 each step (+4, +6, +8, +10, +12 → 30 + 12 = 42)." },
+  { cat:"Pattern", qAr:"ما العدد المفقود: 1، 1، 2، 3، 5، 8، 13، ؟", qEn:"Missing number: 1, 1, 2, 3, 5, 8, 13, ?", opts:["18","20","21","24"], ans:2, whyAr:"كل حد يساوي مجموع الحدين السابقين له (8 + 13 = 21).", whyEn:"Each term equals the sum of the two preceding terms (8 + 13 = 21)." },
+  { cat:"Pattern", qAr:"أكمل النمط: 3، 9، 27، 81، ؟", qEn:"Complete pattern: 3, 9, 27, 81, ?", opts:["162","216","243","324"], ans:2, whyAr:"نضرب في 3 في كل خطوة (81 × 3 = 243).", whyEn:"Multiply by 3 each step (81 × 3 = 243)." },
+  { cat:"Pattern", qAr:"ما العدد التالي: 100، 96، 88، 76، 60، ؟", qEn:"Next number: 100, 96, 88, 76, 60, ?", opts:["44","40","36","32"], ans:1, whyAr:"نطرح مضاعفات العدد 4 بالتدريج (-4، -8، -12، -16، ثم -20 → 60 - 20 = 40).", whyEn:"Subtract multiples of 4 progressively (-4, -8, -12, -16, then -20 → 60 - 20 = 40)." },
+  { cat:"Pattern", qAr:"ما العدد الذي يكمل السلسلة: 4، 9، 19، 39، 79، ؟", qEn:"Next in series: 4, 9, 19, 39, 79, ?", opts:["118","139","158","159"], ans:3, whyAr:"نضرب في 2 ثم نضيف 1 (79 × 2 + 1 = 159).", whyEn:"Multiply by 2 and add 1 each step (79 × 2 + 1 = 159)." },
+  { cat:"Pattern", qAr:"ما الرقم التالي: 1، 4، 9، 16، 25، 36، ؟", qEn:"Next number: 1, 4, 9, 16, 25, 36, ?", opts:["42","45","49","64"], ans:2, whyAr:"مربعات الأعداد الطبيعية المتتالية (7² = 49).", whyEn:"Squares of consecutive integers (7² = 49)." },
+  { cat:"Pattern", qAr:"ما الرقم التالي: 2، 3، 5، 7، 11، 13، ؟", qEn:"Next prime: 2, 3, 5, 7, 11, 13, ?", opts:["15","17","18","19"], ans:1, whyAr:"سلسلة الأعداد الأولية المتتالية، والعدد الأولي التالي بعد 13 هو 17.", whyEn:"Consecutive prime numbers; the next prime after 13 is 17." },
+  { cat:"Pattern", qAr:"ما الرقم التالي: 5، 10، 20، 35، 55، ؟", qEn:"Next number: 5, 10, 20, 35, 55, ?", opts:["70","75","80","85"], ans:2, whyAr:"الفرق يزداد بمقدار 5 كل مرة (+5، +10، +15، +20، ثم +25 → 55 + 25 = 80).", whyEn:"Differences grow by +5 each step (+5, +10, +15, +20, then +25 → 55 + 25 = 80)." },
+  { cat:"Shapes", qAr:"مكعب مصمت مرسوم على كل وجه دائرة أو مربع أو مثلث؛ إذا كان المثلث مقابل الدائرة، فما الوجه المقابل للمربع؟", qEn:"A cube has a circle, square, or triangle on each face; if triangle is opposite circle, what is opposite square?", opts:["المربع / Square","الدائرة / Circle","المثلث / Triangle","لا يمكن الجزم / Indeterminate"], ans:0, whyAr:"الوجه المقابل للمربع هو المربع المقابل له في الوجه الآخر من المكعب.", whyEn:"The face directly opposite a square face is the opposite square face of the cube." },
+  { cat:"Shapes", qAr:"شكل سداسي منتظم مقسّم إلى مثلثات متطابقة من المركز؛ كم عدد المثلثات المتطابقة الناتجة؟", qEn:"A regular hexagon is divided into congruent triangles from its center; how many congruent triangles form?", opts:["4","6","8","12"], ans:1, whyAr:"السداسي المنتظم له 6 أضلاع متساوية، فينقسم من المركز إلى 6 مثلثات متطابقة.", whyEn:"A regular hexagon has 6 equal sides, forming 6 congruent triangles from the center." },
+  { cat:"Shapes", qAr:"إذا طويت ورقة مربعة مرتين ثم ثُقب ثقب واحد في المنتصف، فكم ثقباً يظهر عند فتحها بالكامل؟", qEn:"If a square sheet is folded twice and punched once through the center stack, how many holes appear unfolded?", opts:["1","2","4","8"], ans:0, whyAr:"الثقب يمر في المركز المشترك لجميع الطيات، فيكوّن ثقباً واحداً مركزياً عند الفتح.", whyEn:"A punch through the shared center of symmetric folds results in 1 central hole when unfolded." },
+  { cat:"Shapes", qAr:"كم عدد المربعات الكلية داخل شبكة 2×2؟", qEn:"How many total squares are inside a 2×2 grid?", opts:["4","5","6","8"], ans:1, whyAr:"يوجد 4 مربعات صغيرة (1×1) بالإضافة إلى المربع الكبير الكامل (2×2)؛ المجموع = 5 مربعات.", whyEn:"There are 4 small (1×1) squares plus 1 full (2×2) square = 5 squares total." },
+  { cat:"Shapes", qAr:"سهم يشير إلى الشمال؛ إذا درت 90° مع عقارب الساعة ثم 180° عكس عقارب الساعة، فأين يشير الآن؟", qEn:"An arrow points North; after turning 90° clockwise then 180° counter-clockwise, where does it point?", opts:["الشرق / East","الغرب / West","الجنوب / South","الشمال / North"], ans:1, whyAr:"90° مع عقارب الساعة يصبح شرقاً، ثم 180° عكس عقارب الساعة يعطينا الغرب.", whyEn:"90° clockwise gives East; 180° counter-clockwise from East lands on West." },
+  { cat:"Shapes", qAr:"متوازي أضلاع زواياه الداخلية المتجاورة متكاملة؛ إذا كانت إحدى زواياه 65°، فما قياس الزاوية المجاورة لها؟", qEn:"Adjacent interior angles of a parallelogram are supplementary; if one is 65°, what is the adjacent angle?", opts:["65°","115°","125°","135°"], ans:1, whyAr:"مجموع الزاويتين المتجاورتين في متوازي الأضلاع 180° (180 - 65 = 115°).", whyEn:"Adjacent angles in a parallelogram sum to 180° (180 - 65 = 115°)." },
+  { cat:"Logic", qAr:"إذا كان: كل مهندس مبرمج، وبعض المبرمجين مصممون؛ فما الاستنتاج الصحيح دائماً؟", qEn:"Given: All engineers are programmers, and some programmers are designers; what always follows?", opts:["كل المهندسين مصممون / All engineers are designers","كل مهندس مبرمج / Every engineer is a programmer","لا يوجد مبرمج مهندس / No programmer is an engineer","بعض المصممين مهندسون / Some designers are engineers"], ans:1, whyAr:"المعطى المباشر ينص صراحة على أن كل مهندس هو مبرمج.", whyEn:"Directly stated by the first premise: every engineer is a programmer." },
+  { cat:"Logic", qAr:"في سباق، تجاوزت العدّاء صاحب المركز الثاني؛ في أي مركز أصبحت الآن؟", qEn:"In a race, you overtake the person in 2nd place; what place are you in now?", opts:["المركز الأول / 1st","المركز الثاني / 2nd","المركز الثالث / 3rd","المركز الرابع / 4th"], ans:1, whyAr:"عندما تتجاوز صاحب المركز الثاني تأخذ مكانه وتصبح في المركز الثاني (وليس الأول حتى تتجاوز الأول).", whyEn:"Passing the 2nd-place runner takes their spot, putting you in 2nd place." },
+  { cat:"Logic", qAr:"ثلاثة صناديق: الأول مكتوب عليه «تفاح»، الثاني «برتقال»، الثالث «مختلط»؛ وكل لافتة خاطئة تماماً، والعلبة المكتوب عليها «مختلط» تحوي تفاحاً فقط. ماذا تحوي علبة «برتقال»؟", qEn:"Three boxes labeled Apples, Oranges, Mixed are all mislabeled; Mixed holds only Apples. What is inside Oranges?", opts:["تفاح فقط / Apples only","برتقال فقط / Oranges only","مختلط / Mixed","غير معروف / Unknown"], ans:2, whyAr:"علبة «برتقال» لا تحوي برتقالاً لأن اللافتة خاطئة، ولا تفاحاً لأنه في علبة «مختلط»؛ إذن تحوي «مختلط».", whyEn:"Oranges cannot hold Oranges (wrong label) or Apples (already in Mixed), so it must hold Mixed." },
+  { cat:"Logic", qAr:"إذا كان اليوم هو الأربعاء، فما اليوم بعد 100 يوم؟", qEn:"If today is Wednesday, what day of the week is it 100 days from now?", opts:["الجمعة / Friday","السبت / Saturday","الأحد / Sunday","الثلاثاء / Tuesday"], ans:0, whyAr:"100 ÷ 7 = 14 أسبوعاً والباقي 2؛ نعد يومين بعد الأربعاء: الخميس ثم الجمعة.", whyEn:"100 mod 7 = 2; two days after Wednesday is Friday." },
+  { cat:"Logic", qAr:"إذا صحّت العبارة: «إذا أمطرت الأرض ابتلّت»، والأرض لم تبتلّ؛ فماذا نستنتج؟", qEn:"If 'Rain makes ground wet' is true, and the ground is not wet, what follows?", opts:["الأرض أمطرت / It rained","لا نستنتج شيئاً / Nothing follows","لم تمطر / It did not rain","السماء صافية / Sky is clear"], ans:2, whyAr:"بحسب المنطق الاستنتاجي (نفي التالي يستلزم نفي المقدم): عدم بلل الأرض يعني أنها لم تمطر.", whyEn:"By modus tollens, since the ground is not wet, it did not rain." },
+  { cat:"Logic", qAr:"أي كلمة تختلف عن البقية من حيث البناء المنطقي؟", qEn:"Which word is the odd one out logically?", opts:["مثلث / Triangle","مربع / Square","دائرة / Circle","مكعب / Cube"], ans:3, whyAr:"المكعب شكل ثلاثي الأبعاد بينما المثلث والمربع والدائرة أشكال ثنائية الأبعاد.", whyEn:"A cube is 3D, whereas triangle, square, and circle are 2D shapes." },
+  { cat:"Logic", qAr:"5 آلات تصنع 5 قطع في 5 دقائق؛ كم دقيقة تحتاج 100 آلة لصنع 100 قطعة؟", qEn:"5 machines make 5 parts in 5 minutes; how many minutes do 100 machines need to make 100 parts?", opts:["5 دقائق / 5 min","20 دقيقة / 20 min","50 دقيقة / 50 min","100 دقيقة / 100 min"], ans:0, whyAr:"كل آلة تصنع قطعة واحدة خلال 5 دقائق، فـ 100 آلة تصنع 100 قطعة في 5 دقائق أيضاً.", whyEn:"Each machine produces 1 part in 5 minutes, so 100 machines produce 100 parts in 5 minutes." },
+  { cat:"Logic", qAr:"عدد إذا أضفت إليه نصفه ثم ربعه أصبح 21؛ فما هو هذا العدد؟", qEn:"A number plus its half plus its quarter equals 21; what is the number?", opts:["10","12","14","16"], ans:1, whyAr:"12 + نصفها (6) + ربعها (3) = 21.", whyEn:"12 + 6 + 3 = 21." },
+  { cat:"Logic", qAr:"أب عمره 36 سنة وابنه 12 سنة؛ بعد كم سنة يصبح عمر الأب ضعف عمر ابنه؟", qEn:"A father is 36 and his son is 12; in how many years will the father be twice the son's age?", opts:["6 سنوات / 6 years","12 سنة / 12 years","18 سنة / 18 years","24 سنة / 24 years"], ans:1, whyAr:"بعد 12 سنة يصبح الأب 48 سنة والابن 24 سنة (48 ضعف 24).", whyEn:"In 12 years the father is 48 and the son is 24 (48 = 2 × 24)." },
+  { cat:"Logic", qAr:"لديك 8 كرات متشابهة ظاهرياً، 7 منها متساوية الوزن وواحدة أخف؛ ما أقل عدد من الوزن بميزان كفتين لتحديد الأخف؟", qEn:"8 identical-looking balls: 7 equal weight, 1 lighter. Minimum weighings on a balance scale to find the lighter one?", opts:["1","2","3","4"], ans:1, whyAr:"نقسمها إلى (3، 3، 2)؛ نزن 3 مقابل 3 ثم نزن 2 أو 1 في الوزنة الثانية فتظهر الأخف في وزنتين فقط.", whyEn:"Group as (3, 3, 2); weighing 3 vs 3 narrows it down, and a second weighing isolates the lighter ball in 2 weighings." }
+];
+
+function getUsedIqIds(){ return getJSON("fp-used-iq", []); }
+function addUsedIqIds(ids){
+  const cur = new Set(getUsedIqIds());
+  ids.forEach(id => cur.add(id));
+  setJSON("fp-used-iq", Array.from(cur));
 }
-function T(el, key, p){
-  if (!key){ delete el.dataset.t; el._p = null; el.textContent = ""; return el; }
-  el.dataset.t = key; el._p = p || null; el.textContent = t(key, p); return el;
-}
-function h(tag, props, ...kids){
-  const el = document.createElement(tag);
-  for (const k in props || {}){
-    if (k === "t") T(el, props[k], props.p);
-    else if (k === "p") continue;
-    else if (k === "class") el.className = props[k];
-    else el.setAttribute(k, props[k]);
+function resetUsedIqIds(){ localStorage.removeItem("fp-used-iq"); }
+
+function pickIqSession15(){
+  const used = new Set(getUsedIqIds());
+  let pool = IQ_BANK.map((q, idx) => ({ ...q, idx })).filter(q => !used.has(q.idx));
+  if (pool.length < 15){
+    resetUsedIqIds();
+    pool = IQ_BANK.map((q, idx) => ({ ...q, idx }));
   }
-  kids.forEach(c => { if (c != null) el.append(c); });
-  return el;
-}
-function randInt(n){
-  const box = new Uint32Array(1), limit = Math.floor(4294967296 / n) * n;
-  do { crypto.getRandomValues(box); } while (box[0] >= limit);
-  return box[0] % n;
-}
-function shuffle(a){ for (let i=a.length-1;i>0;i--){ const j=randInt(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-const clamp = (v,lo=0,hi=1) => Math.min(hi, Math.max(lo, v));
-const mean = a => a.length ? a.reduce((s,v)=>s+v,0)/a.length : null;
-
-function applyDarkAccent(){
-  const acc = DARK_ACCENTS[randInt(DARK_ACCENTS.length)];
-  document.documentElement.style.setProperty("--brand", acc);
-}
-function ratingKeyByRatio(ratio){
-  if (ratio >= 0.85) return "ratePro";
-  if (ratio >= 0.65) return "rateGood";
-  if (ratio >= 0.45) return "rateFair";
-  return "rateNeeds";
-}
-function challengeEvalCard(titleKey, ratio, extraText, onBack){
-  const backBtn = h("button",{type:"button",class:"primary block",t:"backPro"});
-  backBtn.addEventListener("click", onBack);
-  return h("section",{class:"card center"},
-    h("span",{class:"badge pro"},"PRO EVAL"),
-    h("h2",{t:titleKey,style:"margin-top:8px"}),
-    h("div",{class:"iq-num"}, Math.round(ratio*100) + "%"),
-    h("p",{class:"muted small",t:"rateTitle"}),
-    h("h3",{t:ratingKeyByRatio(ratio),style:"margin-top:4px"}),
-    extraText ? h("p",{class:"muted small",style:"margin-top:8px"}, extraText) : null,
-    backBtn
-  );
+  const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, 15);
 }
 
-let timers = [], frames = [], activeRoute = "home", data, restartTrial, keyHandler, onLang, shownAt = 0;
-function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
-function nextFrame(fn){ frames.push(requestAnimationFrame(fn)); }
-function clearTimers(){ timers.forEach(clearTimeout); frames.forEach(cancelAnimationFrame); timers=[]; frames=[]; }
-function fresh(){
-  return {
-    reaction:{times:[], early:0},
-    stroop:{i:0, correct:0, errors:0, times:[]},
-    digit:{len:3, fails:0, longest:0, total:0, correct:0, done:false},
-    hunt:{i:0, errors:0, times:[]}
-  };
+/* ========== عناصر الواجهة والملاحة ========== */
+const app = document.getElementById("app");
+const mainNav = document.getElementById("mainNav");
+const brandEl = document.getElementById("brand");
+const planBadge = document.getElementById("planBadge");
+const authBtn = document.getElementById("authBtn");
+const langBtn = document.getElementById("langBtn");
+const overlay = document.getElementById("overlay");
+const infoOverlay = document.getElementById("infoOverlay");
+
+let view = "home";
+let activeProGame = null;
+let stopFn = null;
+let onAway = null;
+let awayPaused = false;
+let iqRunState = null;
+
+function stopActive(){
+  if (typeof stopFn === "function"){ try { stopFn(); } catch {} }
+  stopFn = null; onAway = null; awayPaused = false;
+  overlay.hidden = true;
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && typeof onAway === "function"){
+    awayPaused = true;
+    document.getElementById("pauseTitle").textContent = t("pausedT");
+    document.getElementById("pauseText").textContent = t("pausedX");
+    document.getElementById("resumeBtn").textContent = t("resume");
+    overlay.hidden = false;
+  }
+});
+window.addEventListener("blur", () => {
+  if (typeof onAway === "function" && !awayPaused){
+    awayPaused = true;
+    document.getElementById("pauseTitle").textContent = t("pausedT");
+    document.getElementById("pauseText").textContent = t("pausedX");
+    document.getElementById("resumeBtn").textContent = t("resume");
+    overlay.hidden = false;
+  }
+});
+document.getElementById("resumeBtn").addEventListener("click", () => {
+  overlay.hidden = true;
+  if (awayPaused && typeof onAway === "function"){
+    awayPaused = false;
+    onAway();
+  }
+});
+
+function openInfoModal(title, body){
+  document.getElementById("infoTitle").textContent = title;
+  document.getElementById("infoBody").textContent = body;
+  document.getElementById("closeInfoBtn").textContent = t("closeBtn");
+  infoOverlay.hidden = false;
+}
+document.getElementById("closeInfoBtn").addEventListener("click", () => { infoOverlay.hidden = true; });
+document.getElementById("openPrivacyBtn").addEventListener("click", () => openInfoModal(t("privacyTitle"), t("privacyBody")));
+document.getElementById("openTermsBtn").addEventListener("click", () => openInfoModal(t("termsTitle"), t("termsBody")));
+document.getElementById("openContactBtn").addEventListener("click", () => openInfoModal(t("contactTitle"), t("contactBody")));
+
+function initCookieBanner(){
+  const banner = document.getElementById("cookieBanner");
+  if (localStorage.getItem("fp-cookie-ok") === "1"){ banner.hidden = true; return; }
+  document.getElementById("cookieText").textContent = t("cookieText");
+  const btn = document.getElementById("cookieAcceptBtn");
+  btn.textContent = t("cookieAccept");
+  banner.hidden = false;
+  btn.onclick = () => { localStorage.setItem("fp-cookie-ok", "1"); banner.hidden = true; };
 }
 
 function updateHeader(){
-  const b = $("planBadge");
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  brandEl.textContent = t("brand");
+  langBtn.textContent = t("other");
+
+  const acc = getActiveAccountLabel();
+  authBtn.textContent = acc ? t("logoutBtn", { u: acc.split("@")[0] }) : t("loginBtn");
+
   if (isPro()){
-    b.className = "badge pro";
-    T(b, "planPro", { d: proDaysLeft() });
+    planBadge.className = "badge pro";
+    planBadge.textContent = t("planPro", { d: proDaysLeft() });
   } else {
-    b.className = "badge free";
-    T(b, "planFree");
+    planBadge.className = "badge free";
+    planBadge.textContent = t("planFree");
   }
-}
-function renderNav(){
-  const nav = $("mainNav");
-  nav.replaceChildren();
-  const items = [
-    ["home","navHome", home],
-    ["test","navTest", startTestFlow],
-    ["train","navTrain", trainer],
-    ["iq","navIq", iqSection],
-    ["events","navEvents", eventsAndPro],
-    ["admin","navAdmin", adminPanel]
-  ];
-  items.forEach(([route, key, fn]) => {
-    const b = h("button",{type:"button", class: activeRoute === route ? "active" : "", t:key});
-    b.addEventListener("click", fn);
-    nav.append(b);
-  });
-}
-function screen(route, ...nodes){
-  activeRoute = route;
-  updateHeader();
+  document.getElementById("footerCopy").textContent = t("footerCopy");
+  initCookieBanner();
   renderNav();
-  clearTimers();
-  restartTrial = keyHandler = onLang = null;
-  shownAt = performance.now();
-  $("overlay").hidden = true;
-  app.replaceChildren(...nodes);
-  window.scrollTo(0,0);
-}
-function navButton(key, fn, extra){
-  const b = h("button",{type:"button", class:"primary block " + (extra||""), t:key});
-  let used = false;
-  b.addEventListener("click", () => {
-    if (used || performance.now() - shownAt < 350) return;
-    used = true; fn();
-  });
-  return b;
-}
-function onPress(el, fn){
-  el.addEventListener("pointerdown", e => { if (e.isPrimary && e.button === 0) fn(); });
-  el.addEventListener("click", e => { if (e.detail === 0) fn(); });
-}
-function frameFor(n, ...body){
-  const steps = h("div",{class:"steps","aria-hidden":"true"});
-  for (let i=1;i<=4;i++) steps.append(h("span",{class: i<=n ? "on" : ""}));
-  return h("section",{class:"card"}, steps, ...body);
 }
 
-/* ========== الرئيسية ========== */
-function home(){
-  applyDarkAccent();
-  data = fresh();
-  const cfg = getSiteCfg();
-  const btnTest = h("button",{type:"button",class:"primary",t:"heroCtaTest"});
-  btnTest.addEventListener("click", startTestFlow);
-  const btnTrain = h("button",{type:"button",t:"heroCtaTrain"});
-  btnTrain.addEventListener("click", trainer);
-  const btnIq = h("button",{type:"button",class:"gold",t:"navIq"});
-  btnIq.addEventListener("click", iqSection);
+function renderNav(){
+  const items = [
+    ["home", t("navHome")],
+    ["test", t("navTest")],
+    ["train", t("navTrain")],
+    ["iq", t("navIq")],
+    ["guide", t("navResultsGuide")],
+    ["events", t("navEvents")],
+    ["admin", t("navAdmin")]
+  ];
+  mainNav.innerHTML = "";
+  for (const [key, label] of items){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    if (view === key) b.className = "active";
+    b.onclick = () => go(key);
+    mainNav.appendChild(b);
+  }
+}
 
-  const hero = h("section",{class:"card hero"},
-    h("span",{class: isPro() ? "badge pro" : "badge free", t: isPro() ? "planPro" : "planFree", p: isPro() ? {d:proDaysLeft()} : null}),
-    h("h1",{t:"heroTitle"}),
-    h("p",{class:"muted",t:"heroSub"}),
-    h("div",{class:"row"}, btnTest, btnTrain, btnIq),
-    h("p",{class:"notice",t:"disclaimer"})
-  );
+function go(nextView){
+  stopActive();
+  view = nextView;
+  if (nextView !== "prolab") activeProGame = null;
+  updateHeader();
+  renderView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  const freeCard = h("section",{class:"card"},
-    h("h2",{t:"freeSecTitle"}),
-    h("p",{class:"muted small",t:"freeSecSub"}),
-    h("ul",{style:"margin-top:10px;padding-inline-start:20px"},
-      h("li",{class:"small",t:"fLim1",p:{a:cfg.freeTests}}),
-      h("li",{class:"small",t:"fLim2",p:{a:cfg.freeTrains}}),
-      h("li",{class:"small",t:"fLim3"})
-    )
-  );
+document.getElementById("logoBtn").onclick = () => go("home");
+langBtn.onclick = () => {
+  lang = lang === "ar" ? "en" : "ar";
+  localStorage.setItem("fp-lang", lang);
+  updateHeader();
+  renderView();
+};
+authBtn.onclick = () => go("auth");
 
-  const proGrid = h("div",{class:"grid2"});
-  [["proF1"],["proF2"],["proF3"],["proF4"]].forEach(([k]) => {
-    proGrid.append(h("div",{class:"tile"}, h("span",{class:"badge pro small"},"PRO"), h("b",{t:k,style:"margin-top:6px"})));
-  });
-  const goPro = h("button",{type:"button",class:"gold block",t:"goProPage"});
-  goPro.addEventListener("click", eventsAndPro);
+const el = (tag, cls, txt) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (txt !== undefined) n.textContent = txt;
+  return n;
+};
 
-  const proCard = h("section",{class:"card"},
-    h("h2",{t:"proSecTitle"}),
-    h("p",{class:"muted small",t:"proSecSub"}),
-    proGrid,
-    goPro
-  );
+function renderPermissibleAdCard(){
+  const cfg = getCfg();
+  if (!cfg.adEnabled || isPro()) return null;
+  const box = el("section", "ad-card");
+  const top = el("div", "head");
+  top.append(el("span", "badge ad", t("adBadge")));
+  box.append(top, el("h3", "", cfg.adTitle || ""), el("p", "muted small", cfg.adBody || ""));
+  if (cfg.adUrl){
+    const a = document.createElement("a");
+    a.className = "ad-link small";
+    a.href = cfg.adUrl;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer nofollow";
+    a.textContent = `${cfg.adBtn || t("adVisit")} ↗`;
+    box.append(a);
+  }
+  box.append(el("p", "muted small", t("adminAdRuleNote"), { style:"margin-top:10px;font-size:.78rem" }));
+  return box;
+}
 
+/* ========== صفحة تسجيل الدخول والحساب ========== */
+function renderAuthPage(){
+  const card = el("section", "card");
+  card.append(el("h1", "", t("authTitle")), el("p", "muted", t("authSub")));
+
+  const acc = getActiveAccountLabel();
+  if (acc){
+    card.append(el("div", "notice ok", t("authSignedIn", { e: acc })));
+    const outBtn = el("button", "danger block", t("authSignOut"));
+    outBtn.onclick = async () => {
+      try { if (fbAuth && currentUser) await fbAuth.signOut(); } catch(e){}
+      setLocalAccount(null);
+      updateHeader();
+      renderView();
+    };
+    card.append(outBtn);
+    app.replaceChildren(card);
+    return;
+  }
+
+  const emailInp = document.createElement("input");
+  emailInp.className = "txt"; emailInp.type = "email"; emailInp.placeholder = t("authEmailPh");
+  const passInp = document.createElement("input");
+  passInp.className = "txt"; passInp.type = "password"; passInp.placeholder = t("authPassPh");
+  const msg = el("p", "feedback");
+
+  const row = el("div", "row");
+  const signInBtn = el("button", "primary", t("authSignIn"));
+  const signUpBtn = el("button", "", t("authSignUp"));
+  row.append(signInBtn, signUpBtn);
+
+  const googleBtn = el("button", "block", t("authGoogle"));
+
+  async function finishLogin(email){
+    setLocalAccount({ email, ts: Date.now() });
+    msg.className = "feedback ok";
+    msg.textContent = t("authOk");
+    updateHeader();
+    setTimeout(() => go("home"), 500);
+  }
+
+  signInBtn.onclick = async () => {
+    const em = emailInp.value.trim(), pw = passInp.value;
+    if (!em || pw.length < 6){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+    if (fbAuth){
+      try {
+        const res = await fbAuth.signInWithEmailAndPassword(em, pw);
+        await syncUserCloud(res.user);
+        await finishLogin(res.user.email || em);
+        return;
+      } catch(e){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+    }
+    await finishLogin(em);
+  };
+
+  signUpBtn.onclick = async () => {
+    const em = emailInp.value.trim(), pw = passInp.value;
+    if (!em || pw.length < 6){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+    if (fbAuth){
+      try {
+        const res = await fbAuth.createUserWithEmailAndPassword(em, pw);
+        await syncUserCloud(res.user);
+        await finishLogin(res.user.email || em);
+        return;
+      } catch(e){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+    }
+    await finishLogin(em);
+  };
+
+  googleBtn.onclick = async () => {
+    if (fbAuth && window.firebase && firebase.auth.GoogleAuthProvider){
+      try {
+        const prov = new firebase.auth.GoogleAuthProvider();
+        const res = await fbAuth.signInWithPopup(prov);
+        await syncUserCloud(res.user);
+        await finishLogin(res.user.email || "Google User");
+        return;
+      } catch(e){ msg.className = "feedback bad"; msg.textContent = t("authErr"); return; }
+    }
+    await finishLogin("demo.google@focuspulse.app");
+  };
+
+  card.append(emailInp, passInp, row, googleBtn, msg, el("p", "notice small", t("authLocalMode")));
+  app.replaceChildren(card);
+}
+
+/* ========== الصفحة الرئيسية ========== */
+function renderHome(){
+  const cfg = getCfg();
+  const hero = el("section", "card hero");
+  hero.append(el("span", "badge", isPro() ? t("planPro", { d: proDaysLeft() }) : t("planFree")));
+  hero.append(el("h1", "", t("heroTitle")));
+  hero.append(el("p", "muted", t("heroSub")));
+
+  const actions = el("div", "row");
+  const bTest = el("button", "primary", t("heroCtaTest")); bTest.onclick = () => go("test");
+  const bTrain = el("button", "", t("heroCtaTrain")); bTrain.onclick = () => go("train");
+  const bGuide = el("button", "", t("heroCtaGuide")); bGuide.onclick = () => go("guide");
+  actions.append(bTest, bTrain, bGuide);
+  hero.append(actions, el("p", "notice", t("disclaimer")));
+
+  const freeSec = el("section", "card");
+  freeSec.append(el("h2", "", t("freeSecTitle")), el("p", "muted", t("freeSecSub")));
+  const ulFree = document.createElement("ul");
+  ulFree.style.cssText = "padding-inline-start:20px;margin-top:10px;display:grid;gap:6px";
+  [
+    t("fLim1", { a: cfg.freeTests }),
+    t("fLim2", { a: cfg.freeTrains }),
+    t("fLim3")
+  ].forEach(line => { const li = document.createElement("li"); li.textContent = line; ulFree.appendChild(li); });
+  freeSec.append(ulFree);
+
+  const proSec = el("section", "card");
+  proSec.append(el("span", "badge pro", "PRO — 30 DAYS"), el("h2", "", t("proSecTitle"), { style:"margin-top:8px" }), el("p", "muted", t("proSecSub")));
+  const ulPro = document.createElement("ul");
+  ulPro.style.cssText = "padding-inline-start:20px;margin-top:10px;display:grid;gap:6px";
+  [t("proF1"), t("proF2"), t("proF3"), t("proF4")].forEach(line => { const li = document.createElement("li"); li.textContent = line; ulPro.appendChild(li); });
+  const goProBtn = el("button", "gold block", t("goProPage"));
+  goProBtn.onclick = () => go("events");
+  proSec.append(ulPro, goProBtn);
+
+  const frag = document.createDocumentFragment();
+  frag.append(hero, freeSec, proSec);
   const adCard = renderPermissibleAdCard();
-  screen("home", hero, freeCard, proCard, adCard);
-  onLang = home;
+  if (adCard) frag.append(adCard);
+  app.replaceChildren(frag);
 }
 
-/* ========== اختبار معدل الذكاء (IQ) — 15 سؤالاً أصعب ومتنوعاً مع شرح يدوي ========== */
-function iqSection(){
-  const cfg = getSiteCfg();
-  if (!cfg.iqEnabled){
-    screen("iq",
-      h("section",{class:"card center"},
-        h("span",{class:"badge err"},"ADMIN"),
-        h("h2",{t:"iqDisabledByAdmin",style:"margin-top:10px"})
-      )
-    );
-    onLang = iqSection;
+/* ========== صفحة معاني النتائج و IQ ========== */
+function renderGuidePage(){
+  const c1 = el("section", "card");
+  c1.append(el("h1", "", t("guideTitle")), el("p", "muted", t("guideSub")), el("h2", "", t("guideFocusTitle"), { style:"margin-top:18px" }));
+  const ulF = document.createElement("ul");
+  ulF.style.cssText = "padding-inline-start:20px;display:grid;gap:8px";
+  [t("gf90"), t("gf70"), t("gf50"), t("gfLow")].forEach(x => { const li = document.createElement("li"); li.textContent = x; ulF.appendChild(li); });
+  c1.append(ulF);
+
+  const c2 = el("section", "card");
+  c2.append(el("h2", "", t("guideIqTitle")));
+  const ulI = document.createElement("ul");
+  ulI.style.cssText = "padding-inline-start:20px;display:grid;gap:8px;margin-top:8px";
+  [t("gi140"), t("gi130"), t("gi120"), t("gi110"), t("gi90"), t("giSub90")].forEach(x => { const li = document.createElement("li"); li.textContent = x; ulI.appendChild(li); });
+  c2.append(ulI, el("p", "notice", t("guideSciNote")));
+
+  app.replaceChildren(c1, c2);
+}
+
+/* ========== الاختبار الرباعي الأساسي ========== */
+const STEP_META = [
+  { name: "n1", help: "h1" },
+  { name: "n2", help: "h2" },
+  { name: "n3", help: "h3" },
+  { name: "n4", help: "h4" }
+];
+const STROOP_POOL = [
+  { word: "red", ink: "blue" }, { word: "green", ink: "red" },
+  { word: "blue", ink: "yellow" }, { word: "yellow", ink: "green" },
+  { word: "red", ink: "green" }, { word: "blue", ink: "red" },
+  { word: "yellow", ink: "blue" }, { word: "green", ink: "yellow" }
+];
+const PAIRS = [
+  ["◆", "◇"], ["▲", "△"], ["●", "○"], ["★", "☆"],
+  ["■", "□"], ["✚", "✜"], ["☀", "☁"], ["♛", "♕"],
+  ["❖", "✦"], ["⬟", "⬠"]
+];
+
+function renderTest(){
+  const cfg = getCfg();
+  const usage = getDailyUsage();
+  if (!isPro() && usage.tests >= cfg.freeTests){
+    const c = el("section", "card center");
+    c.append(el("h2", "", t("limitTestTitle")), el("p", "muted", t("limitTestText")));
+    const b1 = el("button", "gold block", t("goProPage")); b1.onclick = () => go("events");
+    const b2 = el("button", "block", t("again")); b2.onclick = () => go("home");
+    c.append(b1, b2);
+    app.replaceChildren(c);
     return;
   }
+  incDaily("test");
 
-  if (!isPro()){
-    const goPro = h("button",{type:"button",class:"gold block",t:"goProPage"});
-    goPro.addEventListener("click", eventsAndPro);
-    screen("iq",
-      h("section",{class:"card center"},
-        h("span",{class:"badge pro"},"PRO 🔒"),
-        h("h2",{t:"iqLockedTitle",style:"margin-top:10px"}),
-        h("p",{class:"muted",t:"iqLockedText"}),
-        goPro
-      )
-    );
-    onLang = iqSection;
-    return;
-  }
-
-  applyDarkAccent();
-  const deck = buildIqDeck(15);
-  let idx = 0, correctCount = 0, times = [], qStart = 0;
-
-  function renderQuestion(){
-    if (idx >= deck.length) return renderIqResult();
-    const item = deck[idx];
-    const pack = item[lang] || item.ar;
-    qStart = performance.now();
-
-    const stageKids = [h("h3",{style:"font-size:1.15rem;line-height:1.65"}, pack.q)];
-    if (Array.isArray(pack.shapeSeq)){
-      const row = h("div",{class:"shape-row"});
-      pack.shapeSeq.forEach(s => row.append(makeShapeSvg(s.shape, s.val)));
-      stageKids.push(row);
-    }
-
-    const feedbackArea = h("div");
-    const optGrid = h("div",{class:"answers"});
-    const buttons = [];
-
-    pack.opts.forEach((optText, i) => {
-      const b = h("button",{type:"button"});
-      b.textContent = optText;
-      b.addEventListener("click", () => {
-        if (feedbackArea.childElementCount > 0) return;
-        const dtMs = Math.max(120, Math.round(performance.now() - qStart));
-        times.push(dtMs);
-        const isRight = i === item.ans;
-        if (isRight) correctCount++;
-
-        buttons.forEach((btn, bi) => {
-          btn.disabled = true;
-          if (bi === item.ans) btn.style.borderColor = "var(--ok)";
-          else if (bi === i && !isRight) btn.style.borderColor = "var(--bad)";
-        });
-
-        const nextBtn = h("button",{type:"button",class:"primary block",t: idx + 1 >= deck.length ? "iqShowFinal" : "iqNextQ"});
-        nextBtn.addEventListener("click", () => {
-          idx++;
-          renderQuestion();
-        });
-
-        feedbackArea.replaceChildren(
-          h("div",{class:"explain-box"},
-            h("p",{class:"feedback " + (isRight ? "ok" : "bad"),style:"text-align:start;margin-top:0",t: isRight ? "correct" : "wrong"}),
-            h("p",{class:"small",style:"margin-top:6px"}, t("iqYourAns",{a:optText})),
-            h("p",{class:"small",style:"margin-top:4px"}, t("iqRightAns",{a:pack.opts[item.ans]})),
-            h("p",{class:"muted small",style:"margin-top:8px"}, h("strong",{t:"iqWhy"}), " — ", pack.why),
-            nextBtn
-          )
-        );
-      });
-      buttons.push(b);
-      optGrid.append(b);
-    });
-
-    screen("iq",
-      h("section",{class:"card"},
-        h("div",{class:"head"},
-          h("span",{class:"badge pro"},"IQ 15-Q"),
-          h("span",{class:"muted small",t:"iqQNum",p:{a:idx+1, b:deck.length}})
-        ),
-        h("h2",{t:"iqTitle",style:"margin-top:10px"}),
-        h("p",{class:"muted small",t:"iqSub"}),
-        h("div",{class:"stage",style:"margin-top:14px;min-height:135px"}, ...stageKids),
-        optGrid,
-        feedbackArea
-      )
-    );
-    onLang = renderQuestion;
-  }
-
-  function renderIqResult(){
-    const ratio = correctCount / deck.length;
-    const avgSec = ((mean(times) || 0) / 1000).toFixed(1);
-    const estIq = Math.round(78 + ratio * 84);
-    const lvlKey = estIq >= 135 ? "iqLvlHigh" : estIq >= 115 ? "iqLvlGood" : estIq >= 95 ? "iqLvlMid" : "iqLvlLow";
-
-    const retryBtn = h("button",{type:"button",class:"gold block",t:"iqRetry"});
-    retryBtn.addEventListener("click", iqSection);
-
-    screen("iq",
-      h("section",{class:"card center"},
-        h("span",{class:"badge pro"},"IQ 15-Q"),
-        h("h2",{t:"iqResultTitle",style:"margin-top:8px"}),
-        h("p",{class:"muted small",t:"iqEstLabel"}),
-        h("div",{class:"iq-num"}, String(estIq)),
-        h("p",{class:"muted small",t:"iqRatingLabel"}),
-        h("h3",{t:lvlKey,style:"margin-top:4px"}),
-        h("div",{class:"grid2",style:"text-align:start"},
-          h("div",{class:"stat-box"},
-            h("span",{class:"muted small",t:"iqCorrectLabel"}),
-            h("div",{class:"num-big"}, correctCount + " / " + deck.length)
-          ),
-          h("div",{class:"stat-box"},
-            h("span",{class:"muted small",t:"iqAvgTimeLabel"}),
-            h("div",{class:"num-big"}, avgSec + " s")
-          )
-        ),
-        h("p",{class:"notice small",t:"iqNote"}),
-        retryBtn
-      )
-    );
-    onLang = renderIqResult;
-  }
-
-  renderQuestion();
-}
-
-/* ========== بوابة حدود الاختبار المجاني ========== */
-function startTestFlow(){
-  const lim = getLimits();
-  const cfg = getSiteCfg();
-  if (!isPro() && lim.tests >= cfg.freeTests){
-    const btnPro = h("button",{type:"button",class:"gold block",t:"goProPage"});
-    btnPro.addEventListener("click", eventsAndPro);
-    screen("test", h("section",{class:"card center"},
-      h("span",{class:"badge err"},"LIMIT"),
-      h("h2",{t:"limitTestTitle",style:"margin-top:10px"}),
-      h("p",{class:"muted",t:"limitTestText"}),
-      btnPro
-    ));
-    onLang = startTestFlow;
-    return;
-  }
-  applyDarkAccent();
-  data = fresh();
-  instructions(1);
-}
-function instructions(n){
-  const run = [reaction, stroop, digits, hunt][n-1];
-  screen("test", frameFor(n,
-    h("p",{class:"muted small",t:"step",p:{a:n}}),
-    h("h2",{t:"n"+n}), h("p",{t:"h"+n}),
-    navButton("begin", run)));
-}
-
-/* ========== 1. رد الفعل (أحمر انتظار / أخضر ضغط / برتقالي مبكر — ثابت ضد :hover) ========== */
-function reaction(){
-  const R = data.reaction, TOTAL = 5;
-  const left = h("span"), right = h("span");
-  const labelEl = h("span");
-  const liveEl = h("span",{class:"live-ms"}); liveEl.hidden = true;
-  const pad = h("button",{type:"button",class:"pad"}, labelEl, liveEl);
-  const after = h("div");
-  screen("test", frameFor(1, h("h2",{t:"n1"}), h("div",{class:"status"},left,right), pad, after));
-  let phase, t0 = 0, readyAt = 0, rafId = 0;
-
-  function stopLive(){ if (rafId){ cancelAnimationFrame(rafId); rafId = 0; } }
-  function record(rt, timedOut){
-    stopLive(); R.times.push(rt); readyAt = performance.now() + 300;
-    const done = R.times.length >= TOTAL;
-    T(left,"trial",{a:R.times.length, b:TOTAL});
-    const msgKey = timedOut ? (done ? "timeoutDone" : "timeoutMsg") : (done ? "msDone" : "msNext");
-    set(done ? "done" : "shown", timedOut ? "timeout" : "", msgKey, {a:rt}, false);
-    if (done){
-      saveLog({ ts: Date.now(), avg: Math.round(mean(R.times)), early: R.early, src: "test" });
-      restartTrial = null;
-      after.append(navButton("next", () => instructions(2)));
-      shownAt = performance.now();
-    }
-  }
-  function tickLive(){
-    if (phase !== "go") return;
-    const elapsed = Math.round(performance.now() - t0);
-    if (elapsed >= MAX_RT_MS){ liveEl.textContent = MAX_RT_MS + " ms"; record(MAX_RT_MS, true); return; }
-    liveEl.textContent = elapsed + " ms";
-    rafId = requestAnimationFrame(tickLive);
-  }
-  function status(){ T(left,"trial",{a:Math.min(R.times.length+1,TOTAL), b:TOTAL}); T(right,"early_n",{a:R.early}); }
-  function set(p, cls, key, params, showLive){
-    stopLive(); phase = p; pad.className = cls ? ("pad " + cls) : "pad";
-    T(labelEl, key, params); liveEl.hidden = !showLive;
-    if (showLive){ liveEl.textContent = "0 ms"; rafId = requestAnimationFrame(tickLive); }
-  }
-  function idle(){ clearTimers(); stopLive(); status(); set("idle","","tapStart",null,false); }
-  function falseStart(){ clearTimers(); stopLive(); R.early++; status(); readyAt = performance.now()+300; set("early","early","tooSoon",null,false); }
-  function arm(){
-    set("wait","wait","waitG",null,false);
-    later(() => nextFrame(() => { t0 = performance.now(); set("go","go","goNow",null,true); }), 1500 + randInt(2500));
-  }
-  function press(){
-    const now = performance.now();
-    if (phase === "wait") return falseStart();
-    if (phase === "go"){
-      const rt = Math.min(MAX_RT_MS, Math.round(now - t0));
-      if (rt < 100) return falseStart();
-      record(rt, rt >= MAX_RT_MS);
-      return;
-    }
-    if (phase !== "done" && now >= readyAt) arm();
-  }
-  onPress(pad, press);
-  pad.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); if (!e.repeat) press(); } });
-  pad.addEventListener("keyup", e => { if (e.key === " ") e.preventDefault(); });
-  restartTrial = () => { stopLive(); idle(); };
-  idle(); pad.focus({preventScroll:true});
-}
-
-/* ========== 2. ستروب ========== */
-const COLORS = [["red","#f87171"],["blue","#60a5fa"],["green","#34d399"],["yellow","#facc15"]];
-function stroop(){
-  const S = data.stroop, TOTAL = 12;
-  const inks = shuffle([0,1,2,3,0,1,2,3,0,1,2,3]);
-  const left = h("span"), right = h("span");
-  const word = h("div",{class:"word"});
-  const answers = h("div",{class:"answers"});
-  const fb = h("p",{class:"feedback",role:"status"});
-  let t0 = 0, open = false;
-  COLORS.forEach((c,i) => {
-    const b = h("button",{type:"button",t:c[0]});
-    onPress(b, () => answer(i));
-    answers.append(b);
-  });
-  screen("test", frameFor(2, h("h2",{t:"n2"}), h("div",{class:"status"},left,right),
-    h("div",{class:"stage"},word), h("p",{class:"center muted",t:"pick"}), answers, fb));
-  function step(){
-    clearTimers(); open = false;
-    if (S.i >= TOTAL) return instructions(3);
-    T(left,"question",{a:S.i+1,b:TOTAL}); T(right,"errors_n",{a:S.errors});
-    T(fb,null); T(word,null);
-    later(() => nextFrame(() => {
-      const ink = inks[S.i], meaning = (ink + 1 + randInt(3)) % 4;
-      word.style.color = COLORS[ink][1];
-      T(word, COLORS[meaning][0]);
-      t0 = performance.now(); open = true;
-    }), 350);
-  }
-  function answer(i){
-    if (!open) return;
-    const rt = performance.now() - t0;
-    if (rt < 100) return;
-    open = false;
-    const ok = i === inks[S.i];
-    if (ok){ S.correct++; S.times.push(rt); } else S.errors++;
-    S.i++;
-    fb.className = "feedback " + (ok?"ok":"bad");
-    T(fb, ok?"correct":"wrong"); T(right,"errors_n",{a:S.errors});
-    later(step, 450);
-  }
-  keyHandler = e => { if (!e.repeat && /^[1-4]$/.test(e.key)) answer(+e.key - 1); };
-  restartTrial = step;
-  onLang = () => { if (open) step(); };
-  step();
-}
-
-/* ========== 3. ذاكرة الأرقام ========== */
-function toAsciiDigits(s){
-  return s.replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0)-0x0660)
-          .replace(/[\u06F0-\u06F9]/g, c => c.charCodeAt(0)-0x06F0)
-          .replace(/\D/g,"");
-}
-function digits(){
-  const D = data.digit, MAX = 9;
-  const left = h("span"), right = h("span");
-  const show = h("div",{class:"digits"});
-  const label = h("p",{class:"center muted"});
-  const input = h("input",{class:"num",type:"text",inputmode:"numeric",autocomplete:"off",maxlength:"12","aria-labelledby":"digitLabel"});
-  label.id = "digitLabel";
-  const ok = h("button",{type:"submit",class:"primary",t:"submit"});
-  const no = h("button",{type:"button",t:"forgot"});
-  const form = h("form",{novalidate:""}, input, h("div",{class:"row"},ok,no));
-  const fb = h("p",{class:"feedback",role:"status"});
-  let seq = "", open = false;
-  screen("test", frameFor(3, h("h2",{t:"n3"}), h("div",{class:"status"},left,right),
-    h("div",{class:"stage"},show), label, form, fb));
-  function makeSeq(n){
-    let s = "";
-    while (s.length < n){ const d = String(randInt(10)); if (d !== s.slice(-1)) s += d; }
-    return s;
-  }
-  function step(){
-    clearTimers(); open = false;
-    if (D.done) return instructions(4);
-    seq = makeSeq(D.len);
-    input.value = ""; form.hidden = true; T(fb,null);
-    T(left,"length",{a:D.len}); T(right,"errors_n",{a:D.total-D.correct});
-    T(label,"memorize"); show.textContent = "•••";
-    later(() => {
-      show.textContent = seq;
-      later(() => {
-        show.textContent = "?"; T(label,"typeIt"); form.hidden = false; open = true;
-        input.focus({preventScroll:true});
-      }, 380 + 90 * seq.length);
-    }, 350);
-  }
-  function grade(value){
-    if (!open) return;
-    open = false; form.hidden = true;
-    const good = value === seq;
-    D.total++;
-    if (good){
-      D.correct++; D.longest = Math.max(D.longest, seq.length); D.fails = 0;
-      if (D.len >= MAX) D.done = true; else D.len++;
-    } else {
-      D.fails++;
-      if (D.fails >= 2) D.done = true;
-    }
-    show.textContent = seq;
-    fb.className = "feedback " + (good?"ok":"bad");
-    T(fb, good?"correct":"was", {a:seq});
-    T(right,"errors_n",{a:D.total-D.correct});
-    later(step, good ? 800 : 1700);
-  }
-  function handleConfirm(){
-    const v = toAsciiDigits(input.value);
-    if (!open) return;
-    if (!v){ fb.className="feedback bad"; T(fb,"empty"); input.focus({preventScroll:true}); return; }
-    grade(v);
-  }
-  input.addEventListener("input", () => {
-    const v = toAsciiDigits(input.value);
-    if (v !== input.value) input.value = v;
-  });
-  form.addEventListener("submit", e => { e.preventDefault(); handleConfirm(); });
-  ok.addEventListener("click", e => { e.preventDefault(); handleConfirm(); });
-  no.addEventListener("click", () => grade(""));
-  restartTrial = step;
-  step();
-}
-
-/* ========== 4. البحث البصري ========== */
-function hunt(){
-  const H = data.hunt, SIZES = [4,5,6,6,7];
-  const pairs = shuffle([["6","9"],["O","Q"],["8","B"],["E","F"],["p","q"],["M","N"]]);
-  const left = h("span"), right = h("span");
-  const grid = h("div",{class:"hunt"});
-  const fb = h("p",{class:"feedback",role:"status"});
-  let t0 = 0, open = false;
-  screen("test", frameFor(4, h("h2",{t:"n4"}), h("div",{class:"status"},left,right),
-    h("p",{class:"center muted",t:"find"}), grid, fb));
-  function step(){
-    clearTimers(); open = false;
-    if (H.i >= SIZES.length){
-      if (!isPro()) incTestLimit();
-      return results();
-    }
-    const n = SIZES[H.i], pair = pairs[H.i], flip = randInt(2), target = randInt(n*n);
-    T(left,"round",{a:H.i+1,b:SIZES.length}); T(right,"errors_n",{a:H.errors});
-    T(fb,null); grid.replaceChildren();
-    grid.style.gridTemplateColumns = "repeat(" + n + ",minmax(0,1fr))";
-    later(() => nextFrame(() => {
-      for (let i=0;i<n*n;i++){
-        const b = h("button",{type:"button"});
-        b.textContent = pair[i === target ? 1-flip : flip];
-        b.addEventListener("click", () => choose(b, i === target));
-        grid.append(b);
-      }
-      t0 = performance.now(); open = true;
-    }), 400);
-  }
-  function choose(b, good){
-    if (!open || b.classList.contains("wrong")) return;
-    if (!good){
-      H.errors++; b.classList.add("wrong");
-      T(right,"errors_n",{a:H.errors}); fb.className="feedback bad"; T(fb,"wrong");
-      return;
-    }
-    const elapsed = performance.now() - t0;
-    if (elapsed < 100) return;
-    open = false; H.times.push(elapsed); H.i++;
-    b.classList.add("hit"); fb.className="feedback ok"; T(fb,"found");
-    later(step, 650);
-  }
-  restartTrial = step;
-  step();
-}
-
-/* ========== الحساب والنتيجة ========== */
-function compute(){
-  const R=data.reaction, S=data.stroop, D=data.digit, H=data.hunt;
-  if (R.times.length !== 5 || S.i !== 12 || !D.done || H.times.length !== 5) return null;
-  const speed = (v,best,worst) => clamp((worst-v)/(worst-best));
-  const rAvg = mean(R.times);
-  const rScore = clamp(100*speed(rAvg,200,600) - Math.min(32,8*R.early), 0, 100);
-  const sAcc = S.correct/12, sAvg = mean(S.times);
-  const sScore = sAvg === null ? 0 : 100*clamp((sAcc-.25)/.75)*(.6+.4*speed(sAvg,700,2500));
-  const dAcc = D.total ? D.correct/D.total : 0;
-  const dScore = 100*(.8*clamp((D.longest-2)/6) + .2*dAcc);
-  const hAvg = mean(H.times);
-  const hScore = 100*(5/(5+H.errors))*(.4+.6*speed(hAvg,1200,10000));
-  return {
-    scores:[rScore,sScore,dScore,hScore],
-    total: Math.round((rScore+sScore+dScore+hScore)/4),
-    rAvg:Math.round(rAvg), rMin:Math.min(...R.times), rMax:Math.max(...R.times), early:R.early,
-    sPct:Math.round(sAcc*100), sAvg, sErr:S.errors, sOk:S.correct,
-    span:D.longest, dOk:D.correct, dTotal:D.total,
-    hAvg, hMax:Math.max(...H.times), hErr:H.errors
+  const res = {
+    rt: [], early: 0,
+    stroopOk: 0, stroopTotal: STROOP_POOL.length, stroopTimes: [], stroopErrs: 0,
+    spanMax: 0, spanOk: 0,
+    huntTimes: [], huntErrs: 0
   };
-}
-function weaknesses(r){
-  const list = [], sec = v => (v/1000).toFixed(1);
-  if (r.rAvg > 350) list.push(["w_slow",r.rAvg]);
-  if (r.early > 0) list.push(["w_early",r.early]);
-  if (r.rMax - r.rMin > 200) list.push(["w_vary",r.rMax-r.rMin]);
-  if (r.sErr > 0) list.push(["w_serr",r.sErr]);
-  if (r.sAvg !== null && r.sAvg > 1400) list.push(["w_sslow",(r.sAvg/1000).toFixed(2)]);
-  if (r.span < 6) list.push(["w_span",r.span]);
-  if (r.hErr > 0) list.push(["w_herr",r.hErr]);
-  if (r.hAvg > 4000) list.push(["w_hslow",sec(r.hAvg)]);
-  return list;
-}
-function ring(score){
-  const NS = "http://www.w3.org/2000/svg", C = 2*Math.PI*80;
-  const svg = document.createElementNS(NS,"svg");
-  svg.setAttribute("viewBox","0 0 180 180"); svg.setAttribute("class","ring");
-  const add = (tag, attrs) => {
-    const el = document.createElementNS(NS,tag);
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
-    svg.append(el); return el;
-  };
-  add("circle",{class:"track",cx:90,cy:90,r:80});
-  if (score > 0) add("circle",{class:"value",cx:90,cy:90,r:80,transform:"rotate(-90 90 90)","stroke-dasharray":(C*score/100)+" "+C});
-  add("text",{x:90,y:92,"text-anchor":"middle","dominant-baseline":"middle"}).textContent = score;
-  return svg;
-}
-async function copy(text){
-  try { await navigator.clipboard.writeText(text); return true; } catch(e){}
-  const a = h("textarea"); a.value = text; a.style.position="fixed"; a.style.opacity="0";
-  document.body.append(a); a.select();
-  let ok = false; try { ok = document.execCommand("copy"); } catch(e){}
-  a.remove(); return ok;
-}
-function results(){
-  const r = compute();
-  if (!r) return home();
-  const sec = v => t("sec",{a:(v/1000).toFixed(2)}), ms = v => t("ms",{a:v});
-  const rows = [
-    [["avgRt",ms(r.rAvg)],["bestWorst","\u2066"+r.rMin+" / "+r.rMax+"\u2069"],["earlyL",r.early]],
-    [["acc","\u2066"+r.sPct+"% ("+r.sOk+"/12)\u2069"],["avgCorrect",r.sAvg===null?t("none"):sec(r.sAvg)],["errorsL",r.sErr]],
-    [["longest",r.span?t("digitsN",{a:r.span}):t("none")],["attempts","\u2066"+r.dOk+"/"+r.dTotal+"\u2069"]],
-    [["avgFind",sec(r.hAvg)],["slowest",sec(r.hMax)],["errorsL",r.hErr]]
-  ];
-  const band = r.total>=85?"b4":r.total>=70?"b3":r.total>=50?"b2":"b1";
-  const top = h("section",{class:"card center"}, h("h2",{t:"result"}), h("p",{class:"muted",t:"score"}), ring(r.total), h("h3",{t:band}));
-  const det = h("section",{class:"card section"}, h("h2",{t:"details"}));
-  const cards = h("div",{class:"grid2"});
-  rows.forEach((list,i) => {
-    const sc = Math.round(r.scores[i]);
-    const fill = h("i"); fill.style.width = sc+"%";
-    const dl = h("dl");
-    list.forEach(([k,v]) => { const dd = h("dd"); dd.textContent = v; dl.append(h("dt",{t:k}), dd); });
-    const val = h("b"); val.textContent = "\u2066"+sc+"/100\u2069";
-    cards.append(h("div",{class:"tile"}, h("div",{class:"head"},h("h3",{t:"n"+(i+1)}),val), h("div",{class:"bar"},fill), dl));
-  });
-  det.append(cards);
+  let stepIdx = 0;
 
-  const adv = h("section",{class:"card section"}, h("h2",{t:"advice"}));
-  const weak = weaknesses(r);
-  if (!weak.length) adv.append(h("p",{t:"noWeak"}));
-  weak.forEach(([k,v]) => adv.append(h("p",{class:"advice",t:k,p:{a:v}})));
-
-  const fb = h("p",{class:"feedback ok",role:"status"});
-  const copyBtn = h("button",{type:"button",class:"primary",t:"copy"});
-  copyBtn.addEventListener("click", async () => {
-    const s = t("share",{s:r.total, r:r.rAvg, a:r.sPct, d:r.span, h:(r.hAvg/1000).toFixed(1)}).replace(/[\u2068\u2069]/g,"");
-    const ok = await copy(s);
-    T(fb, ok ? "copied" : "manual");
-  });
-  const again = h("button",{type:"button",t:"again"});
-  again.addEventListener("click", home);
-  screen("test", top, det, adv, h("section",{class:"card section"}, h("div",{class:"row"},copyBtn,again), fb), renderPermissibleAdCard());
-  onLang = results;
-}
-
-/* ========== ساحة التدريب ========== */
-function trainer(){
-  const pro = isPro();
-  const lim = getLimits();
-  const cfg = getSiteCfg();
-  if (!pro && lim.trains >= cfg.freeTrains){
-    const btnPro = h("button",{type:"button",class:"gold block",t:"goProPage"});
-    btnPro.addEventListener("click", eventsAndPro);
-    screen("train",
-      h("section",{class:"card center"},
-        h("span",{class:"badge err"},"LIMIT"),
-        h("h2",{t:"limitTrainTitle",style:"margin-top:10px"}),
-        h("p",{class:"muted",t:"limitTrainText"}),
-        btnPro
-      )
-    );
-    onLang = trainer;
-    return;
+  function headerCard(){
+    const card = el("section", "card");
+    const steps = el("div", "steps");
+    for (let i = 0; i < 4; i++) steps.appendChild(el("span", i <= stepIdx ? "on" : ""));
+    const st = el("div", "status");
+    st.append(el("span", "", t("step", { a: stepIdx + 1 })), el("span", "", t(STEP_META[stepIdx].name)));
+    card.append(steps, st, el("h2", "", t(STEP_META[stepIdx].name)), el("p", "muted", t(STEP_META[stepIdx].help)));
+    return card;
   }
 
-  applyDarkAccent();
-  const TOTAL = 5;
-  let hits = [], early = 0, mode = "norm";
-  let phase = "idle", t0 = 0, readyAt = 0, rafId = 0;
-
-  const optVar = h("option",{value:"var",t:"modeVar"});
-  const optDisc = h("option",{value:"disc",t:"modeDisc"});
-  if (!pro){ optVar.disabled = true; optDisc.disabled = true; }
-  const modeSelect = h("select",{style:"padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0e121c"},
-    h("option",{value:"norm",t:"modeNorm"}), optVar, optDisc
-  );
-
-  const left = h("span"), right = h("span");
-  const labelEl = h("span");
-  const liveEl = h("span",{class:"live-ms"}); liveEl.hidden = true;
-  const pad = h("button",{type:"button",class:"pad"}, labelEl, liveEl);
-  const doneBanner = h("p",{class:"notice",hidden:""});
-
-  function stopLive(){ if (rafId){ cancelAnimationFrame(rafId); rafId = 0; } }
-  function waitWindow(){
-    if (mode === "var") return 800 + randInt(2700);
-    if (mode === "disc") return 2000 + randInt(3000);
-    return 1500 + randInt(2500);
+  function startStep(){
+    stopActive();
+    if (stepIdx === 0) runReaction();
+    else if (stepIdx === 1) runStroop();
+    else if (stepIdx === 2) runSpan();
+    else runHunt();
   }
-  function record(rt, timedOut){
-    stopLive(); hits.push(rt); readyAt = performance.now() + 250;
-    const complete = hits.length >= TOTAL;
-    T(left,"trial",{a:hits.length, b:TOTAL});
-    const msgKey = timedOut ? (complete ? "timeoutDone" : "timeoutMsg") : (complete ? "msDone" : "msNext");
-    set(complete ? "done" : "shown", timedOut ? "timeout" : "", msgKey, {a:rt}, false);
-    if (complete){
-      const avg = Math.round(mean(hits));
-      saveLog({ ts: Date.now(), avg, early, mode, src: "train" });
-      if (!pro) incTrainLimit();
-      doneBanner.hidden = false;
-      T(doneBanner, "sessDone", {a:avg, b:early});
-      hits = []; early = 0;
-      renderStatsCard();
+
+  function runReaction(){
+    const TRIALS = 4;
+    let trial = 1, state = "idle", timer = null, startT = 0, nextBtn = null;
+    const card = headerCard();
+    const tLbl = el("span", "", t("trial", { a: trial, b: TRIALS }));
+    const eLbl = el("span", "", t("early_n", { a: res.early }));
+    card.querySelector(".status").replaceChildren(tLbl, eLbl);
+
+    const pad = el("button", "pad", t("tapStart"));
+    pad.type = "button";
+    const liveMs = el("span", "live-ms", "");
+    pad.appendChild(liveMs);
+    const fb = el("p", "feedback");
+
+    function clearTimers(){ clearTimeout(timer); timer = null; }
+    function armWait(){
+      clearTimers();
+      state = "wait";
+      pad.className = "pad wait";
+      pad.firstChild.textContent = t("waitG");
+      liveMs.textContent = "";
+      fb.textContent = "";
+      const delay = 1100 + Math.random() * 1900;
+      timer = setTimeout(() => {
+        state = "go";
+        pad.className = "pad go";
+        pad.firstChild.textContent = t("goNow");
+        startT = performance.now();
+        timer = setTimeout(() => {
+          if (state !== "go") return;
+          state = "done";
+          res.rt.push(MAX_RT_MS);
+          pad.className = "pad timeout";
+          pad.firstChild.textContent = t("timeoutDone");
+          liveMs.textContent = MAX_RT_MS + " ms";
+          fb.className = "feedback bad";
+          fb.textContent = t("timeoutMsg");
+          if (trial < TRIALS){ trial++; tLbl.textContent = t("trial", { a: trial, b: TRIALS }); }
+          else nextBtn.disabled = false;
+        }, MAX_RT_MS);
+      }, delay);
     }
-  }
-  function tickLive(){
-    if (phase !== "go") return;
-    const elapsed = Math.round(performance.now() - t0);
-    if (elapsed >= MAX_RT_MS){ liveEl.textContent = MAX_RT_MS + " ms"; record(MAX_RT_MS, true); return; }
-    liveEl.textContent = elapsed + " ms";
-    rafId = requestAnimationFrame(tickLive);
-  }
-  function status(){ T(left,"trial",{a:Math.min(hits.length+1,TOTAL), b:TOTAL}); T(right,"early_n",{a:early}); }
-  function set(p, cls, key, params, showLive){
-    stopLive(); phase = p; pad.className = cls ? ("pad " + cls) : "pad";
-    T(labelEl, key, params); liveEl.hidden = !showLive;
-    if (showLive){ liveEl.textContent = "0 ms"; rafId = requestAnimationFrame(tickLive); }
-  }
-  function idle(){ clearTimers(); stopLive(); doneBanner.hidden = true; status(); set("idle","","tapStart",null,false); }
-  function falseStart(){ clearTimers(); stopLive(); early++; status(); readyAt = performance.now()+300; set("early","early","tooSoon",null,false); }
-  function arm(){
-    set("wait","wait","waitG",null,false);
-    later(() => nextFrame(() => { t0 = performance.now(); set("go","go","goNow",null,true); }), waitWindow());
-  }
-  function press(){
-    const now = performance.now();
-    if (phase === "wait") return falseStart();
-    if (phase === "go"){
-      const rt = Math.min(MAX_RT_MS, Math.round(now - t0));
-      if (rt < 100) return falseStart();
-      record(rt, rt >= MAX_RT_MS);
-      return;
-    }
-    if (phase === "done" && !pro){ trainer(); return; }
-    if (phase !== "done" && now >= readyAt) arm();
-  }
-  onPress(pad, press);
-  pad.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter"){ e.preventDefault(); if (!e.repeat) press(); } });
-  modeSelect.addEventListener("change", () => { mode = modeSelect.value; idle(); });
 
-  const statsWrap = h("div",{class:"section"});
-  function renderStatsCard(){
-    if (!pro){
-      const go = h("button",{type:"button",class:"gold small",t:"goProPage",style:"margin-top:8px"});
-      go.addEventListener("click", eventsAndPro);
-      statsWrap.replaceChildren(
-        h("section",{class:"card"},
-          h("div",{class:"head"}, h("h2",{t:"statsTitle"}), h("span",{class:"badge pro"},"PRO 🔒")),
-          h("p",{class:"muted small",t:"proLockedStats"}),
-          go
-        )
-      );
-      return;
-    }
-    const logs = loadLogs();
-    if (!logs.length){
-      statsWrap.replaceChildren(h("section",{class:"card"}, h("h2",{t:"statsTitle"}), h("p",{class:"notice",t:"noStats"})));
-      return;
-    }
-    const avgs = logs.map(x => x.avg);
-    const avg30 = Math.round(mean(avgs));
-    const best = Math.min(...avgs);
-    const delta = logs[0].avg - logs[logs.length-1].avg;
-    const deltaText = delta > 0 ? ("-" + delta + " ms") : delta < 0 ? ("+" + Math.abs(delta) + " ms") : "0 ms";
-    const grid = h("div",{class:"grid3"});
-    const box = (k,v) => h("div",{class:"stat-box"}, h("span",{class:"muted small",t:k}), h("div",{class:"num-big"},v));
-    grid.append(box("stAvg30", avg30+" ms"), box("stBest", best+" ms"), box("stDelta", deltaText), box("stCount", String(logs.length)));
-
-    const chart = h("div",{class:"chart"});
-    const maxV = Math.max(...avgs, 100);
-    logs.slice(-14).forEach((item, idx) => {
-      const bar = h("i"); bar.style.height = Math.max(12, Math.round((item.avg/maxV)*100)) + "%";
-      chart.append(h("div",{class:"col"}, h("span",{class:"val"}, String(item.avg)), bar, h("span",{class:"lbl"}, "#"+(idx+1))));
-    });
-
-    const csvBtn = h("button",{type:"button",class:"primary small",t:"exportCsv"});
-    csvBtn.addEventListener("click", () => {
-      const lines = ["date,avg_ms,early,mode,source"];
-      logs.forEach(x => lines.push([new Date(x.ts).toISOString(), x.avg, x.early||0, x.mode||"norm", x.src||"train"].join(",")));
-      const blob = new Blob([lines.join("\n")], {type:"text/csv;charset=utf-8"});
-      const a = h("a"); a.href = URL.createObjectURL(blob); a.download = "focus-pulse-30d.csv"; a.click();
-    });
-    const clearBtn = h("button",{type:"button",class:"small",t:"clearStats"});
-    clearBtn.addEventListener("click", () => { clearLogs(); renderStatsCard(); });
-
-    statsWrap.replaceChildren(
-      h("section",{class:"card"},
-        h("div",{class:"head"}, h("h2",{t:"statsTitle"}), h("span",{class:"badge pro"},"PRO")),
-        grid, chart, h("div",{class:"row"}, csvBtn, clearBtn)
-      )
-    );
-  }
-
-  renderStatsCard();
-  screen("train",
-    h("section",{class:"card"},
-      h("h2",{t:"trainTitle"}),
-      h("p",{class:"muted small",t:"trainSub"}),
-      h("div",{class:"row",style:"align-items:center;margin-bottom:10px"}, h("label",{class:"small",t:"modeLbl"}), modeSelect),
-      h("div",{class:"status"},left,right), pad, doneBanner
-    ),
-    statsWrap,
-    renderPermissibleAdCard()
-  );
-  restartTrial = () => { stopLive(); idle(); };
-  idle();
-  onLang = trainer;
-}
-
-/* ========== الفعاليات وتحديات بريميوم الـ 4 وتفعيل بريميوم ========== */
-function eventsAndPro(){
-  applyDarkAccent();
-  const pro = isPro();
-  const cfg = getEventsCfg();
-  const evGrid = h("div",{class:"grid2"});
-  [["ev1","ev1B","ev1T","ev1D"],["ev2","ev2B","ev2T","ev2D"],["ev3","ev3B","ev3T","ev3D"]].forEach(([id,b,ti,d]) => {
-    if (!cfg[id]) return;
-    evGrid.append(h("div",{class:"tile"},
-      h("div",{}, h("span",{class:"badge pro small",t:b}), h("b",{t:ti,style:"margin-top:6px"}), h("p",{class:"muted small",t:d,style:"margin-top:4px"}))
-    ));
-  });
-  const evCard = h("section",{class:"card"}, h("h2",{t:"evTitle"}), h("p",{class:"muted small",t:"evSub"}), evGrid);
-
-  const labGrid = h("div",{class:"grid2"});
-  const proChallenges = [
-    ["p1T","p1D", playDistractionShield],
-    ["p2T","p2D", playPatternMemory],
-    ["p3T","p3D", playTimedPulse],
-    ["p4T","p4D", playTwinMatch]
-  ];
-  proChallenges.forEach(([tk, dk, fn]) => {
-    const actBtn = h("button",{type:"button", class: pro ? "primary small" : "small", t: pro ? "playBtn" : "lockedBtn"});
-    if (!pro) actBtn.disabled = true;
-    else actBtn.addEventListener("click", fn);
-    labGrid.append(
-      h("div",{class:"tile"},
-        h("div",{}, h("span",{class:"badge pro small"},"PRO"), h("b",{t:tk,style:"margin-top:6px"}), h("p",{class:"muted small",t:dk,style:"margin-top:4px"})),
-        actBtn
-      )
-    );
-  });
-  const labCard = h("section",{class:"card"},
-    h("div",{class:"head"}, h("h2",{t:"proLabTitle"}), h("span",{class:"badge pro"},"PRO")),
-    h("p",{class:"muted small",t: pro ? "proLabSub" : "proLabLocked"}),
-    labGrid
-  );
-
-  let proCard;
-  if (pro){
-    const expDate = new Date(getProExp()).toLocaleDateString(lang === "ar" ? "ar-JO" : "en-US");
-    proCard = h("section",{class:"card"},
-      h("span",{class:"badge pro"},"PRO"),
-      h("h2",{t:"proActiveTitle",style:"margin-top:8px"}),
-      h("p",{class:"muted",t:"proActiveText",p:{d:expDate}})
-    );
-  } else {
-    const inp = h("input",{class:"txt",type:"text",placeholder:t("redeemPlaceholder"),dir:"ltr"});
-    const fb = h("p",{class:"feedback"});
-    const btn = h("button",{type:"button",class:"gold block",t:"redeemBtn"});
-    btn.addEventListener("click", () => {
-      const code = inp.value.trim().toUpperCase();
-      const keys = getKeys();
-      const idx = keys.indexOf(code);
-      if (!code || idx === -1){
-        fb.className = "feedback bad"; T(fb, "redeemBad"); return;
-      }
-      keys.splice(idx, 1); setKeys(keys);
-      activatePro30();
-      fb.className = "feedback ok"; T(fb, "redeemOk");
-      later(eventsAndPro, 600);
-    });
-    proCard = h("section",{class:"card"},
-      h("h2",{t:"redeemTitle"}),
-      h("p",{class:"muted small",t:"redeemSub"}),
-      inp, btn, fb
-    );
-  }
-
-  screen("events", proCard, labCard, evCard, renderPermissibleAdCard());
-  onLang = eventsAndPro;
-}
-
-/* --- تحدي بريميوم 1: التركيز وسط التشتت --- */
-function playDistractionShield(){
-  if (!isPro()) return eventsAndPro();
-  applyDarkAccent();
-  const TOTAL = 5;
-  const rules = ["normal", "double"];
-  let rIdx = 0, qualitySum = 0, rts = [], phase = "idle", currentRule = "normal", t0 = 0, tapCount = 0, rafId = 0;
-
-  const left = h("span"), right = h("span");
-  const ruleBanner = h("div",{class:"rule-banner"}); ruleBanner.hidden = true;
-  const lbl = h("span"), live = h("span",{class:"live-ms"}); live.hidden = true;
-  const pad = h("button",{type:"button",class:"pad"}, ruleBanner, lbl, live);
-  const fb = h("p",{class:"feedback"});
-  const decoys = ["FAKE!", "NO!", "WAIT!", "TAP!"];
-
-  function stopLive(){ if (rafId){ cancelAnimationFrame(rafId); rafId = 0; } }
-  function clearDecoys(){ pad.querySelectorAll(".distractor-pop").forEach(x => x.remove()); }
-  function spawnDecoy(){
-    if (phase !== "wait" && phase !== "go") return;
-    const d = h("span",{class:"distractor-pop"});
-    d.textContent = decoys[randInt(decoys.length)];
-    d.style.top = (28 + randInt(52)) + "%";
-    d.style.insetInlineStart = (10 + randInt(65)) + "%";
-    pad.append(d);
-    later(() => d.remove(), 700);
-    later(spawnDecoy, 800 + randInt(800));
-  }
-  function speedFactor(ms){
-    return clamp((1300 - ms) / 1050, 0.1, 1.0);
-  }
-  function finishRound(ok, msgKey, rt){
-    stopLive(); clearDecoys(); ruleBanner.hidden = true;
-    rIdx++;
-    if (rt != null) rts.push(rt);
-    if (ok) qualitySum += speedFactor(rt || MAX_RT_MS);
-    fb.className = "feedback " + (ok ? "ok" : "bad");
-    T(fb, msgKey);
-    if (rIdx >= TOTAL){
-      phase = "done"; pad.className = "pad"; live.hidden = true; T(lbl,"done");
-      const finalRatio = clamp(qualitySum / TOTAL, 0, 1);
-      const avgMs = rts.length ? Math.round(mean(rts)) : MAX_RT_MS;
-      screen("events", challengeEvalCard("p1T", finalRatio, t("avgRt") + ": " + t("ms",{a:avgMs}), eventsAndPro));
-      return;
-    }
-    phase = "shown"; pad.className = "pad"; live.hidden = true;
-    T(left,"round",{a:rIdx+1,b:TOTAL});
-    T(lbl, rt ? "msNext" : "tapStart", rt ? {a:rt} : null);
-  }
-  function tick(){
-    if (phase !== "go") return;
-    const e = Math.round(performance.now() - t0);
-    if (e >= MAX_RT_MS){
-      live.textContent = MAX_RT_MS + " ms";
-      finishRound(false, "ruleMissed", MAX_RT_MS);
-      return;
-    }
-    live.textContent = e + " ms";
-    rafId = requestAnimationFrame(tick);
-  }
-  function arm(){
-    clearDecoys(); tapCount = 0; T(fb,null);
-    currentRule = rules[randInt(rules.length)];
-    const ruleTextKey = currentRule === "double" ? "ruleDouble" : "ruleNormal";
-    ruleBanner.hidden = false; T(ruleBanner, ruleTextKey);
-    later(() => { ruleBanner.hidden = true; }, 1050);
-
-    phase = "wait"; pad.className = "pad wait"; live.hidden = true; T(lbl,"waitG");
-    spawnDecoy();
-    later(() => {
-      if (phase !== "wait") return;
-      phase = "go"; pad.className = "pad go"; T(lbl,"goNow"); live.hidden = false; live.textContent = "0 ms";
-      t0 = performance.now();
-      rafId = requestAnimationFrame(tick);
-    }, 1400 + randInt(2000));
-  }
-  onPress(pad, () => {
-    if (phase === "idle" || phase === "shown") return arm();
-    if (phase === "go"){
-      const rt = Math.min(MAX_RT_MS, Math.round(performance.now() - t0));
-      if (currentRule === "double"){
-        tapCount++;
-        if (tapCount >= 2) return finishRound(true, "ruleOk", rt);
+    pad.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      if (state === "idle"){ armWait(); return; }
+      if (state === "wait"){
+        clearTimers();
+        res.early++;
+        eLbl.textContent = t("early_n", { a: res.early });
+        state = "early";
+        pad.className = "pad early";
+        pad.firstChild.textContent = t("tooSoon");
+        liveMs.textContent = "";
         return;
       }
-      return finishRound(true, "ruleOk", rt);
-    }
-  });
-
-  T(left,"round",{a:1,b:TOTAL}); T(right,"errors_n",{a:0}); T(lbl,"tapStart");
-  screen("events", h("section",{class:"card"}, h("h2",{t:"p1T"}), h("p",{class:"muted small",t:"p1H"}), h("div",{class:"status"},left,right), pad, fb));
-}
-
-/* --- تحدي بريميوم 2: ذاكرة الأنماط المتسلسلة (6 جولات) --- */
-function playPatternMemory(){
-  if (!isPro()) return eventsAndPro();
-  applyDarkAccent();
-  const ROUNDS = 6;
-  const tileColors = ["#6366f1","#0d9488","#d97706","#db2777","#2563eb","#16a34a"];
-  let rIdx = 0, wins = 0, seq = [], stepIdx = 0, canTap = false;
-  const statusLbl = h("p",{class:"center muted"});
-  const fb = h("p",{class:"feedback"});
-  const grid = h("div",{class:"pattern-grid"});
-  const cells = Array.from({length:9}, (_,i) => {
-    const c = h("button",{type:"button",class:"pattern-cell"});
-    c.addEventListener("click", () => {
-      if (!canTap) return;
-      const activeCol = tileColors[(rIdx + i) % tileColors.length];
-      if (i === seq[stepIdx]){
-        c.style.background = activeCol; c.classList.add("lit");
-        later(() => { c.style.background = ""; c.classList.remove("lit"); }, 200);
-        stepIdx++;
-        if (stepIdx >= seq.length){
-          canTap = false; wins++; rIdx++;
-          fb.className = "feedback ok"; T(fb,"patternOk");
-          later(startRound, 650);
-        }
-      } else {
-        canTap = false; rIdx++;
-        fb.className = "feedback bad"; T(fb,"patternFail");
-        later(startRound, 800);
+      if (state === "early"){ armWait(); return; }
+      if (state === "go"){
+        clearTimers();
+        const elapsed = Math.min(MAX_RT_MS, Math.max(40, Math.round(performance.now() - startT)));
+        res.rt.push(elapsed);
+        state = "done";
+        pad.className = "pad";
+        pad.firstChild.textContent = t("msDone", { a: elapsed });
+        liveMs.textContent = elapsed + " ms";
+        fb.className = "feedback ok";
+        fb.textContent = t("msNext", { a: elapsed });
+        if (trial < TRIALS){ trial++; tLbl.textContent = t("trial", { a: trial, b: TRIALS }); }
+        else nextBtn.disabled = false;
       }
     });
-    grid.append(c);
-    return c;
-  });
 
-  function startRound(){
-    clearTimers(); canTap = false; stepIdx = 0; T(fb,null);
-    if (rIdx >= ROUNDS){
-      screen("events", challengeEvalCard("p2T", wins / ROUNDS, wins + " / " + ROUNDS, eventsAndPro));
-      return;
-    }
-    T(statusLbl,"patternRound",{a:rIdx+1});
-    const len = 3 + Math.floor(rIdx / 2) + (rIdx >= 4 ? 1 : 0);
-    seq = Array.from({length:len}, () => randInt(9));
-    T(fb,"patternWatch");
-    seq.forEach((cellIdx, k) => {
-      const col = tileColors[(rIdx + cellIdx) % tileColors.length];
-      later(() => { cells[cellIdx].style.background = col; cells[cellIdx].classList.add("lit"); }, 450 + k*560);
-      later(() => { cells[cellIdx].style.background = ""; cells[cellIdx].classList.remove("lit"); }, 820 + k*560);
-    });
-    later(() => { canTap = true; T(fb,"patternPlay"); }, 450 + len*560);
+    nextBtn = el("button", "primary block", t("next"));
+    nextBtn.disabled = true;
+    nextBtn.onclick = () => { stepIdx++; startStep(); };
+    onAway = () => { clearTimers(); state = "idle"; pad.className = "pad"; pad.firstChild.textContent = t("tapStart"); liveMs.textContent = ""; fb.textContent = ""; };
+    stopFn = clearTimers;
+    card.append(pad, fb, nextBtn);
+    app.replaceChildren(card);
   }
 
-  screen("events", h("section",{class:"card"}, h("h2",{t:"p2T"}), h("p",{class:"muted small",t:"p2H"}), statusLbl, grid, fb));
-  startRound();
+  function runStroop(){
+    const limitSec = Number(getCfg().stroopSec) || 4.5;
+    let idx = 0, qStart = 0, left = limitSec, iv = null, locked = false;
+    const card = headerCard();
+    const qLbl = el("span", "", t("question", { a: 1, b: STROOP_POOL.length }));
+    const tmLbl = el("span", "countdown-pill", t("secLeft", { a: left.toFixed(1) }));
+    card.querySelector(".status").replaceChildren(qLbl, tmLbl);
+
+    const stage = el("div", "stage");
+    const wordEl = el("div", "word");
+    stage.append(wordEl, el("p", "muted small", t("pick")));
+    const grid = el("div", "answers");
+    const btns = {};
+    ["red","blue","green","yellow"].forEach(c => {
+      const b = el("button", "", t(c));
+      b.type = "button";
+      b.onclick = () => choose(c);
+      btns[c] = b;
+      grid.appendChild(b);
+    });
+    const fb = el("p", "feedback");
+
+    function stopTimer(){ clearInterval(iv); iv = null; }
+    function choose(c){
+      if (locked) return;
+      locked = true;
+      stopTimer();
+      const item = STROOP_POOL[idx];
+      const dt = (performance.now() - qStart) / 1000;
+      if (c === item.ink){
+        res.stroopOk++;
+        res.stroopTimes.push(dt);
+        fb.className = "feedback ok"; fb.textContent = t("correct");
+      } else {
+        res.stroopErrs++;
+        fb.className = "feedback bad"; fb.textContent = t("wrong");
+      }
+      setTimeout(() => { idx++; showQ(); }, 450);
+    }
+
+    function showQ(){
+      stopTimer();
+      if (idx >= STROOP_POOL.length){ stepIdx++; startStep(); return; }
+      locked = false;
+      const item = STROOP_POOL[idx];
+      qLbl.textContent = t("question", { a: idx + 1, b: STROOP_POOL.length });
+      wordEl.textContent = t(item.word);
+      wordEl.style.color = item.ink === "red" ? "#f87171" : item.ink === "blue" ? "#60a5fa" : item.ink === "green" ? "#34d399" : "#facc15";
+      fb.textContent = "";
+      left = limitSec;
+      tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
+      qStart = performance.now();
+      iv = setInterval(() => {
+        left = Math.max(0, left - 0.1);
+        tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
+        if (left <= 0){
+          stopTimer();
+          if (!locked){
+            locked = true;
+            res.stroopErrs++;
+            fb.className = "feedback bad"; fb.textContent = t("timeOutLoss");
+            setTimeout(() => { idx++; showQ(); }, 550);
+          }
+        }
+      }, 100);
+    }
+
+    const onKey = e => {
+      const map = { "1":"red", "2":"blue", "3":"green", "4":"yellow" };
+      if (map[e.key]) choose(map[e.key]);
+    };
+    document.addEventListener("keydown", onKey);
+    stopFn = () => { stopTimer(); document.removeEventListener("keydown", onKey); };
+    onAway = showQ;
+    card.append(stage, grid, fb);
+    app.replaceChildren(card);
+    showQ();
+  }
+
+  function runSpan(){
+    let len = 3, misses = 0, seq = "", hideTimer = null, phase = "watch";
+    const card = headerCard();
+    const lLbl = el("span", "", t("length", { a: len }));
+    const mLbl = el("span", "", t("errors_n", { a: misses }));
+    card.querySelector(".status").replaceChildren(lLbl, mLbl);
+
+    const stage = el("div", "stage");
+    const disp = el("div", "digits");
+    const inp = document.createElement("input");
+    inp.className = "num"; inp.inputMode = "numeric"; inp.maxLength = 14; inp.hidden = true;
+    stage.append(disp, inp);
+
+    const row = el("div", "row");
+    const subBtn = el("button", "primary", t("submit")); subBtn.hidden = true;
+    const fgtBtn = el("button", "", t("forgot")); fgtBtn.hidden = true;
+    row.append(subBtn, fgtBtn);
+    const fb = el("p", "feedback");
+
+    function makeSeq(n){
+      let s = "";
+      for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 10);
+      return s;
+    }
+
+    function startRound(){
+      clearTimeout(hideTimer);
+      phase = "watch";
+      seq = makeSeq(len);
+      lLbl.textContent = t("length", { a: len });
+      mLbl.textContent = t("errors_n", { a: misses });
+      disp.hidden = false; disp.textContent = seq;
+      inp.hidden = true; inp.value = "";
+      subBtn.hidden = true; fgtBtn.hidden = true;
+      fb.textContent = t("memorize"); fb.className = "feedback muted";
+      const showMs = 950 + len * 140;
+      hideTimer = setTimeout(() => {
+        phase = "input";
+        disp.hidden = true;
+        inp.hidden = false; subBtn.hidden = false; fgtBtn.hidden = false;
+        fb.textContent = t("typeIt");
+        inp.focus();
+      }, showMs);
+    }
+
+    function finishRound(ok, forgot){
+      if (phase !== "input") return;
+      phase = "done";
+      if (ok){
+        res.spanOk++;
+        if (len > res.spanMax) res.spanMax = len;
+        fb.className = "feedback ok"; fb.textContent = t("correct");
+        len++; misses = 0;
+      } else {
+        misses++;
+        fb.className = "feedback bad"; fb.textContent = forgot ? t("was", { a: seq }) : t("was", { a: seq });
+        if (misses >= 2){
+          setTimeout(() => { stepIdx++; startStep(); }, 700);
+          return;
+        }
+      }
+      setTimeout(startRound, 650);
+    }
+
+    subBtn.onclick = () => {
+      const v = inp.value.trim();
+      if (!v){ fb.className = "feedback bad"; fb.textContent = t("empty"); return; }
+      finishRound(v === seq, false);
+    };
+    fgtBtn.onclick = () => finishRound(false, true);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") subBtn.click(); });
+
+    stopFn = () => clearTimeout(hideTimer);
+    onAway = startRound;
+    card.append(stage, row, fb);
+    app.replaceChildren(card);
+    startRound();
+  }
+
+  function runHunt(){
+    const ROUNDS = 3, limitSec = Number(getCfg().searchSec) || 12;
+    let round = 1, rStart = 0, left = limitSec, iv = null, done = false;
+    const card = headerCard();
+    const rLbl = el("span", "", t("round", { a: round, b: ROUNDS }));
+    const tmLbl = el("span", "countdown-pill", t("secLeft", { a: left.toFixed(1) }));
+    card.querySelector(".status").replaceChildren(rLbl, tmLbl);
+
+    const prompt = el("p", "muted center", t("find"), { style:"margin-bottom:10px" });
+    const grid = el("div", "hunt");
+    const fb = el("p", "feedback");
+
+    function stopIv(){ clearInterval(iv); iv = null; }
+    function buildRound(){
+      stopIv();
+      done = false;
+      const size = round === 1 ? 5 : round === 2 ? 6 : 7;
+      const [mainSym, oddSym] = PAIRS[(round + Math.floor(Math.random()*PAIRS.length)) % PAIRS.length];
+      const oddIdx = Math.floor(Math.random() * size * size);
+      rLbl.textContent = t("round", { a: round, b: ROUNDS });
+      fb.textContent = "";
+      grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+      grid.innerHTML = "";
+      for (let i = 0; i < size * size; i++){
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = i === oddIdx ? oddSym : mainSym;
+        b.onclick = () => {
+          if (done) return;
+          if (i === oddIdx){
+            done = true;
+            stopIv();
+            b.className = "hit";
+            res.huntTimes.push((performance.now() - rStart) / 1000);
+            fb.className = "feedback ok"; fb.textContent = t("found");
+            setTimeout(() => {
+              if (round < ROUNDS){ round++; buildRound(); }
+              else finishTest();
+            }, 450);
+          } else {
+            res.huntErrs++;
+            b.className = "wrong";
+          }
+        };
+        grid.appendChild(b);
+      }
+      left = limitSec;
+      tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
+      rStart = performance.now();
+      iv = setInterval(() => {
+        left = Math.max(0, left - 0.1);
+        tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
+        if (left <= 0){
+          stopIv();
+          if (!done){
+            done = true;
+            res.huntErrs++;
+            res.huntTimes.push(limitSec);
+            fb.className = "feedback bad"; fb.textContent = t("timeOutLoss");
+            setTimeout(() => {
+              if (round < ROUNDS){ round++; buildRound(); }
+              else finishTest();
+            }, 600);
+          }
+        }
+      }, 100);
+    }
+
+    stopFn = stopIv;
+    onAway = buildRound;
+    card.append(prompt, grid, fb);
+    app.replaceChildren(card);
+    buildRound();
+  }
+
+  function finishTest(){
+    stopActive();
+    const avgRt = mean(res.rt);
+    const acc = Math.round((res.stroopOk / res.stroopTotal) * 100);
+    const avgSt = mean(res.stroopTimes);
+    const avgHt = mean(res.huntTimes);
+
+    const s1 = clamp(100 - ((avgRt - 180) / 420) * 65 - res.early * 6, 0, 100);
+    const s2 = clamp(acc * 0.75 + (100 - clamp((avgSt - 0.6) * 45, 0, 100)) * 0.25, 0, 100);
+    const s3 = clamp(((res.spanMax - 2) / 6) * 100, 0, 100);
+    const s4 = clamp(100 - ((avgHt - 1.2) / 5.5) * 70 - res.huntErrs * 8, 0, 100);
+    const total = Math.round(clamp(s1 * 0.28 + s2 * 0.28 + s3 * 0.22 + s4 * 0.22, 0, 100));
+
+    saveLog({ type: "test4", score: total, avgRt: Math.round(avgRt) });
+
+    const card = el("section", "card");
+    card.append(el("p", "muted center", t("result")), el("div", "iq-num center", `${total}/100`), el("p", "center", total >= 85 ? t("b4") : total >= 70 ? t("b3") : total >= 50 ? t("b2") : t("b1")));
+
+    const det = el("div", "section");
+    det.append(el("h2", "", t("details")));
+    const blocks = [
+      [t("n1"), s1, [[t("avgRt"), t("ms", { a: Math.round(avgRt) })], [t("earlyL"), fmt(res.early)]]],
+      [t("n2"), s2, [[t("acc"), `${acc}%`], [t("avgCorrect"), res.stroopTimes.length ? t("sec", { a: avgSt.toFixed(2) }) : t("none")], [t("errorsL"), fmt(res.stroopErrs)]]],
+      [t("n3"), s3, [[t("longest"), t("digitsN", { a: res.spanMax })], [t("attempts"), fmt(res.spanOk)]]],
+      [t("n4"), s4, [[t("avgFind"), t("sec", { a: avgHt.toFixed(2) })], [t("errorsL"), fmt(res.huntErrs)]]]
+    ];
+    blocks.forEach(([title, val, rows]) => {
+      const sec = el("div", "section");
+      const hd = el("div", "head"); hd.append(el("h3", "", title), el("span", "muted", `${Math.round(val)}/100`));
+      const bar = el("div", "bar"); const fill = document.createElement("i"); fill.style.width = `${Math.round(val)}%`; bar.appendChild(fill);
+      const dl = document.createElement("dl");
+      rows.forEach(([k, v]) => { dl.append(el("dt", "", k), el("dd", "", v)); });
+      sec.append(hd, bar, dl);
+      det.appendChild(sec);
+    });
+
+    const adv = el("div", "section");
+    adv.append(el("h2", "", t("advice")));
+    const tips = [];
+    if (avgRt > 350) tips.push(t("w_slow", { a: Math.round(avgRt) }));
+    if (res.early > 0) tips.push(t("w_early", { a: res.early }));
+    if (res.stroopErrs > 0) tips.push(t("w_serr", { a: res.stroopErrs }));
+    if (res.spanMax < 5) tips.push(t("w_span", { a: res.spanMax }));
+    if (res.huntErrs > 0) tips.push(t("w_herr", { a: res.huntErrs }));
+    if (!tips.length) tips.push(t("noWeak"));
+    tips.forEach(txt => adv.appendChild(el("p", "advice small", txt)));
+
+    const summaryText = t("share", {
+      s: total, r: Math.round(avgRt), a: acc,
+      d: res.spanMax, h: avgHt.toFixed(2)
+    });
+    const copyBox = el("p", "notice small", "", { style:"display:none;user-select:all" });
+    const row = el("div", "row");
+    const copyBtn = el("button", "primary", t("copy"));
+    copyBtn.onclick = async () => {
+      try { await navigator.clipboard.writeText(summaryText); copyBtn.textContent = t("copied"); }
+      catch { copyBox.style.display = "block"; copyBox.textContent = `${t("manual")} ${summaryText}`; }
+    };
+    const homeBtn = el("button", "", t("again"));
+    homeBtn.onclick = () => go("home");
+    row.append(copyBtn, homeBtn);
+
+    card.append(det, adv, copyBox, row);
+    app.replaceChildren(card);
+  }
+
+  startStep();
 }
 
-/* --- تحدي بريميوم 3: نبض الدقة تحت ضغط الوقت (10 جولات سريعة) --- */
-function playTimedPulse(){
-  if (!isPro()) return eventsAndPro();
-  applyDarkAccent();
-  const TOTAL = 10;
-  let q = 0, score = 0, leftTenths = 22, open = false, iv = null;
-  const topLbl = h("span"), timerLbl = h("span");
-  const stage = h("div",{class:"stage",style:"min-height:160px"});
-  const word = h("div",{class:"word"}); stage.append(word);
-  const ans = h("div",{class:"answers"});
-  const buttons = COLORS.map((c,i) => {
-    const b = h("button",{type:"button",t:c[0]});
-    b.addEventListener("click", () => {
-      if (!open) return;
-      open = false; clearInterval(iv);
-      if (i === word._ink) score++;
-      q++; nextQ();
-    });
-    ans.append(b);
-    return b;
-  });
+/* ========== ساحة تدريب سرعة رد الفعل ========== */
+function renderTrain(){
+  const cfg = getCfg();
+  const usage = getDailyUsage();
+  if (!isPro() && usage.trains >= cfg.freeTrains){
+    const c = el("section", "card center");
+    c.append(el("h2", "", t("limitTrainTitle")), el("p", "muted", t("limitTrainText")));
+    const b1 = el("button", "gold block", t("goProPage")); b1.onclick = () => go("events");
+    const b2 = el("button", "block", t("again")); b2.onclick = () => go("home");
+    c.append(b1, b2);
+    app.replaceChildren(c);
+    return;
+  }
 
-  function nextQ(){
-    clearTimers(); clearInterval(iv); open = false;
-    if (q >= TOTAL){
-      screen("events", challengeEvalCard("p3T", score / TOTAL, score + " / " + TOTAL, eventsAndPro));
+  const card = el("section", "card");
+  card.append(el("h1", "", t("trainTitle")), el("p", "muted", t("trainSub")));
+
+  const modeRow = el("div", "row", { style:"align-items:center" });
+  modeRow.append(el("label", "small", t("modeLbl")));
+  const sel = document.createElement("select");
+  sel.style.cssText = "padding:8px 12px;border-radius:10px;background:#10141f;border:1px solid var(--line)";
+  const o1 = document.createElement("option"); o1.value = "norm"; o1.textContent = t("modeNorm");
+  const o2 = document.createElement("option"); o2.value = "var"; o2.textContent = t("modeVar");
+  const o3 = document.createElement("option"); o3.value = "disc"; o3.textContent = t("modeDisc");
+  sel.append(o1, o2, o3);
+  sel.onchange = () => {
+    if (!isPro() && (sel.value === "var" || sel.value === "disc")){
+      sel.value = "norm";
+      go("events");
+    }
+  };
+  modeRow.appendChild(sel);
+  card.appendChild(modeRow);
+
+  const TOTAL = 5;
+  let rIdx = 1, early = 0, list = [], state = "idle", timer = null, t0 = 0;
+  const st = el("div", "status");
+  const rLbl = el("span", "", t("trial", { a: rIdx, b: TOTAL }));
+  const eLbl = el("span", "", t("early_n", { a: early }));
+  st.append(rLbl, eLbl);
+
+  const pad = el("button", "pad", t("tapStart")); pad.type = "button";
+  const liveMs = el("span", "live-ms", "");
+  pad.appendChild(liveMs);
+  const fb = el("p", "feedback");
+
+  function clr(){ clearTimeout(timer); timer = null; }
+  function arm(){
+    clr();
+    state = "wait";
+    pad.className = "pad wait";
+    pad.firstChild.textContent = t("waitG");
+    liveMs.textContent = "";
+    const minD = sel.value === "var" ? 650 : 1050;
+    const spanD = sel.value === "var" ? 1300 : 1850;
+    timer = setTimeout(() => {
+      state = "go";
+      pad.className = "pad go";
+      pad.firstChild.textContent = t("goNow");
+      t0 = performance.now();
+      timer = setTimeout(() => {
+        if (state !== "go") return;
+        list.push(MAX_RT_MS);
+        state = "done";
+        pad.className = "pad timeout";
+        pad.firstChild.textContent = t("timeoutDone");
+        liveMs.textContent = MAX_RT_MS + " ms";
+        stepDone();
+      }, MAX_RT_MS);
+    }, minD + Math.random() * spanD);
+  }
+
+  function stepDone(){
+    if (rIdx < TOTAL){
+      rIdx++;
+      rLbl.textContent = t("trial", { a: rIdx, b: TOTAL });
+      setTimeout(() => { if (view === "train") arm(); }, 500);
+    } else {
+      incDaily("train");
+      const avg = Math.round(mean(list));
+      saveLog({ type: "train", mode: sel.value, avgRt: avg, early });
+      fb.className = "feedback ok";
+      fb.textContent = t("sessDone", { a: avg, b: early });
+      rIdx = 1; early = 0; list = []; state = "idle";
+      rLbl.textContent = t("trial", { a: rIdx, b: TOTAL });
+      eLbl.textContent = t("early_n", { a: early });
+      pad.className = "pad";
+      pad.firstChild.textContent = t("tapStart");
+      renderStatsBox();
+    }
+  }
+
+  pad.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    if (state === "idle"){ arm(); return; }
+    if (state === "wait"){
+      clr();
+      early++;
+      eLbl.textContent = t("early_n", { a: early });
+      state = "early";
+      pad.className = "pad early";
+      pad.firstChild.textContent = t("tooSoon");
+      liveMs.textContent = "";
       return;
     }
-    const order = shuffle([0,1,2,3]);
-    order.forEach((colIdx, slot) => {
-      buttons[slot].textContent = t(COLORS[colIdx][0]);
-      buttons[slot]._colIdx = colIdx;
+    if (state === "early"){ arm(); return; }
+    if (state === "go"){
+      clr();
+      const ms = Math.min(MAX_RT_MS, Math.max(40, Math.round(performance.now() - t0)));
+      list.push(ms);
+      state = "done";
+      pad.className = "pad";
+      pad.firstChild.textContent = t("msDone", { a: ms });
+      liveMs.textContent = ms + " ms";
+      stepDone();
+    }
+  });
+
+  stopFn = clr;
+  onAway = () => { clr(); state = "idle"; pad.className = "pad"; pad.firstChild.textContent = t("tapStart"); liveMs.textContent = ""; };
+
+  const statsCard = el("section", "card");
+  function renderStatsBox(){
+    statsCard.innerHTML = "";
+    statsCard.append(el("h2", "", t("statsTitle")));
+    if (!isPro()){
+      statsCard.append(el("p", "muted", t("proLockedStats")));
+      const goBtn = el("button", "gold block", t("goProPage")); goBtn.onclick = () => go("events");
+      statsCard.append(goBtn);
+      return;
+    }
+    const logs = loadLogs().filter(x => x.avgRt > 0);
+    if (!logs.length){ statsCard.append(el("p", "muted", t("noStats"))); return; }
+    const avgs = logs.map(x => x.avgRt);
+    const avg30 = Math.round(mean(avgs));
+    const best = Math.min(...avgs);
+    const delta = Math.round(avgs[0] - avgs[avgs.length - 1]);
+
+    const g = el("div", "grid3");
+    [
+      [t("stAvg30"), `${avg30} ms`],
+      [t("stBest"), `${best} ms`],
+      [t("stDelta"), `${delta >= 0 ? "-" : "+"}${Math.abs(delta)} ms`],
+      [t("stCount"), fmt(logs.length)]
+    ].forEach(([k, v]) => {
+      const box = el("div", "stat-box");
+      box.append(el("span", "muted small", k), el("div", "num-big", v));
+      g.appendChild(box);
     });
-    buttons.forEach(b => {
-      b.onclick = () => {
-        if (!open) return;
-        open = false; clearInterval(iv);
-        if (b._colIdx === word._ink) score++;
-        q++; nextQ();
+    statsCard.appendChild(g);
+
+    const chart = el("div", "chart");
+    const maxVal = Math.max(...avgs.slice(-12), 400);
+    avgs.slice(-12).forEach((val, idx) => {
+      const col = el("div", "col");
+      const bar = document.createElement("i");
+      bar.style.height = `${clamp(Math.round((val / maxVal) * 90), 12, 95)}px`;
+      col.append(el("span", "val", `${val}`), bar, el("span", "lbl", `#${idx + 1}`));
+      chart.appendChild(col);
+    });
+    statsCard.appendChild(chart);
+
+    const row = el("div", "row");
+    const expBtn = el("button", "", t("exportCsv"));
+    expBtn.onclick = () => {
+      const csv = ["index,type,avg_rt_ms,early_clicks", ...logs.map((x, i) => `${i+1},${x.type},${x.avgRt},${x.early||0}`)].join("\n");
+      const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "focus-pulse-30d-stats.csv";
+      a.click();
+    };
+    const clrBtn = el("button", "danger", t("clearStats"));
+    clrBtn.onclick = () => { localStorage.removeItem("fp-rt-logs"); renderStatsBox(); };
+    row.append(expBtn, clrBtn);
+    statsCard.appendChild(row);
+  }
+
+  renderStatsBox();
+  card.append(st, pad, fb);
+  app.replaceChildren(card, statsCard);
+}
+
+/* ========== اختبار IQ (15 سؤالاً — بحد أقصى 150) ========== */
+function renderIqPage(){
+  const cfg = getCfg();
+  if (!cfg.iqEnabled){
+    const c = el("section", "card center");
+    c.append(el("h2", "", t("iqTitle")), el("p", "muted", t("iqDisabledByAdmin")));
+    app.replaceChildren(c);
+    return;
+  }
+  if (!isPro()){
+    const c = el("section", "card center");
+    c.append(el("span", "badge pro", "PRO"), el("h2", "", t("iqLockedTitle"), { style:"margin-top:8px" }), el("p", "muted", t("iqLockedText")));
+    const b = el("button", "gold block", t("goProPage")); b.onclick = () => go("events");
+    c.append(b);
+    app.replaceChildren(c);
+    return;
+  }
+
+  if (!iqRunState){
+    const qs = pickIqSession15();
+    addUsedIqIds(qs.map(x => x.idx));
+    iqRunState = { qs, idx: 0, correct: 0, times: [], answered: false, lastPick: null };
+  }
+
+  const st = iqRunState;
+  const card = el("section", "card");
+
+  if (st.idx >= st.qs.length){
+    const avgSec = st.times.length ? mean(st.times) : 3.5;
+    const ratio = st.correct / st.qs.length;
+    const speedBonus = clamp((3.5 - avgSec) * 2.2, -5, 6);
+    const estIq = Math.round(clamp(75 + ratio * 69 + speedBonus, 65, 150));
+
+    let rating = t("iqLvlLow");
+    if (estIq >= 135) rating = t("iqLvlHigh");
+    else if (estIq >= 118) rating = t("iqLvlGood");
+    else if (estIq >= 95) rating = t("iqLvlMid");
+
+    card.append(el("h1", "", t("iqResultTitle")));
+    const g = el("div", "grid2");
+
+    const b1 = el("div", "stat-box center");
+    b1.append(el("span", "muted small", t("iqEstLabel")), el("div", "iq-num", `${estIq} / 150`));
+
+    const b2 = el("div", "stat-box");
+    b2.append(el("span", "muted small", t("iqRatingLabel")), el("div", "num-big", rating, { style:"font-size:1.05rem" }));
+
+    const b3 = el("div", "stat-box");
+    b3.append(el("span", "muted small", t("iqCorrectLabel")), el("div", "num-big", `${st.correct} / ${st.qs.length}`));
+
+    const b4 = el("div", "stat-box");
+    b4.append(el("span", "muted small", t("iqAvgTimeLabel")), el("div", "num-big", t("sec", { a: avgSec.toFixed(1) })));
+
+    g.append(b1, b2, b3, b4);
+
+    const retryBtn = el("button", "primary block", t("iqRetry"));
+    retryBtn.onclick = () => { iqRunState = null; renderIqPage(); };
+
+    card.append(g, el("p", "notice small", t("iqNote")), retryBtn);
+    app.replaceChildren(card);
+    return;
+  }
+
+  const q = st.qs[st.idx];
+  const qStart = performance.now();
+  card.append(
+    el("h1", "", t("iqTitle")),
+    el("p", "muted small", t("iqSub")),
+    el("div", "status", "", { style:"margin-top:12px" }).appendChild(el("span", "badge", t("iqQNum", { a: st.idx + 1, b: st.qs.length }))),
+    el("h2", "", lang === "ar" ? q.qAr : q.qEn, { style:"margin-top:8px" })
+  );
+
+  const ansGrid = el("div", "answers");
+  const explainBox = el("div", "explain-box");
+  explainBox.hidden = true;
+
+  q.opts.forEach((optText, i) => {
+    const b = el("button", "", optText);
+    b.type = "button";
+    b.onclick = () => {
+      if (st.answered) return;
+      st.answered = true;
+      st.lastPick = i;
+      const dt = (performance.now() - qStart) / 1000;
+      st.times.push(dt);
+      const isRight = i === q.ans;
+      if (isRight) st.correct++;
+
+      Array.from(ansGrid.children).forEach((child, idx) => {
+        child.disabled = true;
+        if (idx === q.ans) child.style.borderColor = "#34d399";
+        else if (idx === i && !isRight) child.style.borderColor = "#f87171";
+      });
+
+      explainBox.hidden = false;
+      explainBox.innerHTML = "";
+      explainBox.append(
+        el("p", isRight ? "ok" : "bad", isRight ? t("correct") : t("wrong")),
+        el("p", "small", t("iqYourAns", { a: q.opts[i] })),
+        el("p", "small", t("iqRightAns", { a: q.opts[q.ans] })),
+        el("p", "muted small", `${t("iqWhy")} ${lang === "ar" ? q.whyAr : q.whyEn}`, { style:"margin-top:6px" })
+      );
+
+      const nextBtn = el("button", "primary block", st.idx + 1 < st.qs.length ? t("iqNextQ") : t("iqShowFinal"));
+      nextBtn.onclick = () => {
+        st.idx++;
+        st.answered = false;
+        st.lastPick = null;
+        renderIqPage();
       };
+      explainBox.appendChild(nextBtn);
+    };
+    ansGrid.appendChild(b);
+  });
+
+  card.append(ansGrid, explainBox);
+  app.replaceChildren(card);
+}
+
+/* ========== الفعاليات وبريميوم وتحديات بريميوم الـ 4 ========== */
+function renderEventsPage(){
+  const cfg = getCfg();
+  const card = el("section", "card");
+  card.append(el("h1", "", t("evTitle")), el("p", "muted", t("evSub")));
+
+  const grid = el("div", "grid3");
+  [
+    [cfg.ev1, t("ev1B"), t("ev1T"), t("ev1D")],
+    [cfg.ev2, t("ev2B"), t("ev2T"), t("ev2D")],
+    [cfg.ev3, t("ev3B"), t("ev3T"), t("ev3D")]
+  ].forEach(([en, bdg, title, desc]) => {
+    if (!en) return;
+    const tile = el("div", "tile");
+    tile.append(el("span", "badge", bdg), el("b", "", title), el("p", "muted small", desc));
+    grid.appendChild(tile);
+  });
+  card.appendChild(grid);
+
+  const labCard = el("section", "card");
+  labCard.append(el("h2", "", t("proLabTitle")), el("p", "muted", t("proLabSub")));
+  if (!isPro()) labCard.append(el("p", "notice", t("proLabLocked")));
+
+  const labGrid = el("div", "grid2");
+  [
+    ["p1", t("p1T"), t("p1D")],
+    ["p2", t("p2T"), t("p2D")],
+    ["p3", t("p3T"), t("p3D")],
+    ["p4", t("p4T"), t("p4D")]
+  ].forEach(([id, title, desc]) => {
+    const tile = el("div", "tile");
+    tile.append(el("b", "", title), el("p", "muted small", desc));
+    const btn = el("button", isPro() ? "primary" : "", isPro() ? t("playBtn") : t("lockedBtn"));
+    btn.onclick = () => {
+      if (!isPro()) return;
+      activeProGame = id;
+      view = "prolab";
+      renderView();
+    };
+    tile.appendChild(btn);
+    labGrid.appendChild(tile);
+  });
+  labCard.appendChild(labGrid);
+
+  const payCard = el("section", "card");
+  if (isPro()){
+    payCard.append(
+      el("span", "badge pro", "PRO ACTIVE"),
+      el("h2", "", t("proActiveTitle"), { style:"margin-top:8px" }),
+      el("p", "muted", t("proActiveText", { d: new Date(getProExp()).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US") }))
+    );
+  } else {
+    payCard.append(el("h2", "", t("redeemTitle")), el("p", "muted", t("redeemSub")));
+    const payRow = el("div", "row");
+    const gBtn = el("button", "", t("payGlobalBtn"));
+    gBtn.onclick = () => window.open(PAYMENT_CFG.globalUrl, "_blank", "noopener,noreferrer");
+
+    const cBtn = el("button", "", t("payCliqBtn"));
+    cBtn.onclick = () => {
+      const txt = encodeURIComponent(`مرحباً، أرغب بتفعيل عضوية بريميوم (30 يوماً) عبر CliQ (${PAYMENT_CFG.cliqAlias}).`);
+      window.open(`https://wa.me/${PAYMENT_CFG.cliqWhatsapp}?text=${txt}`, "_blank", "noopener,noreferrer");
+    };
+    payRow.append(gBtn, cBtn);
+
+    const inp = document.createElement("input");
+    inp.className = "txt"; inp.placeholder = t("redeemPlaceholder");
+    const msg = el("p", "feedback");
+    const actBtn = el("button", "gold block", t("redeemBtn"));
+    actBtn.onclick = () => {
+      const code = inp.value.trim().toUpperCase();
+      const codes = getCodes();
+      const idx = codes.indexOf(code);
+      if (idx === -1){
+        msg.className = "feedback bad"; msg.textContent = t("redeemBad");
+        return;
+      }
+      codes.splice(idx, 1);
+      saveCodes(codes);
+      activatePro30Days();
+      msg.className = "feedback ok"; msg.textContent = t("redeemOk");
+      updateHeader();
+      setTimeout(() => renderView(), 500);
+    };
+    payCard.append(payRow, inp, actBtn, msg);
+  }
+
+  app.replaceChildren(card, labCard, payCard);
+}
+
+/* ========== تحديات بريميوم الـ 4 ========== */
+function buildProRating(score100){
+  if (score100 >= 88) return t("ratePro");
+  if (score100 >= 72) return t("rateGood");
+  if (score100 >= 52) return t("rateFair");
+  return t("rateNeeds");
+}
+
+function renderProLabGame(){
+  if (!isPro()){ go("events"); return; }
+  const card = el("section", "card");
+  const backBtn = el("button", "", t("backPro"));
+  backBtn.onclick = () => { activeProGame = null; go("events"); };
+
+  if (activeProGame === "p1"){
+    card.append(el("h1", "", t("p1T")), el("p", "muted", t("p1H")));
+    const ROUNDS = 5;
+    let r = 1, okCount = 0, rts = [], mode = "single", waitTimer = null, goTime = 0, state = "idle", clickCount = 0, clickWin = null;
+    const st = el("div", "status");
+    const rLbl = el("span", "", t("round", { a: r, b: ROUNDS }));
+    const oLbl = el("span", "", `${t("correct")}: 0/${ROUNDS}`);
+    st.append(rLbl, oLbl);
+
+    const pad = el("button", "pad", t("tapStart")); pad.type = "button";
+    const banner = el("div", "rule-banner", ""); banner.hidden = true;
+    pad.appendChild(banner);
+    const fb = el("p", "feedback");
+
+    function clearAll(){
+      clearTimeout(waitTimer); clearTimeout(clickWin);
+      pad.querySelectorAll(".distractor-pop").forEach(x => x.remove());
+    }
+    function spawnDistractors(){
+      const words = ["WAIT!", "NOW!", "STOP!", "TAP!", "300ms", "FOCUS"];
+      for (let i = 0; i < 3; i++){
+        const d = el("span", "distractor-pop", words[Math.floor(Math.random()*words.length)]);
+        d.style.top = `${26 + Math.random()*52}%`;
+        d.style.left = `${12 + Math.random()*65}%`;
+        pad.appendChild(d);
+      }
+    }
+    function armP1(){
+      clearAll();
+      state = "wait";
+      clickCount = 0;
+      pad.className = "pad wait";
+      pad.firstChild.textContent = t("waitG");
+      banner.hidden = false;
+      mode = Math.random() < 0.45 ? "double" : "single";
+      banner.textContent = mode === "double" ? t("ruleDouble") : t("ruleNormal");
+      spawnDistractors();
+      waitTimer = setTimeout(() => {
+        state = "go";
+        pad.className = "pad go";
+        pad.firstChild.textContent = t("goNow");
+        goTime = performance.now();
+        if (mode === "double"){
+          clickWin = setTimeout(() => {
+            if (state === "go"){
+              state = "done";
+              fb.className = "feedback bad"; fb.textContent = t("ruleMissed");
+              nextP1();
+            }
+          }, 850);
+        }
+      }, 1000 + Math.random() * 1400);
+    }
+
+    function nextP1(){
+      oLbl.textContent = `${t("correct")}: ${okCount}/${ROUNDS}`;
+      if (r < ROUNDS){
+        r++;
+        rLbl.textContent = t("round", { a: r, b: ROUNDS });
+        setTimeout(() => { if (view === "prolab") armP1(); }, 650);
+      } else {
+        const sc = Math.round((okCount / ROUNDS) * 100);
+        fb.className = "feedback ok";
+        fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${sc}/100)`;
+        banner.hidden = true; state = "idle"; r = 1; okCount = 0;
+      }
+    }
+
+    pad.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      if (state === "idle"){ armP1(); return; }
+      if (state === "wait"){
+        clearAll(); state = "done";
+        fb.className = "feedback bad"; fb.textContent = t("ruleMissed");
+        nextP1(); return;
+      }
+      if (state === "go"){
+        const dt = performance.now() - goTime;
+        if (mode === "single"){
+          clearAll(); state = "done";
+          okCount++; rts.push(dt);
+          fb.className = "feedback ok"; fb.textContent = `${t("ruleOk")} (${Math.round(dt)} ms)`;
+          nextP1();
+        } else {
+          clickCount++;
+          if (clickCount >= 2){
+            clearAll(); state = "done";
+            okCount++; rts.push(dt);
+            fb.className = "feedback ok"; fb.textContent = `${t("ruleOk")} (${Math.round(dt)} ms)`;
+            nextP1();
+          }
+        }
+      }
+    });
+    stopFn = clearAll; onAway = armP1;
+    card.append(st, pad, fb, backBtn);
+    app.replaceChildren(card);
+    return;
+  }
+
+  if (activeProGame === "p2"){
+    card.append(el("h1", "", t("p2T")), el("p", "muted", t("p2H")));
+    const TOTAL_R = 6, palette = ["#6366f1","#10b981","#f59e0b","#ef4444","#06b6d4","#a855f7","#ec4899","#84cc16","#3b82f6"];
+    let round = 1, seq = [], userIdx = 0, phase = "watch", okRounds = 0, timers = [];
+    const st = el("div", "status");
+    const rLbl = el("span", "", t("patternRound", { a: round }));
+    const pLbl = el("span", "", "");
+    st.append(rLbl, pLbl);
+
+    const grid = el("div", "pattern-grid");
+    const cells = [];
+    for (let i = 0; i < 9; i++){
+      const c = el("button", "pattern-cell", "");
+      c.type = "button";
+      c.onclick = () => tapCell(i);
+      cells.push(c);
+      grid.appendChild(c);
+    }
+    const fb = el("p", "feedback");
+
+    function clrP2(){ timers.forEach(clearTimeout); timers = []; }
+    function playSeq(){
+      clrP2();
+      phase = "watch";
+      userIdx = 0;
+      pLbl.textContent = t("patternWatch");
+      rLbl.textContent = t("patternRound", { a: round });
+      seq = [];
+      const len = 2 + round;
+      for (let i = 0; i < len; i++) seq.push(Math.floor(Math.random() * 9));
+      seq.forEach((cellIdx, step) => {
+        const onT = setTimeout(() => {
+          cells[cellIdx].classList.add("lit");
+          cells[cellIdx].style.background = palette[cellIdx % palette.length];
+        }, step * 560 + 250);
+        const offT = setTimeout(() => {
+          cells[cellIdx].classList.remove("lit");
+          cells[cellIdx].style.background = "#111521";
+        }, step * 560 + 580);
+        timers.push(onT, offT);
+      });
+      timers.push(setTimeout(() => {
+        phase = "play";
+        pLbl.textContent = t("patternPlay");
+      }, seq.length * 560 + 300));
+    }
+
+    function tapCell(i){
+      if (phase !== "play") return;
+      cells[i].style.background = palette[i % palette.length];
+      setTimeout(() => { cells[i].style.background = "#111521"; }, 180);
+      if (seq[userIdx] === i){
+        userIdx++;
+        if (userIdx === seq.length){
+          okRounds++;
+          phase = "done";
+          fb.className = "feedback ok"; fb.textContent = t("patternOk");
+          advanceP2();
+        }
+      } else {
+        phase = "done";
+        fb.className = "feedback bad"; fb.textContent = t("patternFail");
+        advanceP2();
+      }
+    }
+
+    function advanceP2(){
+      if (round < TOTAL_R){
+        round++;
+        setTimeout(() => { if (view === "prolab") playSeq(); }, 700);
+      } else {
+        const sc = Math.round((okRounds / TOTAL_R) * 100);
+        fb.className = "feedback ok";
+        fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${okRounds}/${TOTAL_R})`;
+      }
+    }
+
+    stopFn = clrP2; onAway = playSeq;
+    card.append(st, grid, fb, backBtn);
+    app.replaceChildren(card);
+    playSeq();
+    return;
+  }
+
+  if (activeProGame === "p3"){
+    card.append(el("h1", "", t("p3T")), el("p", "muted", t("p3H")));
+    const ROUNDS = 10, LIMIT = 2.2;
+    let r = 0, ok = 0, left = LIMIT, iv = null, done = false;
+    const st = el("div", "status");
+    const rLbl = el("span", "", t("round", { a: 1, b: ROUNDS }));
+    const tmLbl = el("span", "countdown-pill", t("timeLeft", { a: left.toFixed(1) }));
+    st.append(rLbl, tmLbl);
+
+    const stage = el("div", "stage");
+    const wordEl = el("div", "word");
+    stage.appendChild(wordEl);
+
+    const ans = el("div", "answers");
+    const fb = el("p", "feedback");
+
+    function clrP3(){ clearInterval(iv); iv = null; }
+    function nextR(){
+      clrP3();
+      if (r >= ROUNDS){
+        const sc = Math.round((ok / ROUNDS) * 100);
+        stage.style.display = "none"; ans.style.display = "none";
+        fb.className = "feedback ok";
+        fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${ok}/${ROUNDS})`;
+        return;
+      }
+      done = false;
+      const item = STROOP_POOL[r % STROOP_POOL.length];
+      rLbl.textContent = t("round", { a: r + 1, b: ROUNDS });
+      wordEl.textContent = t(item.word);
+      wordEl.style.color = item.ink === "red" ? "#f87171" : item.ink === "blue" ? "#60a5fa" : item.ink === "green" ? "#34d399" : "#facc15";
+      ans.innerHTML = "";
+      ["red","blue","green","yellow"].forEach(c => {
+        const b = el("button", "", t(c)); b.type = "button";
+        b.onclick = () => {
+          if (done) return;
+          done = true; clrP3();
+          if (c === item.ink){ ok++; fb.className = "feedback ok"; fb.textContent = t("correct"); }
+          else { fb.className = "feedback bad"; fb.textContent = t("wrong"); }
+          r++;
+          setTimeout(nextR, 350);
+        };
+        ans.appendChild(b);
+      });
+      left = LIMIT;
+      tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
+      iv = setInterval(() => {
+        left = Math.max(0, left - 0.1);
+        tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
+        if (left <= 0){
+          clrP3();
+          if (!done){
+            done = true;
+            fb.className = "feedback bad"; fb.textContent = t("timeOutLoss");
+            r++;
+            setTimeout(nextR, 400);
+          }
+        }
+      }, 100);
+    }
+
+    stopFn = clrP3; onAway = nextR;
+    card.append(st, stage, ans, fb, backBtn);
+    app.replaceChildren(card);
+    nextR();
+    return;
+  }
+
+  // p4: مطابقة الرموز المزدوجة بمؤقت لكل مرحلة
+  card.append(el("h1", "", t("p4T")), el("p", "muted", t("p4H")));
+  const STAGES = 4, stageSec = Number(getCfg().pairSec) || 10;
+  let stageIdx = 0, okStages = 0, left = stageSec, iv = null, firstIdx = null, locked = false;
+  const st = el("div", "status");
+  const sLbl = el("span", "", t("pairRound", { a: 1, b: STAGES }));
+  const tmLbl = el("span", "countdown-pill", t("timeLeft", { a: left.toFixed(1) }));
+  st.append(sLbl, tmLbl);
+
+  const grid = el("div", "hunt");
+  const fb = el("p", "feedback");
+
+  function clrP4(){ clearInterval(iv); iv = null; }
+  function buildStage(){
+    clrP4();
+    if (stageIdx >= STAGES){
+      const sc = Math.round((okStages / STAGES) * 100);
+      grid.innerHTML = "";
+      fb.className = "feedback ok";
+      fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${okStages}/${STAGES})`;
+      return;
+    }
+    firstIdx = null; locked = false; fb.textContent = "";
+    sLbl.textContent = t("pairRound", { a: stageIdx + 1, b: STAGES });
+    const count = 8;
+    const pool = PAIRS.slice().sort(() => Math.random() - 0.5).slice(0, count - 1);
+    const twin = pool[0][0];
+    const items = pool.map(p => p[0]);
+    items.push(twin);
+    const deck = items.sort(() => Math.random() - 0.5);
+
+    grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+    grid.innerHTML = "";
+    deck.forEach((sym, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = sym;
+      b.onclick = () => {
+        if (locked) return;
+        if (firstIdx === null){
+          firstIdx = i;
+          b.className = "hit";
+          fb.className = "feedback muted"; fb.textContent = t("pairFirst");
+        } else if (firstIdx === i){
+          firstIdx = null;
+          b.className = "";
+          fb.textContent = "";
+        } else {
+          if (deck[firstIdx] === deck[i]){
+            locked = true; clrP4();
+            okStages++;
+            grid.children[firstIdx].className = "hit";
+            b.className = "hit";
+            fb.className = "feedback ok"; fb.textContent = t("correct");
+            stageIdx++;
+            setTimeout(buildStage, 500);
+          } else {
+            grid.children[firstIdx].className = "wrong";
+            firstIdx = null;
+            fb.className = "feedback bad"; fb.textContent = t("pairMismatch");
+          }
+        }
+      };
+      grid.appendChild(b);
     });
 
-    leftTenths = 22; open = true;
-    T(topLbl,"question",{a:q+1,b:TOTAL});
-    T(timerLbl,"timeLeft",{a:(leftTenths/10).toFixed(1)});
-    const ink = randInt(4), meaning = (ink + 1 + randInt(3)) % 4;
-    word._ink = ink; word.style.color = COLORS[ink][1]; T(word, COLORS[meaning][0]);
-
+    left = stageSec;
+    tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
     iv = setInterval(() => {
-      leftTenths--;
-      T(timerLbl,"timeLeft",{a:(Math.max(0,leftTenths)/10).toFixed(1)});
-      if (leftTenths <= 0){ clearInterval(iv); open = false; q++; nextQ(); }
+      left = Math.max(0, left - 0.1);
+      tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
+      if (left <= 0){
+        clrP4();
+        if (!locked){
+          locked = true;
+          fb.className = "feedback bad"; fb.textContent = t("pairTimeout");
+          stageIdx++;
+          setTimeout(buildStage, 550);
+        }
+      }
     }, 100);
   }
 
-  screen("events", h("section",{class:"card"}, h("h2",{t:"p3T"}), h("p",{class:"muted small",t:"p3H"}), h("div",{class:"status"},topLbl,timerLbl), stage, ans));
-  nextQ();
+  stopFn = clrP4; onAway = buildStage;
+  card.append(st, grid, fb, backBtn);
+  app.replaceChildren(card);
+  buildStage();
 }
 
-/* --- تحدي بريميوم 4: مطابقة الرموز المزدوجة (مؤقت لكل مرحلة + انتقال تلقائي خاطئ عند انتهاء الوقت) --- */
-function playTwinMatch(){
-  if (!isPro()) return eventsAndPro();
-  applyDarkAccent();
-  const ROUNDS = 4;
-  const roundSec = Math.max(4, Math.min(60, Number(getSiteCfg().pairSeconds) || 12));
-  const SYM_SETS = [
-    ["★","◆","▲","●","■","✦","✚","❖","❂","◈"],
-    ["♠","♣","♥","♦","☀","☾","⚡","❄","✿","❀"],
-    ["α","β","γ","δ","Ω","λ","μ","π","Σ","Ψ"]
-  ];
-  let r = 0, passedRounds = 0, mistakes = 0, firstPick = null, leftSec = roundSec, iv = null;
-  const topLbl = h("span"), timerLbl = h("span"), fb = h("p",{class:"feedback"});
-  const grid = h("div",{class:"hunt"});
-
-  function clearRoundTimer(){
-    if (iv){ clearInterval(iv); iv = null; }
-  }
-
-  function finishRound(won){
-    clearRoundTimer();
-    clearTimers();
-    firstPick = null;
-    if (won) passedRounds++;
-    else mistakes++;
-    r++;
-    if (r >= ROUNDS){
-      const ratio = clamp(passedRounds / ROUNDS, 0, 1);
-      screen("events", challengeEvalCard("p4T", ratio, passedRounds + " / " + ROUNDS + " • " + t("errors_n",{a:mistakes}), eventsAndPro));
-      return;
-    }
-    later(buildRound, 650);
-  }
-
-  function buildRound(){
-    clearRoundTimer();
-    clearTimers();
-    firstPick = null;
-    leftSec = roundSec;
-    T(fb, null);
-    fb.className = "feedback";
-    T(topLbl, "pairRound", {a:r+1, b:ROUNDS});
-    T(timerLbl, "timeLeft", {a:leftSec});
-
-    iv = setInterval(() => {
-      leftSec--;
-      T(timerLbl, "timeLeft", {a:Math.max(0, leftSec)});
-      if (leftSec <= 0){
-        fb.className = "feedback bad";
-        T(fb, "pairTimeout");
-        grid.querySelectorAll("button").forEach(btn => { btn.disabled = true; });
-        finishRound(false);
-      }
-    }, 1000);
-
-    const palette = SYM_SETS[r % SYM_SETS.length];
-    const tint = DARK_ACCENTS[r % DARK_ACCENTS.length];
-    const twin = palette[randInt(palette.length)];
-    const pool = shuffle(palette.filter(x => x !== twin)).slice(0, 14);
-    const items = shuffle([twin, twin, ...pool]);
-    grid.style.gridTemplateColumns = "repeat(4,minmax(0,1fr))";
-    grid.replaceChildren();
-    items.forEach((sym, idx) => {
-      const b = h("button",{type:"button"});
-      b.textContent = sym;
-      b.style.color = tint;
-      b.addEventListener("click", () => {
-        if (!iv || leftSec <= 0) return;
-        if (firstPick === null){
-          firstPick = { idx, sym, el: b };
-          b.classList.add("hit");
-          T(fb,"pairFirst");
-          return;
-        }
-        if (firstPick.idx === idx){
-          firstPick.el.classList.remove("hit");
-          firstPick = null;
-          T(fb,"pairMismatch");
-          return;
-        }
-        if (firstPick.sym === sym){
-          b.classList.add("hit");
-          fb.className = "feedback ok";
-          T(fb,"found");
-          grid.querySelectorAll("button").forEach(btn => { btn.disabled = true; });
-          finishRound(true);
-        } else {
-          mistakes++;
-          firstPick.el.classList.remove("hit");
-          firstPick = null;
-          fb.className = "feedback bad";
-          T(fb,"pairMismatch");
-        }
-      });
-      grid.append(b);
-    });
-  }
-
-  screen("events", h("section",{class:"card"}, h("h2",{t:"p4T"}), h("p",{class:"muted small",t:"p4H"}), h("div",{class:"status"},topLbl,timerLbl), grid, fb));
-  buildRound();
-}
-
-/* ========== لوحة التحكم المتقدمة للمدير ========== */
-function adminPanel(){
+/* ========== لوحة تحكم المدير المتقدمة ========== */
+let adminUnlocked = false;
+function renderAdminPage(){
   if (!adminUnlocked){
-    const pin = h("input",{class:"txt",type:"password",placeholder:t("adminPinPh"),dir:"ltr"});
-    const fb = h("p",{class:"feedback"});
-    const btn = h("button",{type:"button",class:"primary block",t:"adminEnter"});
-    function tryUnlock(){
-      if (pin.value.trim() === getAdminPin()){
-        adminUnlocked = true; adminPanel();
+    const c = el("section", "card");
+    c.append(el("h1", "", t("adminTitle")), el("p", "muted", t("adminSub")));
+    const inp = document.createElement("input");
+    inp.className = "txt"; inp.type = "password"; inp.placeholder = t("adminPinPh");
+    const msg = el("p", "feedback");
+    const btn = el("button", "primary block", t("adminEnter"));
+    btn.onclick = () => {
+      if (inp.value.trim() === getAdminPin()){
+        adminUnlocked = true;
+        renderAdminPage();
       } else {
-        fb.className = "feedback bad"; T(fb, "adminWrong");
+        msg.className = "feedback bad"; msg.textContent = t("adminWrong");
       }
-    }
-    btn.addEventListener("click", tryUnlock);
-    pin.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); tryUnlock(); } });
-    screen("admin",
-      h("section",{class:"card"},
-        h("h2",{t:"adminTitle"}),
-        h("p",{class:"muted small",t:"adminSub"}),
-        pin, btn, fb
-      )
-    );
-    onLang = adminPanel;
+    };
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") btn.click(); });
+    c.append(inp, btn, msg);
+    app.replaceChildren(c);
     return;
   }
 
-  const fb = h("p",{class:"feedback ok"});
-  const siteCfg = getSiteCfg();
-  const adCfg = getAdCfg();
-  const catalogLen = createHardIqCatalog().length;
-  const usedLen = getUsedIqIds().length;
+  const cfg = getCfg();
+  const localStats = getJSON("fp-global-stats", { totalVisits: 1, uniqueDevices: 1 });
+  const c = el("section", "card");
+  c.append(el("h1", "", t("adminTitle")));
 
-  const genBtn = h("button",{type:"button",class:"primary",t:"adminGen"});
-  const keysWrap = h("div",{class:"row",style:"margin-top:8px"});
-  function drawKeys(){
-    const list = getKeys();
-    keysWrap.replaceChildren();
-    if (!list.length){ keysWrap.append(h("span",{class:"muted small",t:"adminNoCodes"})); return; }
-    list.forEach(k => keysWrap.append(h("span",{class:"code-pill"}, k)));
+  const vBox = el("div", "section");
+  vBox.append(el("h2", "", t("adminVisitsTitle")));
+  const vg = el("div", "grid2");
+  const v1 = el("div", "stat-box"); v1.append(el("span", "muted small", t("adminTotalVisits")), el("div", "num-big", fmt(localStats.totalVisits || 1)));
+  const v2 = el("div", "stat-box"); v2.append(el("span", "muted small", t("adminUniqueDevices")), el("div", "num-big", fmt(localStats.uniqueDevices || 1)));
+  vg.append(v1, v2);
+  vBox.appendChild(vg);
+  if (fbDb){
+    fbDb.collection("meta").doc("analytics").get().then(snap => {
+      if (snap.exists){
+        const d = snap.data();
+        v1.querySelector(".num-big").textContent = fmt(d.totalVisits || localStats.totalVisits || 1);
+        v2.querySelector(".num-big").textContent = fmt(d.uniqueDevices || localStats.uniqueDevices || 1);
+      }
+    }).catch(()=>{});
   }
-  genBtn.addEventListener("click", () => { genKey(); drawKeys(); T(fb,"adminDone"); });
-  drawKeys();
+  c.appendChild(vBox);
 
-  const bAct = h("button",{type:"button",class:"gold",t:"adminAct30"});
-  bAct.addEventListener("click", () => { activatePro30(); T(fb,"adminDone"); adminPanel(); });
-  const bCancel = h("button",{type:"button",class:"danger",t:"adminCancel"});
-  bCancel.addEventListener("click", () => { revokePro(); T(fb,"adminDone"); adminPanel(); });
-  const bReset = h("button",{type:"button",t:"adminResetLim"});
-  bReset.addEventListener("click", () => { resetLimits(); T(fb,"adminDone"); });
+  const codeBox = el("div", "section");
+  const genBtn = el("button", "primary", t("adminGen"));
+  const listEl = el("div", "row");
+  function refreshCodes(){
+    listEl.innerHTML = "";
+    const codes = getCodes();
+    if (!codes.length) listEl.append(el("span", "muted small", t("adminNoCodes")));
+    else codes.forEach(cd => listEl.append(el("span", "code-pill", cd)));
+  }
+  genBtn.onclick = () => { genNewCode(); refreshCodes(); };
+  refreshCodes();
+  codeBox.append(genBtn, el("p", "muted small", t("adminCodes"), { style:"margin-top:10px" }), listEl);
+  c.appendChild(codeBox);
 
-  const freeTestsInp = h("input",{class:"txt",type:"number",min:"1",max:"20",value:String(siteCfg.freeTests),style:"max-width:110px"});
-  const freeTrainsInp = h("input",{class:"txt",type:"number",min:"1",max:"20",value:String(siteCfg.freeTrains),style:"max-width:110px"});
-  const pairSecInp = h("input",{class:"txt",type:"number",min:"4",max:"60",value:String(siteCfg.pairSeconds),style:"max-width:110px"});
+  const subBox = el("div", "section");
+  subBox.append(el("h2", "", t("adminSubCtrl")));
+  const sRow = el("div", "row");
+  const bAct = el("button", "gold", t("adminAct30")); bAct.onclick = () => { activatePro30Days(); updateHeader(); alert(t("adminDone")); };
+  const bEnd = el("button", "danger", t("adminCancel")); bEnd.onclick = () => { adminEndPro(); updateHeader(); alert(t("adminDone")); };
+  const bRst = el("button", "", t("adminResetLim")); bRst.onclick = () => { resetDailyLimits(); alert(t("adminDone")); };
+  sRow.append(bAct, bEnd, bRst);
+  subBox.appendChild(sRow);
 
-  freeTestsInp.addEventListener("change", () => {
-    siteCfg.freeTests = Math.max(1, Math.min(20, Number(freeTestsInp.value) || 1));
-    setSiteCfg(siteCfg); T(fb,"adminDone");
-  });
-  freeTrainsInp.addEventListener("change", () => {
-    siteCfg.freeTrains = Math.max(1, Math.min(20, Number(freeTrainsInp.value) || 1));
-    setSiteCfg(siteCfg); T(fb,"adminDone");
-  });
-  pairSecInp.addEventListener("change", () => {
-    siteCfg.pairSeconds = Math.max(4, Math.min(60, Number(pairSecInp.value) || 12));
-    setSiteCfg(siteCfg); T(fb,"adminDone");
-  });
+  const limRow = el("div", "grid2");
+  const ftInp = document.createElement("input"); ftInp.className = "txt"; ftInp.type = "number"; ftInp.min = "1"; ftInp.max = "50"; ftInp.value = cfg.freeTests;
+  const trInp = document.createElement("input"); trInp.className = "txt"; trInp.type = "number"; trInp.min = "1"; trInp.max = "50"; trInp.value = cfg.freeTrains;
+  limRow.append(ftInp, trInp);
 
-  const toggleIqBtn = h("button",{type:"button",class: siteCfg.iqEnabled ? "primary" : ""});
-  toggleIqBtn.textContent = (siteCfg.iqEnabled ? "✓ " : "✗ ") + t("adminToggleIq");
-  toggleIqBtn.addEventListener("click", () => {
-    siteCfg.iqEnabled = !siteCfg.iqEnabled;
-    setSiteCfg(siteCfg); adminPanel();
-  });
+  const tmRow = el("div", "grid3");
+  const stInp = document.createElement("input"); stInp.className = "txt"; stInp.type = "number"; stInp.step = "0.5"; stInp.min = "1.5"; stInp.max = "15"; stInp.value = cfg.stroopSec;
+  const srInp = document.createElement("input"); srInp.className = "txt"; srInp.type = "number"; srInp.step = "1"; srInp.min = "4"; srInp.max = "30"; srInp.value = cfg.searchSec;
+  const prInp = document.createElement("input"); prInp.className = "txt"; prInp.type = "number"; prInp.step = "1"; prInp.min = "4"; prInp.max = "30"; prInp.value = cfg.pairSec;
+  tmRow.append(stInp, srInp, prInp);
 
-  const resetIqPoolBtn = h("button",{type:"button",t:"adminResetIqPool"});
-  resetIqPoolBtn.addEventListener("click", () => {
-    resetUsedIqIds(); T(fb,"adminDone"); adminPanel();
-  });
+  const iqRow = el("div", "row");
+  const iqTog = el("button", "", `${t("adminToggleIq")}: ${cfg.iqEnabled ? "ON" : "OFF"}`);
+  iqTog.onclick = () => { cfg.iqEnabled = !cfg.iqEnabled; saveCfg(cfg); iqTog.textContent = `${t("adminToggleIq")}: ${cfg.iqEnabled ? "ON" : "OFF"}`; };
+  const iqRst = el("button", "", t("adminResetIqPool"));
+  iqRst.onclick = () => { resetUsedIqIds(); alert(t("adminDone")); };
+  iqRow.append(iqTog, iqRst);
 
-  const cfg = getEventsCfg();
-  const evWrap = h("div",{class:"row"});
-  [["ev1","ev1T"],["ev2","ev2T"],["ev3","ev3T"]].forEach(([id,key]) => {
-    const bt = h("button",{type:"button", class: cfg[id] ? "primary" : ""});
-    bt.textContent = (cfg[id] ? "✓ " : "✗ ") + t(key);
-    bt.addEventListener("click", () => {
-      cfg[id] = !cfg[id]; setEventsCfg(cfg); adminPanel();
-    });
-    evWrap.append(bt);
-  });
-
-  // إعدادات مساحة الإعلانات المباحة شرعاً
-  const adToggleBtn = h("button",{type:"button",class: adCfg.enabled ? "primary" : ""});
-  adToggleBtn.textContent = (adCfg.enabled ? "✓ " : "✗ ") + t("adminAdToggle");
-  adToggleBtn.addEventListener("click", () => {
-    adCfg.enabled = !adCfg.enabled;
-    setAdCfg(adCfg); adminPanel();
+  const evRow = el("div", "row");
+  [["ev1","ev1T"],["ev2","ev2T"],["ev3","ev3T"]].forEach(([k, lblKey]) => {
+    const b = el("button", "", `${t(lblKey)}: ${cfg[k] ? "✓" : "✕"}`);
+    b.onclick = () => { cfg[k] = !cfg[k]; saveCfg(cfg); b.textContent = `${t(lblKey)}: ${cfg[k] ? "✓" : "✕"}`; };
+    evRow.appendChild(b);
   });
 
-  const adTitleInp = h("input",{class:"txt",type:"text",placeholder:t("adminAdTitlePh"),value:adCfg.title || ""});
-  const adBodyInp = h("input",{class:"txt",type:"text",placeholder:t("adminAdBodyPh"),value:adCfg.body || ""});
-  const adUrlInp = h("input",{class:"txt",type:"url",placeholder:t("adminAdUrlPh"),value:adCfg.url || "",dir:"ltr"});
-  const adBtnInp = h("input",{class:"txt",type:"text",placeholder:t("adminAdBtnPh"),value:adCfg.btn || ""});
-  const adSaveBtn = h("button",{type:"button",class:"primary",t:"adminAdSave"});
-  adSaveBtn.addEventListener("click", () => {
-    adCfg.title = adTitleInp.value.trim();
-    adCfg.body = adBodyInp.value.trim();
-    adCfg.url = adUrlInp.value.trim();
-    adCfg.btn = adBtnInp.value.trim();
-    setAdCfg(adCfg);
-    fb.className = "feedback ok"; T(fb, "adminDone");
-  });
+  const saveParamsBtn = el("button", "primary block", t("adminAdSave"));
+  saveParamsBtn.onclick = () => {
+    cfg.freeTests = clamp(Number(ftInp.value) || 2, 1, 50);
+    cfg.freeTrains = clamp(Number(trInp.value) || 3, 1, 50);
+    cfg.stroopSec = clamp(Number(stInp.value) || 4.5, 1.5, 15);
+    cfg.searchSec = clamp(Number(srInp.value) || 12, 4, 30);
+    cfg.pairSec = clamp(Number(prInp.value) || 10, 4, 30);
+    saveCfg(cfg);
+    alert(t("adminDone"));
+  };
 
-  const newPinInp = h("input",{class:"txt",type:"text",placeholder:t("adminNewPinPh"),dir:"ltr"});
-  const savePinBtn = h("button",{type:"button",class:"primary",t:"adminSavePinBtn"});
-  savePinBtn.addEventListener("click", () => {
+  subBox.append(
+    el("p", "muted small", t("adminLimLbl"), { style:"margin-top:12px" }), limRow,
+    el("p", "muted small", t("adminTimersLbl"), { style:"margin-top:12px" }), tmRow,
+    el("p", "muted small", t("adminIqPoolInfo", { a: getUsedIqIds().length, b: IQ_BANK.length }), { style:"margin-top:10px" }),
+    iqRow,
+    el("p", "muted small", t("adminEventsCtrl"), { style:"margin-top:12px" }), evRow,
+    saveParamsBtn
+  );
+  c.appendChild(subBox);
+
+  const adBox = el("div", "section");
+  adBox.append(el("h2", "", t("adminAdsCtrl")));
+  const adTog = el("button", "", `${t("adminAdToggle")}: ${cfg.adEnabled ? "ON" : "OFF"}`);
+  adTog.onclick = () => { cfg.adEnabled = !cfg.adEnabled; saveCfg(cfg); adTog.textContent = `${t("adminAdToggle")}: ${cfg.adEnabled ? "ON" : "OFF"}`; };
+  const adTInp = document.createElement("input"); adTInp.className = "txt"; adTInp.placeholder = t("adminAdTitlePh"); adTInp.value = cfg.adTitle || "";
+  const adBInp = document.createElement("input"); adBInp.className = "txt"; adBInp.placeholder = t("adminAdBodyPh"); adBInp.value = cfg.adBody || "";
+  const adUInp = document.createElement("input"); adUInp.className = "txt"; adUInp.placeholder = t("adminAdUrlPh"); adUInp.value = cfg.adUrl || "";
+  const adBtnInp = document.createElement("input"); adBtnInp.className = "txt"; adBtnInp.placeholder = t("adminAdBtnPh"); adBtnInp.value = cfg.adBtn || "";
+  const adSave = el("button", "primary", t("adminAdSave"));
+  adSave.onclick = () => {
+    cfg.adTitle = adTInp.value.trim();
+    cfg.adBody = adBInp.value.trim();
+    cfg.adUrl = adUInp.value.trim();
+    cfg.adBtn = adBtnInp.value.trim();
+    saveCfg(cfg);
+    alert(t("adminDone"));
+  };
+  adBox.append(adTog, adTInp, adBInp, adUInp, adBtnInp, adSave, el("p", "muted small", t("adminAdRuleNote"), { style:"margin-top:8px" }));
+  c.appendChild(adBox);
+
+  const pinBox = el("div", "section");
+  pinBox.append(el("h2", "", t("adminChangePinTitle")));
+  const newPinInp = document.createElement("input"); newPinInp.className = "txt"; newPinInp.type = "password"; newPinInp.placeholder = t("adminNewPinPh");
+  const pinMsg = el("p", "feedback");
+  const pinBtn = el("button", "", t("adminSavePinBtn"));
+  pinBtn.onclick = () => {
     const val = newPinInp.value.trim();
-    if (val.length < 4){
-      fb.className = "feedback bad"; T(fb, "adminPinShort"); return;
-    }
+    if (val.length < 4){ pinMsg.className = "feedback bad"; pinMsg.textContent = t("adminPinShort"); return; }
     setAdminPin(val);
     newPinInp.value = "";
-    fb.className = "feedback ok"; T(fb, "adminPinSaved");
-  });
+    pinMsg.className = "feedback ok"; pinMsg.textContent = t("adminPinSaved");
+  };
+  pinBox.append(newPinInp, pinBtn, pinMsg);
+  c.appendChild(pinBox);
 
-  screen("admin",
-    h("section",{class:"card"},
-      h("h2",{t:"adminTitle"}),
-      h("div",{class:"section"}, genBtn, h("p",{class:"muted small",t:"adminCodes",style:"margin-top:8px"}), keysWrap),
-      h("div",{class:"section"}, h("b",{t:"adminSubCtrl"}), h("div",{class:"row"}, bAct, bCancel, bReset)),
-      h("div",{class:"section"},
-        h("b",{t:"adminLimLbl"}),
-        h("div",{class:"row",style:"align-items:center"}, freeTestsInp, freeTrainsInp)
-      ),
-      h("div",{class:"section"},
-        h("b",{t:"adminPairSecLbl"}),
-        h("div",{class:"row",style:"align-items:center"}, pairSecInp)
-      ),
-      h("div",{class:"section"},
-        h("div",{class:"row"}, toggleIqBtn, resetIqPoolBtn),
-        h("p",{class:"muted small",style:"margin-top:6px"}, t("adminIqPoolInfo",{a:usedLen, b:catalogLen}))
-      ),
-      h("div",{class:"section"}, h("b",{t:"adminEventsCtrl"}), evWrap),
-      h("div",{class:"section"},
-        h("b",{t:"adminAdsCtrl"}),
-        h("p",{class:"muted small",style:"margin-top:4px"}, t("adminAdRuleNote")),
-        h("div",{class:"row"}, adToggleBtn),
-        adTitleInp, adBodyInp, adUrlInp, adBtnInp,
-        h("div",{class:"row"}, adSaveBtn)
-      ),
-      h("div",{class:"section"}, h("b",{t:"adminChangePinTitle"}), newPinInp, h("div",{class:"row"}, savePinBtn)),
-      fb
-    )
-  );
-  onLang = adminPanel;
+  app.replaceChildren(c);
 }
 
-/* ========== اللغة والوصول / Language & Lifecycle ========== */
-function applyLang(){
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = t("brand");
-  T($("brand"),"brand"); T($("langBtn"),"other");
-  T($("pauseTitle"),"pausedT"); T($("pauseText"),"pausedX"); T($("resumeBtn"),"resume");
-  updateHeader();
-  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t, el._p); });
+/* ========== الموجه الرئيسي ========== */
+function renderView(){
+  if (view === "home") renderHome();
+  else if (view === "test") renderTest();
+  else if (view === "train") renderTrain();
+  else if (view === "iq") renderIqPage();
+  else if (view === "guide") renderGuidePage();
+  else if (view === "events") renderEventsPage();
+  else if (view === "prolab") renderProLabGame();
+  else if (view === "auth") renderAuthPage();
+  else if (view === "admin") renderAdminPage();
+  else renderHome();
 }
-$("logoBtn").addEventListener("click", home);
-$("langBtn").addEventListener("click", () => {
-  lang = lang === "ar" ? "en" : "ar";
-  try { localStorage.setItem("fp-lang", lang); } catch(e){}
-  applyLang();
-  if (onLang) onLang();
-});
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && restartTrial){ clearTimers(); $("overlay").hidden = false; app.inert = true; }
-});
-$("resumeBtn").addEventListener("click", () => {
-  $("overlay").hidden = true; app.inert = false;
-  if (restartTrial) restartTrial();
-});
-document.addEventListener("keydown", e => {
-  if (keyHandler && $("overlay").hidden && !e.ctrlKey && !e.metaKey && !e.altKey) keyHandler(e);
-});
 
-applyLang();
-home();
+applyAccent();
+initFirebase();
+updateHeader();
+renderView();
+
 })();
 </script>
 </body>
