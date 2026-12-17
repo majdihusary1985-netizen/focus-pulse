@@ -766,7 +766,7 @@ function setAdminPin(p){ localStorage.setItem("fp-admin-pin", p); }
 function getCfg(){
   return getJSON("fp-cfg", {
     freeTests: 2, freeTrains: 3, iqEnabled: true,
-    stroopSec: 4.5, searchSec: 12, pairSec: 10,
+    stroopSec: 2.8, searchSec: 7, pairSec: 10,
     ev1: true, ev2: true, ev3: true,
     adEnabled: true,
     adTitle: "هل تبحث عن أدوات تركيز ومذاكرة عملية؟",
@@ -1378,7 +1378,7 @@ function renderTest(){
   }
 
   function runStroop(){
-    const limitSec = Number(getCfg().stroopSec) || 4.5;
+    const limitSec = Number(getCfg().stroopSec) || 2.8;
     let idx = 0, qStart = 0, left = limitSec, iv = null, locked = false;
     const card = headerCard();
     const qLbl = el("span", "", t("question", { a: 1, b: STROOP_POOL.length }));
@@ -1536,7 +1536,7 @@ function renderTest(){
   }
 
   function runHunt(){
-    const ROUNDS = 3, limitSec = Number(getCfg().searchSec) || 12;
+    const ROUNDS = 3, limitSec = Number(getCfg().searchSec) || 7;
     let round = 1, rStart = 0, left = limitSec, iv = null, done = false;
     const card = headerCard();
     const rLbl = el("span", "", t("round", { a: round, b: ROUNDS }));
@@ -2518,7 +2518,7 @@ function renderAdminPage(){
 
   const limRow = el("div", "grid2");
   const ftInp = document.createElement("input"); ftInp.className = "txt"; ftInp.type = "number"; ftInp.min = "1"; ftInp.max = "50"; ftInp.value = cfg.freeTests;
-  const trInp = document.createElement("input"); trInp.className = "txt"; trInp.type = "number"; trInp.min = "1"; trInp.max = "50"; trInp.value = cfg.freeTrains;
+  const trInp = document.createElement("input"); trInp.className = "txt"; trInp.type = "number"; trInp.min = "1"; ftInp.max = "50"; trInp.value = cfg.freeTrains;
   limRow.append(ftInp, trInp);
 
   const tmRow = el("div", "grid3");
@@ -2545,8 +2545,8 @@ function renderAdminPage(){
   saveParamsBtn.onclick = () => {
     cfg.freeTests = clamp(Number(ftInp.value) || 2, 1, 50);
     cfg.freeTrains = clamp(Number(trInp.value) || 3, 1, 50);
-    cfg.stroopSec = clamp(Number(stInp.value) || 4.5, 1.5, 15);
-    cfg.searchSec = clamp(Number(srInp.value) || 12, 4, 30);
+    cfg.stroopSec = clamp(Number(stInp.value) || 2.8, 1.5, 15);
+    cfg.searchSec = clamp(Number(srInp.value) || 7, 4, 30);
     cfg.pairSec = clamp(Number(prInp.value) || 10, 4, 30);
     saveCfg(cfg);
     alert(t("adminDone"));
