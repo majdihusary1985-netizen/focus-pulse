@@ -1306,13 +1306,7 @@ function renderTest(){
       }, delay);
     }
 
-    let lastFire = 0;
-    function onPress(e){
-      if (e && e.cancelable) e.preventDefault();
-      const now = performance.now();
-      if (now - lastFire < 80) return;
-      lastFire = now;
-
+    pad.onclick = () => {
       if (state === "idle"){ armWait(); return; }
       if (state === "wait"){
         clearTimers();
@@ -1346,14 +1340,15 @@ function renderTest(){
       if (state === "done" && nextBtn.disabled){
         armWait();
       }
-    }
-
-    pad.addEventListener("pointerdown", onPress, { passive: false });
-    pad.addEventListener("click", onPress);
+    };
 
     nextBtn = el("button", "primary block", t("next"));
     nextBtn.disabled = true;
-    nextBtn.onclick = () => { clearTimers(); stepIdx++; startStep(); };
+    nextBtn.onclick = () => {
+      clearTimers();
+      stepIdx++;
+      startStep();
+    };
     onAway = () => {
       clearTimers(); state = "idle"; pad.className = "pad";
       statusLine.textContent = t("tapStart"); liveMs.textContent = ""; fb.textContent = "";
@@ -1762,13 +1757,7 @@ function renderTrain(){
     }
   }
 
-  let lastFire = 0;
-  function onTrainPress(e){
-    if (e && e.cancelable) e.preventDefault();
-    const now = performance.now();
-    if (now - lastFire < 80) return;
-    lastFire = now;
-
+  pad.onclick = () => {
     if (state === "idle"){ arm(); return; }
     if (state === "wait"){
       clr();
@@ -1791,10 +1780,7 @@ function renderTrain(){
       liveMs.textContent = ms + " ms";
       stepDone();
     }
-  }
-
-  pad.addEventListener("pointerdown", onTrainPress, { passive: false });
-  pad.addEventListener("click", onTrainPress);
+  };
 
   stopFn = clr;
   onAway = () => { clr(); state = "idle"; pad.className = "pad"; statusLine.textContent = t("tapStart"); liveMs.textContent = ""; };
