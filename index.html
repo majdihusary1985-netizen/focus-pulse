@@ -44,7 +44,6 @@ button.block{width:100%;margin-top:16px;font-size:1.05rem;min-height:52px}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--soft);color:#a5b4fc;border:1px solid #323a54}
 .badge.pro{background:var(--gold-soft);color:var(--gold);border-color:#594618}
 .badge.free{background:rgba(52,211,153,.14);color:var(--ok);border-color:rgba(52,211,153,.3)}
-.badge.err{background:rgba(248,113,113,.14);color:var(--bad);border-color:rgba(248,113,113,.3)}
 .badge.ad{background:rgba(99,102,241,.14);color:#c7d2fe;border-color:rgba(99,102,241,.35)}
 h1{font-size:clamp(1.45rem,5vw,2.05rem);line-height:1.3;margin:10px 0}
 h2{font-size:1.3rem;margin-bottom:8px}
@@ -55,7 +54,6 @@ h3{font-size:1.05rem}
 .notice{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:.92rem}
 .ad-card{background:#121622;border:1px dashed #3b4566;border-radius:18px;padding:18px 20px;margin-top:16px}
 .ad-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#a5b4fc;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(165,180,252,.4);padding-bottom:2px}
-.ad-link:hover{color:#c7d2fe;border-bottom-color:#c7d2fe}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-top:16px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:14px}
 .tile{border:1px solid var(--line);border-radius:14px;padding:14px;background:#111520;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
@@ -75,13 +73,11 @@ h3{font-size:1.05rem}
 .pad.early, button.pad.early, button.pad.early:hover{background:#c2410c;border-color:#fb923c;color:#fff7ed}
 .pad.timeout, button.pad.timeout, button.pad.timeout:hover{background:#7f1d1d;border-color:#f87171;color:#fef2f2}
 .rule-banner{position:absolute;top:14px;inset-inline:14px;padding:10px 14px;border-radius:12px;background:#1e2438;border:2px solid var(--gold);color:#fde68a;font-size:1rem;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.55);z-index:3}
-.distractor-pop{position:absolute;padding:6px 12px;border-radius:999px;background:#1e2538;border:1px solid #475569;color:#e2e8f0;font-size:.9rem;font-weight:800;pointer-events:none}
+.distractor-pop{position:absolute;padding:6px 12px;border-radius:999px;background:#1e2538;border:1px solid #475569;color:#e2e8f0;font-size:.9rem;font-weight:800;pointer-events:none;transition:transform .25s ease}
 .stage{background:var(--stage);border:1px solid var(--line);color:#f1f5f9;border-radius:18px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:12px;transition:background .25s ease}
-.shape-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .word{font-size:clamp(3rem,16vw,4.6rem);font-weight:900}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .answers button{min-height:62px;font-size:1.05rem;touch-action:manipulation;background:#181d2c;color:#eef2ff}
-.answers button:hover:not(:disabled){background:#22293e}
 .digits{font-size:clamp(1.8rem,9vw,3.6rem);font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
 input.num, input.txt{width:100%;margin-top:10px;padding:12px 14px;font-size:1.05rem;border:2px solid var(--line);border-radius:12px;background:#0e121c;color:var(--ink)}
 input.num{font-size:1.8rem;text-align:center;letter-spacing:.2em;direction:ltr}
@@ -92,17 +88,11 @@ input.num{font-size:1.8rem;text-align:center;letter-spacing:.2em;direction:ltr}
 .explain-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#10141f;margin-top:14px;text-align:start}
 .hunt{display:grid;gap:6px;direction:ltr;max-width:440px;margin:0 auto}
 .hunt button{padding:0;min-height:0;min-width:0;aspect-ratio:1;border-radius:10px;background:#141926;border:1px solid #2d354d;color:#e2e8f0;font-family:Arial,sans-serif;font-size:clamp(1.1rem,5.5vw,1.6rem);font-weight:700}
-.hunt button:hover:not(:disabled){background:#1e2538;border-color:#4b5678}
 .hunt button.wrong{border-color:var(--bad);color:var(--bad);background:#2a1419}
 .hunt button.hit{background:#14532d;border-color:#34d399;color:#ecfdf5}
 .pattern-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:14px auto}
 .pattern-cell{aspect-ratio:1;border-radius:14px;border:2px solid #2d354d;background:#111521;color:#e2e8f0;transition:background .15s ease,transform .12s ease,border-color .15s ease}
-.pattern-cell:hover:not(:disabled){border-color:#536088;background:#191f30}
 .pattern-cell.lit{transform:scale(1.04);border-color:#a5b4fc;box-shadow:0 0 16px rgba(99,102,241,.45)}
-.ring{display:block;margin:6px auto;width:180px;height:180px}
-.ring .track{fill:none;stroke:#262d42;stroke-width:14}
-.ring .value{fill:none;stroke:var(--brand);stroke-width:14;stroke-linecap:round}
-.ring text{fill:var(--ink);font-weight:800;font-size:52px}
 .section{margin-top:16px}
 .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .bar{height:8px;background:#262d42;border-radius:9px;margin:8px 0;overflow:hidden}
@@ -201,7 +191,6 @@ function initFirebase(){
       fbAuth = firebase.auth();
       fbDb = firebase.firestore();
       recordGlobalVisit();
-      syncAdminPinFromCloud();
       fbAuth.onAuthStateChanged(async user => {
         currentUser = user;
         if (user) await syncUserCloud(user);
@@ -285,7 +274,7 @@ const STR = {
 ar:{
   brand:"فوكاس و IQ تيست", other:"English",
   navHome:"الرئيسية", navTest:"الاختبار", navTrain:"تدريب السرعة", navIq:"اختبار IQ", navResultsGuide:"معاني النتائج و IQ", navEvents:"الفعاليات وبريميوم", navAdmin:"لوحة الإدارة",
-  loginBtn:"سجل الدخول أو أنشئ حساباً", logoutBtn:"فوكس آي كيو",
+  loginBtn:"سجل الدخول أو أنشئ حساباً", logoutBtn:"تسجيل الخروج",
   planFree:"الخطة المجانية", planPro:"بريميوم — باقي {d} يوم",
   heroTitle:"فوكاس و IQ تيست — التركيز والألعاب الذهنية ومعدل الذكاء IQ",
   heroSub:"منصة مجانية لاختبار التركيز اللحظي، سرعة الاستجابة، التحديات الذهنية، واختبار IQ بحد أقصى علمي 150، مع حفظ الإحصائيات في حسابك.",
@@ -300,10 +289,10 @@ ar:{
   fLim3:"اختبار IQ، إحصائيات 30 يوماً، وتحديات بريميوم مقفلة للمستخدم المجاني",
   proSecTitle:"ما الذي يفتحه بريميوم فعلياً؟",
   proSecSub:"بمجرد تفعيل كود بريميوم، يستمر الاشتراك 30 يوماً ويبقى مرتبطاً بحسابك وجهازك:",
-  proF1:"اختبار معدل الذكاء (IQ) من 15 سؤالاً متنوعاً وأصعب (أنماط، أشكال، قواعد منطقية، مسائل كلامية) مع شرح لكل إجابة",
-  proF2:"4 تحديات حصرية (التركيز وسط التشتت، ذاكرة الأنماط 6 جولات، ضغط الوقت 10 جولات، مطابقة الرموز بمؤقت)",
+  proF1:"اختبار معدل الذكاء (IQ) من 15 سؤالاً متنوعاً وأصعب مع شرح لكل إجابة",
+  proF2:"4 تحديات حصرية (التركيز وسط التشتت، ذاكرة الأنماط 6 جولات، ضغط الوقت 10 جولات، مطابقة الرموز 9 مكعبات بمؤقت 7ث)",
   proF3:"سجل 30 يوماً مع رسم بياني ومؤشر تحسن حقيقي",
-  proF4:"تقييمات احترافية لكل تحدٍّ + اختبارات وتدريب غير محدود + تصدير CSV",
+  proF4:"تقييمات احترافية لكل تحدٍّ + تحليل أخطاء وخطوات تصحيح + تصدير CSV",
   goProPage:"تفعيل بريميوم والفعاليات",
   adBadge:"إعلان مباح",
   adVisit:"تصفح الإعلان",
@@ -314,7 +303,7 @@ ar:{
   begin:"ابدأ التحدي",
   n1:"سرعة رد الفعل", n2:"مقاومة التشتت اللوني", n3:"ذاكرة الأرقام", n4:"الانتباه الانتقائي",
   h1:"يكون اللون أحمر أثناء الانتظار؛ انتظر حتى يتحول إلى اللون الأخضر ثم اضغط فوراً (بالماوس أو اللمس أو زر المسافة Space). إذا ضغطت مبكراً يتحول إلى البرتقالي.",
-  h2:"ستظهر كلمة لون مطبوعة بلون مختلف. اختر لون الخط الذي تراه خلال المؤقت التنازلي (انتهاء الوقت = خسارة الجولة). مفاتيح 1 إلى 4 متاحة.",
+  h2:"ستظهر كلمة لون مطبوعة بلون مختلف. اختر لون الخط الذي تراه خلال 1.2 ثانية (انتهاء الوقت = خسارة الجولة). مفاتيح 1 إلى 4 متاحة.",
   h3:"نبدأ بـ 3 أرقام ثم 4 ثم 5 وهكذا، ومضة سريعة جداً ثم تختفي. خطآن عند نفس الطول ينهيان التحدي.",
   h4:"في كل شبكة رمز واحد مختلف. اعثر عليه واضغط عليه قبل انتهاء المؤقت التنازلي (انتهاء الوقت = خسارة الجولة).",
   step:"التحدي {a} من 4", trial:"المحاولة {a} من {b}", question:"السؤال {a} من {b}", round:"الجولة {a} من {b}",
@@ -334,21 +323,21 @@ ar:{
   pausedT:"توقف مؤقت", pausedX:"غادرت الصفحة، لذا ستُعاد المحاولة الحالية.", resume:"متابعة",
   result:"نتيجتك", score:"درجة التركيز من 100",
   b4:"أداء ممتاز في هذه الجلسة", b3:"أداء جيد في هذه الجلسة", b2:"أداء متوسط في هذه الجلسة", b1:"أداء يحتاج إلى تحسين في هذه الجلسة",
-  details:"تفاصيل التحديات", advice:"التشخيص والنصائح",
+  details:"تفاصيل التحديات", advice:"التشخيص والأخطاء وكيفية التصحيح",
   noWeak:"أداء متوازن داخل حدود هذا الاختبار.",
   avgRt:"متوسط الاستجابة", bestWorst:"الأسرع / الأبطأ", earlyL:"مرات الضغط المبكر",
   acc:"الدقة", avgCorrect:"متوسط زمن الإجابات الصحيحة", errorsL:"عدد الأخطاء",
   longest:"أطول تسلسل صحيح", attempts:"المحاولات الصحيحة",
   avgFind:"متوسط زمن العثور", slowest:"أبطأ جولة",
   ms:"{a} مللي ثانية", sec:"{a} ثانية", digitsN:"{a} أرقام", none:"لا يوجد",
-  w_slow:"متوسط استجابتك {a} مللي ثانية (أبطأ من 350). أبقِ إصبعك قريباً من اللوحة.",
-  w_early:"ضغطت مبكراً {a} مرة/مرات. تفاعل مع اللون الأخضر فقط دون توقع.",
-  w_vary:"تفاوتت استجاباتك بمقدار {a} مللي ثانية.",
-  w_serr:"أخطأت في {a} من أسئلة الألوان.",
-  w_sslow:"متوسط إجاباتك الصحيحة {a} ثانية.",
-  w_span:"أطول تسلسل صحيح لديك {a}، قسّم الأرقام لمجموعات.",
-  w_herr:"عدد الضغطات الخاطئة في البحث البصري: {a}.",
-  w_hslow:"متوسط عثورك على الهدف {a} ثانية.",
+  w_slow:"متوسط استجابتك {a} مللي ثانية (أبطأ من 350). التصحيح: أبقِ إصبعك ملامساً للوحة وتجنب إجهاد العين.",
+  w_early:"ضغطت مبكراً {a} مرة/مرات. التصحيح: افصل بين الانتظار البصري والحركة وانتظر الأخضر فقط.",
+  w_vary:"تفاوتت استجاباتك بمقدار {a} مللي ثانية. التصحيح: حافظ على تنفس هادئ وثبات في موضع اليد.",
+  w_serr:"أخطأت في {a} من أسئلة الألوان. التصحيح: تجاهل معنى الكلمة تماماً وركّز على حافة الحرف الملون فقط.",
+  w_sslow:"متوسط إجاباتك الصحيحة {a} ثانية. التصحيح: استخدم مفاتيح 1–4 لتقليل زمن الانتقال.",
+  w_span:"أطول تسلسل صحيح لديك {a}. التصحيح: قسّم الأرقام إلى مجموعات ثنائية أو ثلاثية وكررها ذهنياً بإيقاع.",
+  w_herr:"عدد الضغطات الخاطئة في البحث البصري: {a}. التصحيح: امسح الشبكة صفاً صفاً بنمط ثابت بدل القفز العشوائي.",
+  w_hslow:"متوسط عثورك على الهدف {a} ثانية. التصحيح: ركّز على شكل الزوايا أو الانحناء في الرمز.",
   copy:"انسخ الملخص", again:"العودة للرئيسية", copied:"تم النسخ ✓", manual:"حدد النص وانسخه:",
   share:"نتيجتي في فوكاس و IQ تيست: {s}/100\nرد الفعل: {r} ms\nستروب: {a}%\nأطول تسلسل: {d}\nالبحث البصري: {h} ثانية",
 
@@ -368,14 +357,14 @@ ar:{
   giSub90:"أقل من 90 (مرحلة تطوير الأساس): يُنصح بقراءة المعطيات بهدوء وتفكيك الأنماط خطوة بخطوة.",
   guideSciNote:"تنويه علمي: مؤشر IQ في هذا الموقع تقدير معرفي تقريبي مبني على سرعة ودقة حل الأنماط والمنطق داخل الجلسة، ولا يغني عن الاختبارات النفسية والسريرية المعتمدة.",
 
-  authTitle:"فوكس آي كيو — تسجيل الدخول وإنشاء حساب لحفظ الإحصائيات",
+  authTitle:"تسجيل الدخول وإنشاء حساب لحفظ الإحصائيات",
   authSub:"سجّل بحسابك حتى لا تضيع إحصائياتك ونتائجك وتفعيل البريميوم عند الخروج أو فتح الموقع من جهاز آخر.",
   authEmailPh:"البريد الإلكتروني",
   authPassPh:"كلمة المرور (6 أحرف فأكثر)",
   authSignIn:"تسجيل الدخول",
   authSignUp:"إنشاء حساب جديد",
   authGoogle:"الدخول بحساب Google",
-  authSignedIn:"حسابك (فوكس آي كيو) متصل وجاهز لمزامنة النتائج.",
+  authSignedIn:"حسابك متصل وجاهز لمزامنة النتائج.",
   authSignOut:"تسجيل الخروج",
   authLocalMode:"ملاحظة: في حال عدم ربط مفاتيح Firebase بعد، يتم حفظ الحساب محلياً على متصفحك، وبمجرد ربط Firebase يعمل عبر كل الأجهزة.",
   authErr:"تعذر إتمام العملية، تأكد من البريد وكلمة المرور أو إعدادات Firebase.",
@@ -407,6 +396,10 @@ ar:{
   modeNorm:"عادي (مجاني + بريميوم)",
   modeVar:"متغير سريع (بريميوم 🔒)",
   modeDisc:"انضباط ضد التسرع (بريميوم 🔒)",
+  modeGuideTitle:"فائدة كل نمط ومتى تستخدمه",
+  modeGuideNorm:"النمط العادي (انتظار متوسط/بطيء نسبياً): مناسب للإحماء وبناء إيقاع ثابت بين العين واليد دون ضغط مفرط.",
+  modeGuideVar:"المتغير السريع: يقلّص فترات الانتظار ويزيد عشوائيتها لكسر عادة «توقع موعد الأخضر» وإجبار الدماغ على الانتباه البصري الفعلي.",
+  modeGuideDisc:"الانضباط ضد التسرع: يدرّب كبح الاندفاع العضلي لتقليل الضغط المبكر (False Starts) ورفع موثوقية الأداء تحت التوتر.",
   sessDone:"جلسة مكتملة! متوسطك {a} مللي ثانية (ضغط مبكر: {b}).",
   statsTitle:"سجل الأداء والتحسن (30 يوماً — بريميوم)",
   stAvg30:"متوسط آخر 30 يوماً", stBest:"أفضل جلسة", stDelta:"التحسن مقارنة بالبداية", stCount:"عدد الجلسات",
@@ -426,24 +419,26 @@ ar:{
   playBtn:"ابدأ التحدي الآن", lockedBtn:"مقفل — لبريميوم 🔒",
   backPro:"العودة إلى بريميوم والفعاليات",
 
-  p1T:"1. التركيز وسط التشتت", p1D:"أوامر سريعة تظهر لثانية وتختفي + مشتتات + تقييم يعتمد على السرعة والالتزام.",
-  p1H:"اقرأ الأمر السريع الذي يظهر على الشاشة قبل اختفائه (مثل الضغط الفوري أو الضغط المزدوج عند الأخضر).",
+  p1T:"1. التركيز وسط التشتت", p1D:"أوامر سريعة ومشتتات متحركة + مؤقت خسارة 2.0 ثانية بعد الأخضر + بدء وتشغيل بزر Space.",
+  p1H:"اضغط أو اضغط Space لبدء العدّاد؛ نفّذ الأمر قبل اختفائه وخلال 2.0 ثانية من ظهور الأخضر وإلا ستخسر الجولة.",
   p2T:"2. ذاكرة الأنماط المتسلسلة (6 جولات)", p2D:"6 جولات بألوان وأنماط متصاعدة في الصعوبة.",
   p2H:"راقب تسلسل إضاءة المربعات (6 جولات متدرجة) ثم أعد النقر عليها بالترتيب نفسه.",
   p3T:"3. نبض الدقة تحت ضغط الوقت (10 جولات)", p3D:"10 جولات سريعة للغاية تحت مؤقت زمني ضاغط.",
   p3H:"اختر لون الخط الصحيح خلال 2.2 ثانية في كل جولة من أصل 10 جولات.",
-  p4T:"4. مطابقة الرموز المزدوجة (بمؤقت)", p4D:"لكل مرحلة مؤقت بالثواني؛ إن انتهى الوقت تُحتسب خاطئة وتنتقل للتالية.",
-  p4H:"طابق الرمزين المتشابهين قبل انتهاء المؤقت؛ إذا انتهى الوقت تُحتسب الجولة خاطئة وتنتقل للمرحلة التالية.",
+  p4T:"4. مطابقة الرموز المزدوجة (9 مكعبات — 7ث)", p4D:"شبكة 9 مكعبات بمؤقت 7 ثوانٍ؛ إن انتهى الوقت تُحتسب خاطئة وتنتقل للتالية.",
+  p4H:"طابق الرمزين المتشابهين من أصل 9 مكعبات خلال 7 ثوانٍ؛ إذا انتهى الوقت تُحتسب الجولة خاطئة وتنتقل للمرحلة التالية.",
 
   ruleNormal:"الأمر: اضغط فوراً عند ظهور الأخضر!",
   ruleDouble:"الأمر: اضغط نقرتين سريعتين عند الأخضر!",
+  ruleHoldWait:"الأمر: انتظر الأخضر ولا تتعجل!",
   ruleMissed:"أخطأت التنفيذ ✗",
+  ruleTimeout2s:"انتهى وقت 2.0 ثانية بعد الأخضر — خسرت الجولة ✗",
   ruleOk:"تنفيذ صحيح ✓",
 
   patternWatch:"راقب التسلسل…", patternPlay:"أعد النقر بالترتيب",
   patternRound:"الجولة {a} من 6", patternOk:"تسلسل صحيح ✓", patternFail:"ترتيب خاطئ ✗",
   timeLeft:"الوقت المتبقي: {a}s",
-  pairPrompt:"اضغط على الرمزين المتطابقين", pairFirst:"اختر الرمز المطابق الثاني", pairRound:"الجولة {a} من {b}",
+  pairFirst:"اختر الرمز المطابق الثاني", pairRound:"الجولة {a} من {b}",
   pairMismatch:"غير متطابقين ✗ — أعد المحاولة",
   pairTimeout:"انتهى الوقت ✗ — الجولة خاطئة",
 
@@ -456,24 +451,20 @@ ar:{
   redeemTitle:"تفعيل عضوية بريميوم وطرق الدفع",
   redeemSub:"يمكنك الدفع عالمياً ثم إدخال كود التفعيل لتفعيل بريميوم بالمدة المخصصة للكود (30 / 60 / 90 يوماً).",
   payGlobalBtn:"الدفع العالمي (Gumroad / Lemon Squeezy) ↗",
-  payCliqBtn:"الدفع المحلي CliQ عبر واتساب 💬",
-  redeemPlaceholder:"أدخل كود بريميوم هنا (مثال: FP-XXXX-XXXX)",
+  redeemPlaceholder:"أدخل كود بريميوم هنا",
   redeemBtn:"تفعيل الكود الآن",
   redeemBad:"كود غير صحيح أو مستخدم مسبقاً.",
   redeemOk:"تم تفعيل بريميوم بنجاح لمدة {d} يوماً!",
   redeemAlreadyPro:"لديك اشتراك بريميوم فعّال حالياً! لا يمكنك تفعيل كود آخر قبل انتهاء اشتراكك.",
   retryTest:"إعادة الاختبار",
-  codeDays30:"30 يوماً",
-  codeDays60:"60 يوماً",
-  codeDays90:"90 يوماً",
+  codeDays30:"30 يوماً", codeDays60:"60 يوماً", codeDays90:"90 يوماً",
   deleteBtn:"حذف",
-  adminCodeDurLbl:"مدة الكود:",
   proActiveTitle:"عضوية بريميوم مفعّلة",
   proActiveText:"ينتهي اشتراكك في: {d}. لا يمكنك الرجوع للخطة المجانية قبل انتهاء المدة.",
 
   adminTitle:"لوحة تحكم المدير المتقدمة",
   adminSub:"اكتب كود الدخول الخاص بالمدير لفتح اللوحة.",
-  adminPinPh:"اكتب كود المدير هنا",
+  adminPinPh:"كود المدير",
   adminEnter:"دخول",
   adminWrong:"كود المدير غير صحيح.",
   adminVisitsTitle:"إحصائيات الزوار (عالمياً / عبر الأجهزة):",
@@ -501,16 +492,14 @@ ar:{
   adminAdSave:"حفظ إعدادات الإعلان",
   adminAdRuleNote:"تنبيه الضبط: يُنصح بالاقتصار على الإعلانات والرعايات المباحة شرعاً وتجنب الربا والقمار والمحتوى المحظور.",
   adminChangePinTitle:"تغيير كود لوحة الإدارة:",
-  adminNewPinPh:"اكتب كود الإدارة الجديد",
+  adminNewPinPh:"كود الإدارة الجديد",
   adminSavePinBtn:"حفظ الكود الجديد",
   adminPinShort:"يجب أن يكون الكود 4 أحرف/أرقام على الأقل.",
   adminPinSaved:"تم تغيير كود لوحة الإدارة بنجاح ✓",
   adminDone:"تم تنفيذ الأمر.",
 
   footerCopy:"Focus & IQ Test — فوكاس و IQ تيست",
-  privacyBtn:"سياسة الخصوصية",
-  termsBtn:"شروط الاستخدام",
-  contactBtn:"التواصل",
+  privacyBtn:"سياسة الخصوصية", termsBtn:"شروط الاستخدام", contactBtn:"التواصل",
   cookieText:"نستخدم التخزين المحلي ومزامنة الحساب لحفظ نتائجك وتفضيلاتك.",
   cookieAccept:"موافق",
   privacyTitle:"سياسة الخصوصية",
@@ -525,13 +514,11 @@ ar:{
 en:{
   brand:"Focus & IQ Test", other:"العربية",
   navHome:"Home", navTest:"Test", navTrain:"Speed Lab", navIq:"IQ Test", navResultsGuide:"Score & IQ Guide", navEvents:"Events & Pro", navAdmin:"Admin",
-  loginBtn:"Sign In or Register", logoutBtn:"Focus IQ",
+  loginBtn:"Sign In or Register", logoutBtn:"Sign Out",
   planFree:"Free Plan", planPro:"Pro — {d}d left",
   heroTitle:"Focus & IQ Test — Focus, Brain Games & IQ",
   heroSub:"Measure instant focus, reaction speed, cognitive games, and a 150-capped IQ test with account sync.",
-  heroCtaTest:"Start 4-Part Test",
-  heroCtaTrain:"Open Speed Lab",
-  heroCtaGuide:"Score & IQ Guide",
+  heroCtaTest:"Start 4-Part Test", heroCtaTrain:"Open Speed Lab", heroCtaGuide:"Score & IQ Guide",
   disclaimer:"Measured in-session only; not a medical diagnosis. Saved locally and to your account when signed in.",
   freeSecTitle:"Free Plan Limits",
   freeSecSub:"Free daily limits configurable in Admin:",
@@ -540,21 +527,18 @@ en:{
   fLim3:"IQ test, 30-day stats, and Pro lab challenges are locked on Free",
   proSecTitle:"What Pro Unlocks",
   proSecSub:"Once activated, Pro lasts 30 days and stays linked to your account & device:",
-  proF1:"15-question IQ test (patterns, shapes, logic rules, word problems) with full explanations",
-  proF2:"4 exclusive challenges (Distraction Focus, 6-round Pattern Memory, 10-round Time Rush, Timed Pair Match)",
+  proF1:"15-question IQ test with full explanations",
+  proF2:"4 exclusive Pro challenges (Distraction Focus, 6-round Pattern Memory, 10-round Time Rush, 9-tile 7s Pair Match)",
   proF3:"30-day history chart & improvement trend",
-  proF4:"Pro ratings for every challenge + unlimited runs + CSV export",
+  proF4:"Pro ratings + error & fix diagnostics + CSV export",
   goProPage:"Events & Pro Activation",
-  adBadge:"Permissible Ad",
-  adVisit:"Visit sponsor",
-  limitTestTitle:"Daily Free Limit Reached",
-  limitTestText:"Come back tomorrow or activate Pro for unlimited tests.",
-  limitTrainTitle:"Daily Free Limit Reached",
-  limitTrainText:"Free training limit reached for today. Activate Pro for unlimited sessions and all modes.",
+  adBadge:"Permissible Ad", adVisit:"Visit sponsor",
+  limitTestTitle:"Daily Free Limit Reached", limitTestText:"Come back tomorrow or activate Pro for unlimited tests.",
+  limitTrainTitle:"Daily Free Limit Reached", limitTrainText:"Free training limit reached for today. Activate Pro for unlimited sessions and all modes.",
   begin:"Start Challenge",
   n1:"Reaction Time", n2:"Color Stroop", n3:"Digit Span", n4:"Visual Search",
   h1:"Red while waiting; click or press Space immediately when it turns Green. Clicking early turns Orange.",
-  h2:"Color word in a different ink color. Pick the ink color before the timer expires (timeout = round loss). Keys 1–4 supported.",
+  h2:"Color word in a different ink color. Pick the ink color within 1.2s (timeout = round loss). Keys 1–4 supported.",
   h3:"Starts at 3 digits, then 4, 5… brief flash then hidden. Two misses at the same length end this part.",
   h4:"One odd symbol per grid. Click it before the timer expires (timeout = round loss).",
   step:"Part {a} of 4", trial:"Trial {a} of {b}", question:"Question {a} of {b}", round:"Round {a} of {b}",
@@ -574,21 +558,21 @@ en:{
   pausedT:"Paused", pausedX:"You left the page, so this trial will restart.", resume:"Resume",
   result:"Your Result", score:"Focus score out of 100",
   b4:"Strong performance in this session", b3:"Good performance in this session", b2:"Moderate performance in this session", b1:"Needs improvement in this session",
-  details:"Breakdown", advice:"Diagnostics & Tips",
+  details:"Breakdown", advice:"Diagnostics, Errors & How to Fix",
   noWeak:"Balanced performance within this test.",
   avgRt:"Mean reaction", bestWorst:"Fastest / Slowest", earlyL:"Early clicks",
   acc:"Accuracy", avgCorrect:"Mean time (correct)", errorsL:"Errors",
   longest:"Longest span", attempts:"Correct trials",
   avgFind:"Mean find time", slowest:"Slowest round",
   ms:"{a} ms", sec:"{a} s", digitsN:"{a} digits", none:"None",
-  w_slow:"Mean reaction {a} ms (>350). Keep your finger close to the pad.",
-  w_early:"{a} early click(s). React only to Green.",
-  w_vary:"Reaction spread was {a} ms.",
-  w_serr:"{a} Stroop error(s).",
-  w_sslow:"Mean correct time was {a} s.",
-  w_span:"Longest span was {a}; chunk digits into groups.",
-  w_herr:"{a} misclick(s) in visual search.",
-  w_hslow:"Mean search time was {a} s.",
+  w_slow:"Mean reaction {a} ms (>350). Fix: keep your finger resting near the pad and avoid eye strain.",
+  w_early:"{a} early click(s). Fix: separate visual waiting from motor response; react only to Green.",
+  w_vary:"Reaction spread was {a} ms. Fix: steady breathing and consistent hand posture.",
+  w_serr:"{a} Stroop error(s). Fix: ignore word meaning and focus on the colored stroke edges.",
+  w_sslow:"Mean correct time was {a} s. Fix: use keys 1–4 to cut transition delay.",
+  w_span:"Longest span was {a}. Fix: chunk digits into pairs/triplets with a steady rhythm.",
+  w_herr:"{a} misclick(s) in visual search. Fix: scan row-by-row instead of random jumps.",
+  w_hslow:"Mean search time was {a} s. Fix: target corner/stroke differences first.",
   copy:"Copy summary", again:"Back to Home", copied:"Copied ✓", manual:"Select and copy:",
   share:"My Focus & IQ Test score: {s}/100\nReaction: {r} ms\nStroop: {a}%\nSpan: {d}\nSearch: {h} s",
 
@@ -608,45 +592,40 @@ en:{
   giSub90:"Below 90 (Foundational): Read prompts calmly and break patterns down step by step.",
   guideSciNote:"Scientific note: The IQ index here is an in-session analytical estimate (capped at 150) and not a clinical or psychometric diagnosis.",
 
-  authTitle:"Focus IQ — Sign In & Create Account to Save Stats",
+  authTitle:"Sign In & Create Account to Save Stats",
   authSub:"Sign in so your stats, scores, and Pro code stay synced across sessions and devices.",
-  authEmailPh:"Email address",
-  authPassPh:"Password (6+ characters)",
-  authSignIn:"Sign In",
-  authSignUp:"Create Account",
-  authGoogle:"Continue with Google",
-  authSignedIn:"Focus IQ account connected and ready to sync results.",
-  authSignOut:"Sign Out",
+  authEmailPh:"Email address", authPassPh:"Password (6+ characters)",
+  authSignIn:"Sign In", authSignUp:"Create Account", authGoogle:"Continue with Google",
+  authSignedIn:"Account connected and ready to sync results.", authSignOut:"Sign Out",
   authLocalMode:"Note: Without Firebase keys configured, account data saves locally in this browser; once Firebase is connected, it syncs across devices.",
   authErr:"Could not complete sign-in. Check credentials or Firebase settings.",
   authOk:"Signed in and synced successfully ✓",
 
   iqTitle:"IQ Test — 15 Questions (Max 150)",
   iqSub:"15 varied, challenging questions (patterns, shapes, logic rules, word problems); explanation appears after each answer.",
-  iqLockedTitle:"IQ Test Is Exclusive to Pro",
-  iqLockedText:"Activate a Pro code to unlock the IQ test and view your score.",
+  iqLockedTitle:"IQ Test Is Exclusive to Pro", iqLockedText:"Activate a Pro code to unlock the IQ test and view your score.",
   iqDisabledByAdmin:"IQ test is currently disabled by Admin.",
   iqQNum:"Question {a} of {b}",
   iqYourAns:"Your answer: {a}", iqRightAns:"Correct answer: {a}", iqWhy:"Why?",
   iqNextQ:"Next Question", iqShowFinal:"View Final IQ Result",
   iqResultTitle:"Final IQ Assessment (15 Questions)",
-  iqEstLabel:"Estimated IQ (Max 150)",
-  iqRatingLabel:"Pro Rating",
-  iqCorrectLabel:"Correct Answers",
-  iqAvgTimeLabel:"Mean Answer Time",
+  iqEstLabel:"Estimated IQ (Max 150)", iqRatingLabel:"Pro Rating",
+  iqCorrectLabel:"Correct Answers", iqAvgTimeLabel:"Mean Answer Time",
   iqNote:"Note: In-session analytical estimate capped at 150; not a certified clinical test.",
   iqLvlHigh:"Exceptionally High — strong analytical & logical pattern reasoning",
   iqLvlGood:"Superior — consistent logic and strong deduction speed",
   iqLvlMid:"Average — solid reasoning with room to deepen pattern analysis",
-  iqLvlLow:"Foundational — read cues calmly and break patterns step by step",
+  iqLvlLow:"Foundational — read cues calmly and break patterns down step by step",
   iqRetry:"Retake IQ with a Fresh Question Set",
 
   trainTitle:"Reaction Speed Lab",
   trainSub:"Red while waiting, Green on cue, Orange on early click (tap or Space key). 2000ms cap.",
   modeLbl:"Training mode:",
-  modeNorm:"Normal (Free + Pro)",
-  modeVar:"Fast Variable (Pro 🔒)",
-  modeDisc:"Anti-Rush Discipline (Pro 🔒)",
+  modeNorm:"Normal (Free + Pro)", modeVar:"Fast Variable (Pro 🔒)", modeDisc:"Anti-Rush Discipline (Pro 🔒)",
+  modeGuideTitle:"Mode Benefits & When to Use Them",
+  modeGuideNorm:"Normal (moderate/slower wait): Best for warm-up and steady eye-hand pacing.",
+  modeGuideVar:"Fast Variable: Shorter, more unpredictable waits break rhythm guessing and force real visual vigilance.",
+  modeGuideDisc:"Anti-Rush Discipline: Trains impulse inhibition to cut false starts and improve reliability under pressure.",
   sessDone:"Session complete! Mean {a} ms (early: {b}).",
   statsTitle:"30-Day Progress Log (Pro)",
   stAvg30:"30-Day Mean", stBest:"Best Session", stDelta:"Gain vs Start", stCount:"Sessions",
@@ -654,8 +633,7 @@ en:{
   exportCsv:"Export CSV", clearStats:"Clear Log",
   proLockedStats:"30-day chart, history, and CSV export are Pro features.",
 
-  evTitle:"Events & Challenges",
-  evSub:"Events managed from the Admin dashboard.",
+  evTitle:"Events & Challenges", evSub:"Events managed from the Admin dashboard.",
   ev1B:"Weekly Event", ev1T:"300ms Consistency Sprint", ev1D:"Complete 5 sessions this week with minimal early clicks.",
   ev2B:"Skill Challenge", ev2T:"Focus Under Distraction", ev2D:"Test accuracy in Stroop and visual search.",
   ev3B:"Pro Challenge", ev3T:"Instant Span Lab", ev3D:"Beat your highest digit span record.",
@@ -663,29 +641,29 @@ en:{
   proLabTitle:"4 Exclusive Pro Challenges",
   proLabSub:"Dark high-contrast interactive challenges with dynamic rules and Pro ratings.",
   proLabLocked:"These 4 challenges are Pro-exclusive. Activate a Pro code to play and unlock all tools.",
-  playBtn:"Play Now", lockedBtn:"Locked — Pro 🔒",
-  backPro:"Back to Events & Pro",
+  playBtn:"Play Now", lockedBtn:"Locked — Pro 🔒", backPro:"Back to Events & Pro",
 
-  p1T:"1. Distraction Focus", p1D:"Brief commands appear & vanish + distractors + rating from speed & rule adherence.",
-  p1H:"Read the brief command before it vanishes (e.g. single tap vs double tap on Green).",
+  p1T:"1. Distraction Focus", p1D:"Moving distractors + 2.0s Green timeout loss + Space start/run.",
+  p1H:"Press Space or tap to start; follow the rule before it fades and within 2.0s of Green or you lose the round.",
   p2T:"2. Sequential Pattern Memory (6 Rounds)", p2D:"6 rounds with escalating color/pattern sequences.",
   p2H:"Watch the 6 progressive rounds then tap cells in the exact order.",
   p3T:"3. Timed Rush Precision (10 Rounds)", p3D:"10 rapid rounds under a strict countdown timer.",
   p3H:"Pick the ink color within 2.2s in each of the 10 rounds.",
-  p4T:"4. Timed Pair Match", p4D:"Each stage has a countdown timer; timeout marks the round wrong and advances.",
-  p4H:"Match identical symbols before the timer runs out; timeout marks the round wrong and moves on.",
+  p4T:"4. Timed Pair Match (9 Tiles — 7s)", p4D:"9-tile grid with 7s timer; timeout marks the round wrong and advances.",
+  p4H:"Match identical symbols out of 9 tiles within 7s; timeout marks the round wrong and moves on.",
 
   ruleNormal:"Command: Tap once immediately on Green!",
   ruleDouble:"Command: Double-tap quickly on Green!",
+  ruleHoldWait:"Command: Hold focus & wait for Green!",
   ruleMissed:"Rule missed ✗",
+  ruleTimeout2s:"2.0s after Green expired — round lost ✗",
   ruleOk:"Executed cleanly ✓",
 
   patternWatch:"Watch sequence…", patternPlay:"Repeat in order",
   patternRound:"Round {a} of 6", patternOk:"Sequence correct ✓", patternFail:"Wrong order ✗",
   timeLeft:"Time left: {a}s",
-  pairPrompt:"Tap matching symbols", pairFirst:"Pick the matching twin", pairRound:"Round {a} of {b}",
-  pairMismatch:"Not a match ✗ — try again",
-  pairTimeout:"Time out ✗ — round wrong",
+  pairFirst:"Pick the matching twin", pairRound:"Round {a} of {b}",
+  pairMismatch:"Not a match ✗ — try again", pairTimeout:"Time out ✗ — round wrong",
 
   rateTitle:"Pro Challenge Rating",
   ratePro:"Pro Rating: Elite — high speed, accuracy & rule control",
@@ -696,69 +674,34 @@ en:{
   redeemTitle:"Pro Activation & Payment Methods",
   redeemSub:"Pay globally, then enter your activation code to activate Pro for the code duration (30 / 60 / 90 days).",
   payGlobalBtn:"Global Payment (Gumroad / Lemon Squeezy) ↗",
-  payCliqBtn:"Local CliQ via WhatsApp 💬",
-  redeemPlaceholder:"Enter Pro code (e.g. FP-XXXX-XXXX)",
-  redeemBtn:"Activate Code",
-  redeemBad:"Invalid or already used code.",
-  redeemOk:"Pro activated for {d} days!",
+  redeemPlaceholder:"Enter Pro code", redeemBtn:"Activate Code",
+  redeemBad:"Invalid or already used code.", redeemOk:"Pro activated for {d} days!",
   redeemAlreadyPro:"You already have an active Pro subscription! You cannot redeem another code until it expires.",
-  retryTest:"Retry Test",
-  codeDays30:"30 days",
-  codeDays60:"60 days",
-  codeDays90:"90 days",
-  deleteBtn:"Delete",
-  adminCodeDurLbl:"Code duration:",
-  proActiveTitle:"Pro Membership Active",
-  proActiveText:"Expires on: {d}. Cannot revert to Free before expiry.",
+  retryTest:"Retry Test", codeDays30:"30 days", codeDays60:"60 days", codeDays90:"90 days", deleteBtn:"Delete",
+  proActiveTitle:"Pro Membership Active", proActiveText:"Expires on: {d}. Cannot revert to Free before expiry.",
 
-  adminTitle:"Advanced Admin Dashboard",
-  adminSub:"Enter the Admin PIN to open controls.",
-  adminPinPh:"Enter Admin PIN",
-  adminEnter:"Unlock",
-  adminWrong:"Invalid Admin PIN.",
-  adminVisitsTitle:"Visitor Analytics (Global / Devices):",
-  adminTotalVisits:"Total Visits",
-  adminUniqueDevices:"Unique Devices",
-  adminGen:"Generate New Pro Code",
-  adminCodes:"Available Unused Codes:",
-  adminNoCodes:"No unused codes yet.",
-  adminSubCtrl:"Subscription & Free Limit Controls:",
-  adminAct30:"Activate Pro (30 days)",
-  adminCancel:"End Pro (Admin only)",
-  adminResetLim:"Reset Today's Free Limits",
-  adminLimLbl:"Daily Free Limits (Tests / Training):",
+  adminTitle:"Advanced Admin Dashboard", adminSub:"Enter the Admin PIN to open controls.",
+  adminPinPh:"Admin PIN", adminEnter:"Unlock", adminWrong:"Invalid Admin PIN.",
+  adminVisitsTitle:"Visitor Analytics (Global / Devices):", adminTotalVisits:"Total Visits", adminUniqueDevices:"Unique Devices",
+  adminGen:"Generate New Pro Code", adminCodes:"Available Unused Codes:", adminNoCodes:"No unused codes yet.",
+  adminSubCtrl:"Subscription & Free Limit Controls:", adminAct30:"Activate Pro (30 days)", adminCancel:"End Pro (Admin only)",
+  adminResetLim:"Reset Today's Free Limits", adminLimLbl:"Daily Free Limits (Tests / Training):",
   adminTimersLbl:"Round Timers in sec (Stroop / Search / Pair):",
-  adminToggleIq:"Enable / Disable IQ Section",
-  adminResetIqPool:"Reset Used IQ Question History",
-  adminIqPoolInfo:"Previously used questions: {a} of {b}",
-  adminEventsCtrl:"Enable / Disable Events:",
-  adminAdsCtrl:"Permissible Ad Slot Manager:",
-  adminAdToggle:"Enable / Disable Ad Banner",
-  adminAdTitlePh:"Permissible ad headline",
-  adminAdBodyPh:"Short ad description",
-  adminAdUrlPh:"Ad URL (https://...)",
-  adminAdBtnPh:"Ad button text",
-  adminAdSave:"Save Ad Settings",
+  adminToggleIq:"Enable / Disable IQ Section", adminResetIqPool:"Reset Used IQ Question History",
+  adminIqPoolInfo:"Previously used questions: {a} of {b}", adminEventsCtrl:"Enable / Disable Events:",
+  adminAdsCtrl:"Permissible Ad Slot Manager:", adminAdToggle:"Enable / Disable Ad Banner",
+  adminAdTitlePh:"Permissible ad headline", adminAdBodyPh:"Short ad description", adminAdUrlPh:"Ad URL (https://...)",
+  adminAdBtnPh:"Ad button text", adminAdSave:"Save Ad Settings",
   adminAdRuleNote:"Policy note: Keep ads limited to lawful, permissible sponsorships and avoid interest/usury, gambling, or prohibited content.",
-  adminChangePinTitle:"Change Admin PIN:",
-  adminNewPinPh:"Enter new Admin PIN",
-  adminSavePinBtn:"Save New PIN",
-  adminPinShort:"PIN must be at least 4 characters.",
-  adminPinSaved:"Admin PIN updated ✓",
-  adminDone:"Action applied.",
+  adminChangePinTitle:"Change Admin PIN:", adminNewPinPh:"New Admin PIN", adminSavePinBtn:"Save New PIN",
+  adminPinShort:"PIN must be at least 4 characters.", adminPinSaved:"Admin PIN updated ✓", adminDone:"Action applied.",
 
   footerCopy:"Focus & IQ Test — فوكاس و IQ تيست",
-  privacyBtn:"Privacy Policy",
-  termsBtn:"Terms of Use",
-  contactBtn:"Contact",
-  cookieText:"We use local storage and account sync to keep your results and settings.",
-  cookieAccept:"Accept",
-  privacyTitle:"Privacy Policy",
-  privacyBody:"Data stored locally and in your account is used solely to display your scores, stats, and subscription status without selling data.",
-  termsTitle:"Terms of Use",
-  termsBody:"For mental training and entertainment only; not medical advice. Automation or limit bypass attempts are prohibited.",
-  contactTitle:"Contact & Support",
-  contactBody:"For code activation or global checkout support, use the support channel linked on the Pro page.",
+  privacyBtn:"Privacy Policy", termsBtn:"Terms of Use", contactBtn:"Contact",
+  cookieText:"We use local storage and account sync to keep your results and settings.", cookieAccept:"Accept",
+  privacyTitle:"Privacy Policy", privacyBody:"Data stored locally and in your account is used solely to display your scores, stats, and subscription status without selling data.",
+  termsTitle:"Terms of Use", termsBody:"For mental training and entertainment only; not medical advice. Automation or limit bypass attempts are prohibited.",
+  contactTitle:"Contact & Support", contactBody:"For code activation or global checkout support, use the support channel linked on the Pro page.",
   closeBtn:"Close",
   colors:{red:"Red",blue:"Blue",green:"Green",yellow:"Yellow"}
 }};
@@ -774,26 +717,12 @@ const mean = a => a.length ? a.reduce((x,y) => x+y, 0) / a.length : 0;
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 function getAdminPin(){ return localStorage.getItem("fp-admin-pin") || DEFAULT_ADMIN_PIN; }
-function setAdminPin(p){
-  localStorage.setItem("fp-admin-pin", p);
-  if (fbDb){
-    fbDb.collection("meta").doc("admin").set({ pin: p, updatedAt: Date.now() }, { merge: true }).catch(()=>{});
-  }
-}
-async function syncAdminPinFromCloud(){
-  if (!fbDb) return;
-  try {
-    const snap = await fbDb.collection("meta").doc("admin").get();
-    if (snap.exists && snap.data().pin){
-      localStorage.setItem("fp-admin-pin", String(snap.data().pin));
-    }
-  } catch(e){}
-}
+function setAdminPin(p){ localStorage.setItem("fp-admin-pin", p); }
 
 function getCfg(){
   return getJSON("fp-cfg", {
     freeTests: 2, freeTrains: 3, iqEnabled: true,
-    stroopSec: 2.8, searchSec: 4.5, pairSec: 10,
+    stroopSec: 1.2, searchSec: 4.5, pairSec: 7,
     ev1: true, ev2: true, ev3: true,
     adEnabled: true,
     adTitle: "هل تبحث عن أدوات تركيز ومذاكرة عملية؟",
@@ -823,8 +752,7 @@ function isPro(){ return getProExp() > Date.now(); }
 function proDaysLeft(){ return Math.max(0, Math.ceil((getProExp() - Date.now()) / 86400000)); }
 function activateProDays(days){
   const d = Number(days) || 30;
-  const base = Date.now();
-  const nextExp = base + d * 86400000;
+  const nextExp = Date.now() + d * 86400000;
   localStorage.setItem("fp-pro-exp", String(nextExp));
   if (currentUser) syncUserCloud(currentUser);
 }
@@ -857,28 +785,19 @@ function getCodes(){
   const raw = getJSON("fp-codes", [{ code: "FP-PRO-2026A", days: 30, used: false }, { code: "FP-PRO-2026B", days: 30, used: false }]);
   return raw.map(normalizeCodeItem).filter(x => !x.used && x.code);
 }
-function saveCodes(list){
-  setJSON("fp-codes", list.map(normalizeCodeItem));
-}
+function saveCodes(list){ setJSON("fp-codes", list.map(normalizeCodeItem)); }
 function genNewCode(days){
   const d = Number(days) || 30;
   const part = () => Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,4).padEnd(4,"X");
   const code = `FP-${part()}-${part()}`;
   const entry = { code, days: d, used: false, createdAt: Date.now() };
-  const list = getCodes();
-  list.unshift(entry);
-  saveCodes(list.slice(0, 100));
-  if (fbDb){
-    fbDb.collection("codes").doc(code).set(entry).catch(()=>{});
-  }
+  const list = getCodes(); list.unshift(entry); saveCodes(list.slice(0, 100));
+  if (fbDb) fbDb.collection("codes").doc(code).set(entry).catch(()=>{});
   return entry;
 }
 function deleteCode(code){
-  const list = getCodes().filter(x => x.code !== code);
-  saveCodes(list);
-  if (fbDb){
-    fbDb.collection("codes").doc(code).delete().catch(()=>{});
-  }
+  saveCodes(getCodes().filter(x => x.code !== code));
+  if (fbDb) fbDb.collection("codes").doc(code).delete().catch(()=>{});
 }
 
 function loadLogs(){
@@ -909,8 +828,8 @@ const IQ_BANK = [
   { cat:"Shapes", qAr:"سهم يشير إلى الشمال؛ إذا درت 90° مع عقارب الساعة ثم 180° عكس عقارب الساعة، فأين يشير الآن؟", qEn:"An arrow points North; after turning 90° clockwise then 180° counter-clockwise, where does it point?", opts:["الشرق / East","الغرب / West","الجنوب / South","الشمال / North"], ans:1, whyAr:"90° مع عقارب الساعة يصبح شرقاً، ثم 180° عكس عقارب الساعة يعطينا الغرب.", whyEn:"90° clockwise gives East; 180° counter-clockwise from East lands on West." },
   { cat:"Shapes", qAr:"متوازي أضلاع زواياه الداخلية المتجاورة متكاملة؛ إذا كانت إحدى زواياه 65°، فما قياس الزاوية المجاورة لها؟", qEn:"Adjacent interior angles of a parallelogram are supplementary; if one is 65°, what is the adjacent angle?", opts:["65°","115°","125°","135°"], ans:1, whyAr:"مجموع الزاويتين المتجاورتين في متوازي الأضلاع 180° (180 - 65 = 115°).", whyEn:"Adjacent angles in a parallelogram sum to 180° (180 - 65 = 115°)." },
   { cat:"Logic", qAr:"إذا كان: كل مهندس مبرمج، وبعض المبرمجين مصممون؛ فما الاستنتاج الصحيح دائماً؟", qEn:"Given: All engineers are programmers, and some programmers are designers; what always follows?", opts:["كل المهندسين مصممون / All engineers are designers","كل مهندس مبرمج / Every engineer is a programmer","لا يوجد مبرمج مهندس / No programmer is an engineer","بعض المصممين مهندسون / Some designers are engineers"], ans:1, whyAr:"المعطى المباشر ينص صراحة على أن كل مهندس هو مبرمج.", whyEn:"Directly stated by the first premise: every engineer is a programmer." },
-  { cat:"Logic", qAr:"في سباق، تجاوزت العدّاء صاحب المركز الثاني؛ في أي مركز أصبحت الآن؟", qEn:"In a race, you overtake the person in 2nd place; what place are you in now?", opts:["المركز الأول / 1st","المركز الثاني / 2nd","المركز الثالث / 3rd","المركز الرابع / 4th"], ans:1, whyAr:"عندما تتجاوز صاحب المركز الثاني تأخذ مكانه وتصبح في المركز الثاني (وليس الأول حتى تتجاوز الأول).", whyEn:"Passing the 2nd-place runner takes their spot, putting you in 2nd place." },
-  { cat:"Logic", qAr:"ثلاثة صناديق: الأول مكتوب عليه «تفاح»، الثاني «برتقال»، الثالث «مختلط»؛ وكل لافتة خاطئة تماماً، والعلبة المكتوب عليها «مختلط» تحوي تفاحاً فقط. ماذا تحوي علبة «برتقال»؟", qEn:"Three boxes labeled Apples, Oranges, Mixed are all mislabeled; Mixed holds only Apples. What is inside Oranges?", opts:["تفاح فقط / Apples only","برتقال فقط / Oranges only","مختلط / Mixed","غير معروف / Unknown"], ans:2, whyAr:"علبة «برتقال» لا تحوي برتقالاً لأن اللافتة خاطئة، ولا تفاحاً لأنه في علبة «مختلط»؛ إذن تحوي «مختلط».", whyEn:"Oranges cannot hold Oranges (wrong label) or Apples (already in Mixed), so it must hold Mixed." },
+  { cat:"Logic", qAr:"في سباق، تجاوزت العدّاء صاحب المركز الثاني؛ في أي مركز أصبحت الآن؟", qEn:"In a race, you overtake the person in 2nd place; what place are you in now?", opts:["المركز الأول / 1st","المركز الثاني / 2nd","المركز الثالث / 3rd","المركز الرابع / 4th"], ans:1, whyAr:"عندما تتجاوز صاحب المركز الثاني تأخذ مكانه وتصبح في المركز الثاني.", whyEn:"Passing the 2nd-place runner takes their spot, putting you in 2nd place." },
+  { cat:"Logic", qAr:"ثلاثة صناديق: الأول مكتوب عليه «تفاح»، الثاني «برتقال»، الثالث «مختلط»؛ وكل لافتة خاطئة تماماً، والعلبة المكتوب عليها «مختلط» تحوي تفاحاً فقط. ماذا تحوي علبة «برتقال»؟", qEn:"Three boxes labeled Apples, Oranges, Mixed are all mislabeled; Mixed holds only Apples. What is inside Oranges?", opts:["تفاح فقط / Apples only","برتقال فقط / Oranges only","مختلط / Mixed","غير معروف / Unknown"], ans:2, whyAr:"علبة «برتقال» لا تحوي برتقالاً لأن اللافتة خاطئة، ولا تفاحاً لأنه في «مختلط»؛ إذن تحوي «مختلط».", whyEn:"Oranges cannot hold Oranges or Apples, so it must hold Mixed." },
   { cat:"Logic", qAr:"إذا كان اليوم هو الأربعاء، فما اليوم بعد 100 يوم؟", qEn:"If today is Wednesday, what day of the week is it 100 days from now?", opts:["الجمعة / Friday","السبت / Saturday","الأحد / Sunday","الثلاثاء / Tuesday"], ans:0, whyAr:"100 ÷ 7 = 14 أسبوعاً والباقي 2؛ نعد يومين بعد الأربعاء: الخميس ثم الجمعة.", whyEn:"100 mod 7 = 2; two days after Wednesday is Friday." },
   { cat:"Logic", qAr:"إذا صحّت العبارة: «إذا أمطرت الأرض ابتلّت»، والأرض لم تبتلّ؛ فماذا نستنتج؟", qEn:"If 'Rain makes ground wet' is true, and the ground is not wet, what follows?", opts:["الأرض أمطرت / It rained","لا نستنتج شيئاً / Nothing follows","لم تمطر / It did not rain","السماء صافية / Sky is clear"], ans:2, whyAr:"بحسب المنطق الاستنتاجي (نفي التالي يستلزم نفي المقدم): عدم بلل الأرض يعني أنها لم تمطر.", whyEn:"By modus tollens, since the ground is not wet, it did not rain." },
   { cat:"Logic", qAr:"أي كلمة تختلف عن البقية من حيث البناء المنطقي؟", qEn:"Which word is the odd one out logically?", opts:["مثلث / Triangle","مربع / Square","دائرة / Circle","مكعب / Cube"], ans:3, whyAr:"المكعب شكل ثلاثي الأبعاد بينما المثلث والمربع والدائرة أشكال ثنائية الأبعاد.", whyEn:"A cube is 3D, whereas triangle, square, and circle are 2D shapes." },
@@ -931,12 +850,8 @@ function resetUsedIqIds(){ localStorage.removeItem("fp-used-iq"); }
 function pickIqSession15(){
   const used = new Set(getUsedIqIds());
   let pool = IQ_BANK.map((q, idx) => ({ ...q, idx })).filter(q => !used.has(q.idx));
-  if (pool.length < 15){
-    resetUsedIqIds();
-    pool = IQ_BANK.map((q, idx) => ({ ...q, idx }));
-  }
-  const shuffled = pool.slice().sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, 15);
+  if (pool.length < 15){ resetUsedIqIds(); pool = IQ_BANK.map((q, idx) => ({ ...q, idx })); }
+  return pool.slice().sort(() => Math.random() - 0.5).slice(0, 15);
 }
 
 const app = document.getElementById("app");
@@ -981,10 +896,7 @@ window.addEventListener("blur", () => {
 });
 document.getElementById("resumeBtn").addEventListener("click", () => {
   overlay.hidden = true;
-  if (awayPaused && typeof onAway === "function"){
-    awayPaused = false;
-    onAway();
-  }
+  if (awayPaused && typeof onAway === "function"){ awayPaused = false; onAway(); }
 });
 
 function openInfoModal(title, body){
@@ -1015,7 +927,7 @@ function updateHeader(){
   langBtn.textContent = t("other");
 
   const acc = getActiveAccountLabel();
-  authBtn.textContent = acc ? t("logoutBtn") : t("loginBtn");
+  authBtn.textContent = acc ? acc : t("loginBtn");
 
   if (isPro()){
     planBadge.className = "badge pro";
@@ -1084,16 +996,12 @@ function renderPermissibleAdCard(){
   box.append(top, el("h3", "", cfg.adTitle || ""), el("p", "muted small", cfg.adBody || ""));
   if (cfg.adUrl){
     const a = document.createElement("a");
-    a.className = "ad-link small";
-    a.href = cfg.adUrl;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer nofollow";
+    a.className = "ad-link small"; a.href = cfg.adUrl; a.target = "_blank"; a.rel = "noopener noreferrer nofollow";
     a.textContent = `${cfg.adBtn || t("adVisit")} ↗`;
     box.append(a);
   }
   const note = el("p", "muted small", t("adminAdRuleNote"));
-  note.style.marginTop = "10px";
-  note.style.fontSize = ".78rem";
+  note.style.marginTop = "10px"; note.style.fontSize = ".78rem";
   box.append(note);
   return box;
 }
@@ -1104,7 +1012,7 @@ function renderAuthPage(){
 
   const acc = getActiveAccountLabel();
   if (acc){
-    card.append(el("div", "notice ok", t("authSignedIn")));
+    card.append(el("div", "notice ok", `${t("authSignedIn")} (${acc})`));
     const outBtn = el("button", "danger block", t("authSignOut"));
     outBtn.onclick = async () => {
       try { if (fbAuth && currentUser) await fbAuth.signOut(); } catch(e){}
@@ -1127,13 +1035,11 @@ function renderAuthPage(){
   const signInBtn = el("button", "primary", t("authSignIn"));
   const signUpBtn = el("button", "", t("authSignUp"));
   row.append(signInBtn, signUpBtn);
-
   const googleBtn = el("button", "block", t("authGoogle"));
 
   async function finishLogin(email){
     setLocalAccount({ email, ts: Date.now() });
-    msg.className = "feedback ok";
-    msg.textContent = t("authOk");
+    msg.className = "feedback ok"; msg.textContent = t("authOk");
     updateHeader();
     setTimeout(() => go("home"), 500);
   }
@@ -1201,22 +1107,20 @@ function renderHome(){
   freeSec.append(el("h2", "", t("freeSecTitle")), el("p", "muted", t("freeSecSub")));
   const ulFree = document.createElement("ul");
   ulFree.style.cssText = "padding-inline-start:20px;margin-top:10px;display:grid;gap:6px";
-  [
-    t("fLim1", { a: cfg.freeTests }),
-    t("fLim2", { a: cfg.freeTrains }),
-    t("fLim3")
-  ].forEach(line => { const li = document.createElement("li"); li.textContent = line; ulFree.appendChild(li); });
+  [t("fLim1", { a: cfg.freeTests }), t("fLim2", { a: cfg.freeTrains }), t("fLim3")].forEach(line => {
+    const li = document.createElement("li"); li.textContent = line; ulFree.appendChild(li);
+  });
   freeSec.append(ulFree);
 
   const proSec = el("section", "card");
-  const proTitle = el("h2", "", t("proSecTitle"));
-  proTitle.style.marginTop = "8px";
+  const proTitle = el("h2", "", t("proSecTitle")); proTitle.style.marginTop = "8px";
   proSec.append(el("span", "badge pro", "PRO — 30 DAYS"), proTitle, el("p", "muted", t("proSecSub")));
   const ulPro = document.createElement("ul");
   ulPro.style.cssText = "padding-inline-start:20px;margin-top:10px;display:grid;gap:6px";
-  [t("proF1"), t("proF2"), t("proF3"), t("proF4")].forEach(line => { const li = document.createElement("li"); li.textContent = line; ulPro.appendChild(li); });
-  const goProBtn = el("button", "gold block", t("goProPage"));
-  goProBtn.onclick = () => go("events");
+  [t("proF1"), t("proF2"), t("proF3"), t("proF4")].forEach(line => {
+    const li = document.createElement("li"); li.textContent = line; ulPro.appendChild(li);
+  });
+  const goProBtn = el("button", "gold block", t("goProPage")); goProBtn.onclick = () => go("events");
   proSec.append(ulPro, goProBtn);
 
   const frag = document.createDocumentFragment();
@@ -1228,21 +1132,17 @@ function renderHome(){
 
 function renderGuidePage(){
   const c1 = el("section", "card");
-  const gTitle = el("h2", "", t("guideFocusTitle"));
-  gTitle.style.marginTop = "18px";
+  const gTitle = el("h2", "", t("guideFocusTitle")); gTitle.style.marginTop = "18px";
   c1.append(el("h1", "", t("guideTitle")), el("p", "muted", t("guideSub")), gTitle);
-  const ulF = document.createElement("ul");
-  ulF.style.cssText = "padding-inline-start:20px;display:grid;gap:8px";
+  const ulF = document.createElement("ul"); ulF.style.cssText = "padding-inline-start:20px;display:grid;gap:8px";
   [t("gf90"), t("gf70"), t("gf50"), t("gfLow")].forEach(x => { const li = document.createElement("li"); li.textContent = x; ulF.appendChild(li); });
   c1.append(ulF);
 
   const c2 = el("section", "card");
   c2.append(el("h2", "", t("guideIqTitle")));
-  const ulI = document.createElement("ul");
-  ulI.style.cssText = "padding-inline-start:20px;display:grid;gap:8px;margin-top:8px";
+  const ulI = document.createElement("ul"); ulI.style.cssText = "padding-inline-start:20px;display:grid;gap:8px;margin-top:8px";
   [t("gi140"), t("gi130"), t("gi120"), t("gi110"), t("gi90"), t("giSub90")].forEach(x => { const li = document.createElement("li"); li.textContent = x; ulI.appendChild(li); });
   c2.append(ulI, el("p", "notice", t("guideSciNote")));
-
   app.replaceChildren(c1, c2);
 }
 
@@ -1272,9 +1172,7 @@ function renderTest(){
     c.append(el("h2", "", t("limitTestTitle")), el("p", "muted", t("limitTestText")));
     const b1 = el("button", "gold block", t("goProPage")); b1.onclick = () => go("events");
     const b2 = el("button", "block", t("again")); b2.onclick = () => go("home");
-    c.append(b1, b2);
-    app.replaceChildren(c);
-    return;
+    c.append(b1, b2); app.replaceChildren(c); return;
   }
   incDaily("test");
 
@@ -1312,159 +1210,95 @@ function renderTest(){
     const eLbl = el("span", "", t("early_n", { a: res.early }));
     card.querySelector(".status").replaceChildren(tLbl, eLbl);
 
-    const pad = el("button", "pad", "");
-    pad.type = "button";
+    const pad = el("button", "pad", ""); pad.type = "button";
     const statusLine = el("span", "", t("tapStart"));
     const liveMs = el("span", "live-ms", "");
     pad.append(statusLine, liveMs);
     const fb = el("p", "feedback");
 
-    function clearTimers(){
-      if (timer){ clearTimeout(timer); timer = null; }
-    }
-
+    function clearTimers(){ if (timer){ clearTimeout(timer); timer = null; } }
     function armWait(){
       clearTimers();
-      state = "wait";
-      pad.className = "pad wait";
-      statusLine.textContent = t("waitG");
-      liveMs.textContent = "";
-      fb.textContent = "";
-      const delay = 1100 + Math.random() * 1900;
+      state = "wait"; pad.className = "pad wait";
+      statusLine.textContent = t("waitG"); liveMs.textContent = ""; fb.textContent = "";
       timer = setTimeout(() => {
         if (state !== "wait") return;
-        state = "go";
-        pad.className = "pad go";
-        statusLine.textContent = t("goNow");
+        state = "go"; pad.className = "pad go"; statusLine.textContent = t("goNow");
         startT = performance.now();
         timer = setTimeout(() => {
           if (state !== "go") return;
-          state = "done";
-          res.rt.push(MAX_RT_MS);
-          pad.className = "pad timeout";
-          statusLine.textContent = t("timeoutDone");
-          liveMs.textContent = MAX_RT_MS + " ms";
-          fb.className = "feedback bad";
-          fb.textContent = t("timeoutMsg");
-          if (trial < TRIALS){
-            trial++;
-            tLbl.textContent = t("trial", { a: trial, b: TRIALS });
-          } else {
-            nextBtn.disabled = false;
-          }
+          state = "done"; res.rt.push(MAX_RT_MS);
+          pad.className = "pad timeout"; statusLine.textContent = t("timeoutDone"); liveMs.textContent = MAX_RT_MS + " ms";
+          fb.className = "feedback bad"; fb.textContent = t("timeoutMsg");
+          if (trial < TRIALS){ trial++; tLbl.textContent = t("trial", { a: trial, b: TRIALS }); }
+          else nextBtn.disabled = false;
         }, MAX_RT_MS);
-      }, delay);
+      }, 1100 + Math.random() * 1900);
     }
 
     function triggerReactionAction(){
       if (state === "idle"){ armWait(); return; }
       if (state === "wait"){
-        clearTimers();
-        res.early++;
-        eLbl.textContent = t("early_n", { a: res.early });
-        state = "early";
-        pad.className = "pad early";
-        statusLine.textContent = t("tooSoon");
-        liveMs.textContent = "";
+        clearTimers(); res.early++; eLbl.textContent = t("early_n", { a: res.early });
+        state = "early"; pad.className = "pad early"; statusLine.textContent = t("tooSoon"); liveMs.textContent = "";
         return;
       }
       if (state === "early"){ armWait(); return; }
       if (state === "go"){
         clearTimers();
         const elapsed = Math.min(MAX_RT_MS, Math.max(40, Math.round(performance.now() - startT)));
-        res.rt.push(elapsed);
-        state = "done";
-        pad.className = "pad";
-        statusLine.textContent = t("msDone", { a: elapsed });
-        liveMs.textContent = elapsed + " ms";
-        fb.className = "feedback ok";
-        fb.textContent = t("msNext", { a: elapsed });
-        if (trial < TRIALS){
-          trial++;
-          tLbl.textContent = t("trial", { a: trial, b: TRIALS });
-        } else {
-          nextBtn.disabled = false;
-        }
+        res.rt.push(elapsed); state = "done"; pad.className = "pad";
+        statusLine.textContent = t("msDone", { a: elapsed }); liveMs.textContent = elapsed + " ms";
+        fb.className = "feedback ok"; fb.textContent = t("msNext", { a: elapsed });
+        if (trial < TRIALS){ trial++; tLbl.textContent = t("trial", { a: trial, b: TRIALS }); }
+        else nextBtn.disabled = false;
         return;
       }
-      if (state === "done" && nextBtn.disabled){
-        armWait();
-      }
+      if (state === "done" && nextBtn.disabled) armWait();
     }
 
     pad.onclick = () => triggerReactionAction();
-
     const onKeyDown = e => {
       if (e.code === "Space" || e.key === " "){
         const tag = (e.target && e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || tag === "select") return;
-        e.preventDefault();
-        if (e.repeat) return;
-        if (state === "done" && !nextBtn.disabled){
-          clearTimers();
-          stepIdx++;
-          startStep();
-          return;
-        }
+        e.preventDefault(); if (e.repeat) return;
+        if (state === "done" && !nextBtn.disabled){ clearTimers(); stepIdx++; startStep(); return; }
         triggerReactionAction();
       }
     };
     document.addEventListener("keydown", onKeyDown);
 
-    nextBtn = el("button", "primary block", t("next"));
-    nextBtn.disabled = true;
-    nextBtn.onclick = () => {
-      clearTimers();
-      stepIdx++;
-      startStep();
-    };
-    onAway = () => {
-      clearTimers(); state = "idle"; pad.className = "pad";
-      statusLine.textContent = t("tapStart"); liveMs.textContent = ""; fb.textContent = "";
-    };
+    nextBtn = el("button", "primary block", t("next")); nextBtn.disabled = true;
+    nextBtn.onclick = () => { clearTimers(); stepIdx++; startStep(); };
+    onAway = () => { clearTimers(); state = "idle"; pad.className = "pad"; statusLine.textContent = t("tapStart"); liveMs.textContent = ""; fb.textContent = ""; };
     stopFn = () => { clearTimers(); document.removeEventListener("keydown", onKeyDown); };
-    card.append(pad, fb, nextBtn);
-    app.replaceChildren(card);
+    card.append(pad, fb, nextBtn); app.replaceChildren(card);
   }
 
   function runStroop(){
-    const limitSec = Number(getCfg().stroopSec) || 2.8;
+    const limitSec = Number(getCfg().stroopSec) || 1.2;
     let idx = 0, qStart = 0, left = limitSec, iv = null, locked = false;
     const card = headerCard();
     const qLbl = el("span", "", t("question", { a: 1, b: STROOP_POOL.length }));
     const tmLbl = el("span", "countdown-pill", t("secLeft", { a: left.toFixed(1) }));
     card.querySelector(".status").replaceChildren(qLbl, tmLbl);
 
-    const stage = el("div", "stage");
-    const wordEl = el("div", "word");
+    const stage = el("div", "stage"); const wordEl = el("div", "word");
     stage.append(wordEl, el("p", "muted small", t("pick")));
     const grid = el("div", "answers");
-    const btns = {};
     ["red","blue","green","yellow"].forEach(c => {
-      const b = el("button", "", t(c));
-      b.type = "button";
-      b.onclick = () => choose(c);
-      btns[c] = b;
-      grid.appendChild(b);
+      const b = el("button", "", t(c)); b.type = "button"; b.onclick = () => choose(c); grid.appendChild(b);
     });
     const fb = el("p", "feedback");
 
     function stopTimer(){ clearInterval(iv); iv = null; }
     function choose(c){
-      if (locked) return;
-      locked = true;
-      stopTimer();
-      const item = STROOP_POOL[idx];
-      const dt = (performance.now() - qStart) / 1000;
-      if (c === item.ink){
-        res.stroopOk++;
-        res.stroopTimes.push(dt);
-        fb.className = "feedback ok"; fb.textContent = t("correct");
-      } else {
-        res.stroopErrs++;
-        fb.className = "feedback bad"; fb.textContent = t("wrong");
-      }
-      setTimeout(() => { idx++; showQ(); }, 450);
+      if (locked) return; locked = true; stopTimer();
+      const item = STROOP_POOL[idx], dt = (performance.now() - qStart) / 1000;
+      if (c === item.ink){ res.stroopOk++; res.stroopTimes.push(dt); fb.className = "feedback ok"; fb.textContent = t("correct"); }
+      else { res.stroopErrs++; fb.className = "feedback bad"; fb.textContent = t("wrong"); }
+      setTimeout(() => { idx++; showQ(); }, 420);
     }
 
     function showQ(){
@@ -1475,35 +1309,22 @@ function renderTest(){
       qLbl.textContent = t("question", { a: idx + 1, b: STROOP_POOL.length });
       wordEl.textContent = t(item.word);
       wordEl.style.color = item.ink === "red" ? "#f87171" : item.ink === "blue" ? "#60a5fa" : item.ink === "green" ? "#34d399" : "#facc15";
-      fb.textContent = "";
-      left = limitSec;
-      tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
+      fb.textContent = ""; left = limitSec; tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
       qStart = performance.now();
       iv = setInterval(() => {
-        left = Math.max(0, left - 0.1);
-        tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
+        left = Math.max(0, left - 0.1); tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
         if (left <= 0){
           stopTimer();
-          if (!locked){
-            locked = true;
-            res.stroopErrs++;
-            fb.className = "feedback bad"; fb.textContent = t("timeOutLoss");
-            setTimeout(() => { idx++; showQ(); }, 550);
-          }
+          if (!locked){ locked = true; res.stroopErrs++; fb.className = "feedback bad"; fb.textContent = t("timeOutLoss"); setTimeout(() => { idx++; showQ(); }, 500); }
         }
       }, 100);
     }
 
-    const onKey = e => {
-      const map = { "1":"red", "2":"blue", "3":"green", "4":"yellow" };
-      if (map[e.key]) choose(map[e.key]);
-    };
+    const onKey = e => { const map = { "1":"red", "2":"blue", "3":"green", "4":"yellow" }; if (map[e.key]) choose(map[e.key]); };
     document.addEventListener("keydown", onKey);
     stopFn = () => { stopTimer(); document.removeEventListener("keydown", onKey); };
     onAway = showQ;
-    card.append(stage, grid, fb);
-    app.replaceChildren(card);
-    showQ();
+    card.append(stage, grid, fb); app.replaceChildren(card); showQ();
   }
 
   function runSpan(){
@@ -1513,76 +1334,39 @@ function renderTest(){
     const mLbl = el("span", "", t("errors_n", { a: misses }));
     card.querySelector(".status").replaceChildren(lLbl, mLbl);
 
-    const stage = el("div", "stage");
-    const disp = el("div", "digits");
-    const inp = document.createElement("input");
-    inp.className = "num"; inp.inputMode = "numeric"; inp.maxLength = 14; inp.hidden = true;
+    const stage = el("div", "stage"); const disp = el("div", "digits");
+    const inp = document.createElement("input"); inp.className = "num"; inp.inputMode = "numeric"; inp.maxLength = 14; inp.hidden = true;
     stage.append(disp, inp);
-
     const row = el("div", "row");
     const subBtn = el("button", "primary", t("submit")); subBtn.hidden = true;
     const fgtBtn = el("button", "", t("forgot")); fgtBtn.hidden = true;
     row.append(subBtn, fgtBtn);
     const fb = el("p", "feedback");
 
-    function makeSeq(n){
-      let s = "";
-      for (let i = 0; i < n; i++) s += Math.floor(Math.random() * 10);
-      return s;
-    }
-
     function startRound(){
-      clearTimeout(hideTimer);
-      phase = "watch";
-      seq = makeSeq(len);
-      lLbl.textContent = t("length", { a: len });
-      mLbl.textContent = t("errors_n", { a: misses });
-      disp.hidden = false; disp.textContent = seq;
-      inp.hidden = true; inp.value = "";
-      subBtn.hidden = true; fgtBtn.hidden = true;
-      fb.textContent = t("memorize"); fb.className = "feedback muted";
-      const showMs = 950 + len * 140;
+      clearTimeout(hideTimer); phase = "watch";
+      seq = Array.from({ length: len }, () => Math.floor(Math.random() * 10)).join("");
+      lLbl.textContent = t("length", { a: len }); mLbl.textContent = t("errors_n", { a: misses });
+      disp.hidden = false; disp.textContent = seq; inp.hidden = true; inp.value = "";
+      subBtn.hidden = true; fgtBtn.hidden = true; fb.textContent = t("memorize"); fb.className = "feedback muted";
       hideTimer = setTimeout(() => {
-        phase = "input";
-        disp.hidden = true;
-        inp.hidden = false; subBtn.hidden = false; fgtBtn.hidden = false;
-        fb.textContent = t("typeIt");
-        inp.focus();
-      }, showMs);
+        phase = "input"; disp.hidden = true; inp.hidden = false; subBtn.hidden = false; fgtBtn.hidden = false;
+        fb.textContent = t("typeIt"); inp.focus();
+      }, 950 + len * 140);
     }
 
-    function finishRound(ok, forgot){
-      if (phase !== "input") return;
-      phase = "done";
-      if (ok){
-        res.spanOk++;
-        if (len > res.spanMax) res.spanMax = len;
-        fb.className = "feedback ok"; fb.textContent = t("correct");
-        len++; misses = 0;
-      } else {
-        misses++;
-        fb.className = "feedback bad"; fb.textContent = forgot ? t("was", { a: seq }) : t("was", { a: seq });
-        if (misses >= 2){
-          setTimeout(() => { stepIdx++; startStep(); }, 700);
-          return;
-        }
-      }
+    function finishRound(ok){
+      if (phase !== "input") return; phase = "done";
+      if (ok){ res.spanOk++; if (len > res.spanMax) res.spanMax = len; fb.className = "feedback ok"; fb.textContent = t("correct"); len++; misses = 0; }
+      else { misses++; fb.className = "feedback bad"; fb.textContent = t("was", { a: seq }); if (misses >= 2){ setTimeout(() => { stepIdx++; startStep(); }, 700); return; } }
       setTimeout(startRound, 650);
     }
 
-    subBtn.onclick = () => {
-      const v = inp.value.trim();
-      if (!v){ fb.className = "feedback bad"; fb.textContent = t("empty"); return; }
-      finishRound(v === seq, false);
-    };
-    fgtBtn.onclick = () => finishRound(false, true);
+    subBtn.onclick = () => { const v = inp.value.trim(); if (!v){ fb.className = "feedback bad"; fb.textContent = t("empty"); return; } finishRound(v === seq); };
+    fgtBtn.onclick = () => finishRound(false);
     inp.addEventListener("keydown", e => { if (e.key === "Enter") subBtn.click(); });
-
-    stopFn = () => clearTimeout(hideTimer);
-    onAway = startRound;
-    card.append(stage, row, fb);
-    app.replaceChildren(card);
-    startRound();
+    stopFn = () => clearTimeout(hideTimer); onAway = startRound;
+    card.append(stage, row, fb); app.replaceChildren(card); startRound();
   }
 
   function runHunt(){
@@ -1593,94 +1377,58 @@ function renderTest(){
     const tmLbl = el("span", "countdown-pill", t("secLeft", { a: left.toFixed(1) }));
     card.querySelector(".status").replaceChildren(rLbl, tmLbl);
 
-    const prompt = el("p", "muted center", t("find"));
-    prompt.style.marginBottom = "10px";
-    const grid = el("div", "hunt");
-    const fb = el("p", "feedback");
+    const prompt = el("p", "muted center", t("find")); prompt.style.marginBottom = "10px";
+    const grid = el("div", "hunt"); const fb = el("p", "feedback");
 
     function stopIv(){ clearInterval(iv); iv = null; }
     function buildRound(){
-      stopIv();
-      done = false;
+      stopIv(); done = false;
       const size = round === 1 ? 5 : round === 2 ? 6 : 7;
       const [mainSym, oddSym] = PAIRS[(round + Math.floor(Math.random()*PAIRS.length)) % PAIRS.length];
       const oddIdx = Math.floor(Math.random() * size * size);
-      rLbl.textContent = t("round", { a: round, b: ROUNDS });
-      fb.textContent = "";
-      grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
-      grid.innerHTML = "";
+      rLbl.textContent = t("round", { a: round, b: ROUNDS }); fb.textContent = "";
+      grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`; grid.innerHTML = "";
       for (let i = 0; i < size * size; i++){
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = i === oddIdx ? oddSym : mainSym;
+        const b = document.createElement("button"); b.type = "button"; b.textContent = i === oddIdx ? oddSym : mainSym;
         b.onclick = () => {
           if (done) return;
           if (i === oddIdx){
-            done = true;
-            stopIv();
-            b.className = "hit";
-            res.huntTimes.push((performance.now() - rStart) / 1000);
+            done = true; stopIv(); b.className = "hit"; res.huntTimes.push((performance.now() - rStart) / 1000);
             fb.className = "feedback ok"; fb.textContent = t("found");
-            setTimeout(() => {
-              if (round < ROUNDS){ round++; buildRound(); }
-              else finishTest();
-            }, 450);
-          } else {
-            res.huntErrs++;
-            b.className = "wrong";
-          }
+            setTimeout(() => { if (round < ROUNDS){ round++; buildRound(); } else finishTest(); }, 450);
+          } else { res.huntErrs++; b.className = "wrong"; }
         };
         grid.appendChild(b);
       }
-      left = limitSec;
-      tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
-      rStart = performance.now();
+      left = limitSec; tmLbl.textContent = t("secLeft", { a: left.toFixed(1) }); rStart = performance.now();
       iv = setInterval(() => {
-        left = Math.max(0, left - 0.1);
-        tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
+        left = Math.max(0, left - 0.1); tmLbl.textContent = t("secLeft", { a: left.toFixed(1) });
         if (left <= 0){
           stopIv();
-          if (!done){
-            done = true;
-            res.huntErrs++;
-            res.huntTimes.push(limitSec);
-            fb.className = "feedback bad"; fb.textContent = t("timeOutLoss");
-            setTimeout(() => {
-              if (round < ROUNDS){ round++; buildRound(); }
-              else finishTest();
-            }, 600);
-          }
+          if (!done){ done = true; res.huntErrs++; res.huntTimes.push(limitSec); fb.className = "feedback bad"; fb.textContent = t("timeOutLoss"); setTimeout(() => { if (round < ROUNDS){ round++; buildRound(); } else finishTest(); }, 600); }
         }
       }, 100);
     }
 
-    stopFn = stopIv;
-    onAway = buildRound;
-    card.append(prompt, grid, fb);
-    app.replaceChildren(card);
-    buildRound();
+    stopFn = stopIv; onAway = buildRound;
+    card.append(prompt, grid, fb); app.replaceChildren(card); buildRound();
   }
 
   function finishTest(){
     stopActive();
-    const avgRt = mean(res.rt);
-    const acc = Math.round((res.stroopOk / res.stroopTotal) * 100);
-    const avgSt = mean(res.stroopTimes);
-    const avgHt = mean(res.huntTimes);
-
+    const avgRt = mean(res.rt), acc = Math.round((res.stroopOk / res.stroopTotal) * 100), avgSt = mean(res.stroopTimes), avgHt = mean(res.huntTimes);
     const s1 = clamp(100 - ((avgRt - 180) / 420) * 65 - res.early * 6, 0, 100);
     const s2 = clamp(acc * 0.75 + (100 - clamp((avgSt - 0.6) * 45, 0, 100)) * 0.25, 0, 100);
     const s3 = clamp(((res.spanMax - 2) / 6) * 100, 0, 100);
     const s4 = clamp(100 - ((avgHt - 1.2) / 5.5) * 70 - res.huntErrs * 8, 0, 100);
     const total = Math.round(clamp(s1 * 0.28 + s2 * 0.28 + s3 * 0.22 + s4 * 0.22, 0, 100));
-
     saveLog({ type: "test4", score: total, avgRt: Math.round(avgRt) });
 
     const card = el("section", "card");
-    card.append(el("p", "muted center", t("result")), el("div", "iq-num center", `${total}/100`), el("p", "center", total >= 85 ? t("b4") : total >= 70 ? t("b3") : total >= 50 ? t("b2") : t("b1")));
+    const statusLine = total >= 85 ? t("b4") : total >= 70 ? t("b3") : total >= 50 ? t("b2") : t("b1");
+    card.append(el("p", "muted center", t("result")), el("div", "iq-num center", `${total}/100`), el("p", "center", statusLine));
 
-    const det = el("div", "section");
-    det.append(el("h2", "", t("details")));
+    const det = el("div", "section"); det.append(el("h2", "", t("details")));
     const blocks = [
       [t("n1"), s1, [[t("avgRt"), t("ms", { a: Math.round(avgRt) })], [t("earlyL"), fmt(res.early)]]],
       [t("n2"), s2, [[t("acc"), `${acc}%`], [t("avgCorrect"), res.stroopTimes.length ? t("sec", { a: avgSt.toFixed(2) }) : t("none")], [t("errorsL"), fmt(res.stroopErrs)]]],
@@ -1691,14 +1439,11 @@ function renderTest(){
       const sec = el("div", "section");
       const hd = el("div", "head"); hd.append(el("h3", "", title), el("span", "muted", `${Math.round(val)}/100`));
       const bar = el("div", "bar"); const fill = document.createElement("i"); fill.style.width = `${Math.round(val)}%`; bar.appendChild(fill);
-      const dl = document.createElement("dl");
-      rows.forEach(([k, v]) => { dl.append(el("dt", "", k), el("dd", "", v)); });
-      sec.append(hd, bar, dl);
-      det.appendChild(sec);
+      const dl = document.createElement("dl"); rows.forEach(([k, v]) => { dl.append(el("dt", "", k), el("dd", "", v)); });
+      sec.append(hd, bar, dl); det.appendChild(sec);
     });
 
-    const adv = el("div", "section");
-    adv.append(el("h2", "", t("advice")));
+    const adv = el("div", "section"); adv.append(el("h2", "", t("advice")));
     const tips = [];
     if (avgRt > 350) tips.push(t("w_slow", { a: Math.round(avgRt) }));
     if (res.early > 0) tips.push(t("w_early", { a: res.early }));
@@ -1708,25 +1453,17 @@ function renderTest(){
     if (!tips.length) tips.push(t("noWeak"));
     tips.forEach(txt => adv.appendChild(el("p", "advice small", txt)));
 
-    const summaryText = t("share", {
-      s: total, r: Math.round(avgRt), a: acc,
-      d: res.spanMax, h: avgHt.toFixed(2)
-    });
-    const copyBox = el("p", "notice small", "");
-    copyBox.style.display = "none";
-    copyBox.style.userSelect = "all";
+    const summaryText = t("share", { s: total, r: Math.round(avgRt), a: acc, d: res.spanMax, h: avgHt.toFixed(2) });
+    const copyBox = el("p", "notice small", ""); copyBox.style.display = "none"; copyBox.style.userSelect = "all";
     const row = el("div", "row");
     const copyBtn = el("button", "primary", t("copy"));
     copyBtn.onclick = async () => {
       try { await navigator.clipboard.writeText(summaryText); copyBtn.textContent = t("copied"); }
       catch { copyBox.style.display = "block"; copyBox.textContent = `${t("manual")} ${summaryText}`; }
     };
-    const homeBtn = el("button", "", t("again"));
-    homeBtn.onclick = () => go("home");
+    const homeBtn = el("button", "", t("again")); homeBtn.onclick = () => go("home");
     row.append(copyBtn, homeBtn);
-
-    card.append(det, adv, copyBox, row);
-    app.replaceChildren(card);
+    card.append(det, adv, copyBox, row); app.replaceChildren(card);
   }
 
   startStep();
@@ -1740,16 +1477,13 @@ function renderTrain(){
     c.append(el("h2", "", t("limitTrainTitle")), el("p", "muted", t("limitTrainText")));
     const b1 = el("button", "gold block", t("goProPage")); b1.onclick = () => go("events");
     const b2 = el("button", "block", t("again")); b2.onclick = () => go("home");
-    c.append(b1, b2);
-    app.replaceChildren(c);
-    return;
+    c.append(b1, b2); app.replaceChildren(c); return;
   }
 
   const card = el("section", "card");
   card.append(el("h1", "", t("trainTitle")), el("p", "muted", t("trainSub")));
 
-  const modeRow = el("div", "row");
-  modeRow.style.alignItems = "center";
+  const modeRow = el("div", "row"); modeRow.style.alignItems = "center";
   modeRow.append(el("label", "small", t("modeLbl")));
   const sel = document.createElement("select");
   sel.style.cssText = "padding:8px 12px;border-radius:10px;background:#10141f;border:1px solid var(--line)";
@@ -1757,154 +1491,101 @@ function renderTrain(){
   const o2 = document.createElement("option"); o2.value = "var"; o2.textContent = t("modeVar");
   const o3 = document.createElement("option"); o3.value = "disc"; o3.textContent = t("modeDisc");
   sel.append(o1, o2, o3);
-  sel.onchange = () => {
-    if (!isPro() && (sel.value === "var" || sel.value === "disc")){
-      sel.value = "norm";
-      go("events");
-    }
-  };
-  modeRow.appendChild(sel);
-  card.appendChild(modeRow);
+  sel.onchange = () => { if (!isPro() && (sel.value === "var" || sel.value === "disc")){ sel.value = "norm"; go("events"); } };
+  modeRow.appendChild(sel); card.appendChild(modeRow);
+
+  const guideBox = el("div", "notice small");
+  guideBox.innerHTML = `<strong>${t("modeGuideTitle")}</strong><br>• ${t("modeGuideNorm")}<br>• ${t("modeGuideVar")}<br>• ${t("modeGuideDisc")}`;
+  card.appendChild(guideBox);
 
   const TOTAL = 5;
   let rIdx = 1, early = 0, list = [], state = "idle", timer = null, t0 = 0;
-  const st = el("div", "status");
+  const st = el("div", "status"); st.style.marginTop = "12px";
   const rLbl = el("span", "", t("trial", { a: rIdx, b: TOTAL }));
   const eLbl = el("span", "", t("early_n", { a: early }));
   st.append(rLbl, eLbl);
 
   const pad = el("button", "pad", ""); pad.type = "button";
-  const statusLine = el("span", "", t("tapStart"));
-  const liveMs = el("span", "live-ms", "");
+  const statusLine = el("span", "", t("tapStart")); const liveMs = el("span", "live-ms", "");
   pad.append(statusLine, liveMs);
   const fb = el("p", "feedback");
+  const diagBox = el("div", "explain-box"); diagBox.hidden = true;
 
   function clr(){ if (timer){ clearTimeout(timer); timer = null; } }
   function arm(){
-    clr();
-    state = "wait";
-    pad.className = "pad wait";
-    statusLine.textContent = t("waitG");
-    liveMs.textContent = "";
+    clr(); state = "wait"; pad.className = "pad wait"; statusLine.textContent = t("waitG"); liveMs.textContent = "";
     const minD = sel.value === "var" ? 650 : 1050;
     const spanD = sel.value === "var" ? 1300 : 1850;
     timer = setTimeout(() => {
       if (state !== "wait") return;
-      state = "go";
-      pad.className = "pad go";
-      statusLine.textContent = t("goNow");
-      t0 = performance.now();
+      state = "go"; pad.className = "pad go"; statusLine.textContent = t("goNow"); t0 = performance.now();
       timer = setTimeout(() => {
         if (state !== "go") return;
-        list.push(MAX_RT_MS);
-        state = "done";
-        pad.className = "pad timeout";
-        statusLine.textContent = t("timeoutDone");
-        liveMs.textContent = MAX_RT_MS + " ms";
+        list.push(MAX_RT_MS); state = "done"; pad.className = "pad timeout"; statusLine.textContent = t("timeoutDone"); liveMs.textContent = MAX_RT_MS + " ms";
         stepDone();
       }, MAX_RT_MS);
     }, minD + Math.random() * spanD);
   }
 
   function stepDone(){
-    if (rIdx < TOTAL){
-      rIdx++;
-      rLbl.textContent = t("trial", { a: rIdx, b: TOTAL });
-      setTimeout(() => { if (view === "train") arm(); }, 500);
-    } else {
+    if (rIdx < TOTAL){ rIdx++; rLbl.textContent = t("trial", { a: rIdx, b: TOTAL }); setTimeout(() => { if (view === "train") arm(); }, 500); }
+    else {
       incDaily("train");
       const avg = Math.round(mean(list));
       saveLog({ type: "train", mode: sel.value, avgRt: avg, early });
-      fb.className = "feedback ok";
-      fb.textContent = t("sessDone", { a: avg, b: early });
+      fb.className = "feedback ok"; fb.textContent = t("sessDone", { a: avg, b: early });
+      diagBox.hidden = false;
+      const fixes = [t("advice")];
+      if (avg > 350) fixes.push(t("w_slow", { a: avg }));
+      if (early > 0) fixes.push(t("w_early", { a: early }));
+      if (fixes.length === 1) fixes.push(t("noWeak"));
+      diagBox.innerHTML = fixes.map((x, i) => i === 0 ? `<strong>${x}</strong>` : `<div class="small muted" style="margin-top:6px">• ${x}</div>`).join("");
       rIdx = 1; early = 0; list = []; state = "idle";
-      rLbl.textContent = t("trial", { a: rIdx, b: TOTAL });
-      eLbl.textContent = t("early_n", { a: early });
-      pad.className = "pad";
-      statusLine.textContent = t("tapStart");
+      rLbl.textContent = t("trial", { a: rIdx, b: TOTAL }); eLbl.textContent = t("early_n", { a: early });
+      pad.className = "pad"; statusLine.textContent = t("tapStart");
       renderStatsBox();
     }
   }
 
   function triggerTrainAction(){
-    if (state === "idle"){ arm(); return; }
-    if (state === "wait"){
-      clr();
-      early++;
-      eLbl.textContent = t("early_n", { a: early });
-      state = "early";
-      pad.className = "pad early";
-      statusLine.textContent = t("tooSoon");
-      liveMs.textContent = "";
-      return;
-    }
+    if (state === "idle"){ diagBox.hidden = true; arm(); return; }
+    if (state === "wait"){ clr(); early++; eLbl.textContent = t("early_n", { a: early }); state = "early"; pad.className = "pad early"; statusLine.textContent = t("tooSoon"); liveMs.textContent = ""; return; }
     if (state === "early"){ arm(); return; }
-    if (state === "go"){
-      clr();
-      const ms = Math.min(MAX_RT_MS, Math.max(40, Math.round(performance.now() - t0)));
-      list.push(ms);
-      state = "done";
-      pad.className = "pad";
-      statusLine.textContent = t("msDone", { a: ms });
-      liveMs.textContent = ms + " ms";
-      stepDone();
-    }
+    if (state === "go"){ clr(); const ms = Math.min(MAX_RT_MS, Math.max(40, Math.round(performance.now() - t0))); list.push(ms); state = "done"; pad.className = "pad"; statusLine.textContent = t("msDone", { a: ms }); liveMs.textContent = ms + " ms"; stepDone(); }
   }
 
   pad.onclick = () => triggerTrainAction();
-
   const onTrainKeyDown = e => {
     if (e.code === "Space" || e.key === " "){
       const tag = (e.target && e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select") return;
-      e.preventDefault();
-      if (e.repeat) return;
-      triggerTrainAction();
+      e.preventDefault(); if (e.repeat) return; triggerTrainAction();
     }
   };
   document.addEventListener("keydown", onTrainKeyDown);
-
   stopFn = () => { clr(); document.removeEventListener("keydown", onTrainKeyDown); };
   onAway = () => { clr(); state = "idle"; pad.className = "pad"; statusLine.textContent = t("tapStart"); liveMs.textContent = ""; };
 
   const statsCard = el("section", "card");
   function renderStatsBox(){
-    statsCard.innerHTML = "";
-    statsCard.append(el("h2", "", t("statsTitle")));
+    statsCard.innerHTML = ""; statsCard.append(el("h2", "", t("statsTitle")));
     if (!isPro()){
       statsCard.append(el("p", "muted", t("proLockedStats")));
-      const goBtn = el("button", "gold block", t("goProPage")); goBtn.onclick = () => go("events");
-      statsCard.append(goBtn);
-      return;
+      const goBtn = el("button", "gold block", t("goProPage")); goBtn.onclick = () => go("events"); statsCard.append(goBtn); return;
     }
     const logs = loadLogs().filter(x => x.avgRt > 0);
     if (!logs.length){ statsCard.append(el("p", "muted", t("noStats"))); return; }
-    const avgs = logs.map(x => x.avgRt);
-    const avg30 = Math.round(mean(avgs));
-    const best = Math.min(...avgs);
-    const delta = Math.round(avgs[0] - avgs[avgs.length - 1]);
-
+    const avgs = logs.map(x => x.avgRt), avg30 = Math.round(mean(avgs)), best = Math.min(...avgs), delta = Math.round(avgs[0] - avgs[avgs.length - 1]);
     const g = el("div", "grid3");
-    [
-      [t("stAvg30"), `${avg30} ms`],
-      [t("stBest"), `${best} ms`],
-      [t("stDelta"), `${delta >= 0 ? "-" : "+"}${Math.abs(delta)} ms`],
-      [t("stCount"), fmt(logs.length)]
-    ].forEach(([k, v]) => {
-      const box = el("div", "stat-box");
-      box.append(el("span", "muted small", k), el("div", "num-big", v));
-      g.appendChild(box);
+    [[t("stAvg30"), `${avg30} ms`], [t("stBest"), `${best} ms`], [t("stDelta"), `${delta >= 0 ? "-" : "+"}${Math.abs(delta)} ms`], [t("stCount"), fmt(logs.length)]].forEach(([k, v]) => {
+      const box = el("div", "stat-box"); box.append(el("span", "muted small", k), el("div", "num-big", v)); g.appendChild(box);
     });
     statsCard.appendChild(g);
 
-    const chart = el("div", "chart");
-    const maxVal = Math.max(...avgs.slice(-12), 400);
+    const chart = el("div", "chart"); const maxVal = Math.max(...avgs.slice(-12), 400);
     avgs.slice(-12).forEach((val, idx) => {
-      const col = el("div", "col");
-      const bar = document.createElement("i");
-      bar.style.height = `${clamp(Math.round((val / maxVal) * 90), 12, 95)}px`;
-      col.append(el("span", "val", `${val}`), bar, el("span", "lbl", `#${idx + 1}`));
-      chart.appendChild(col);
+      const col = el("div", "col"); const bar = document.createElement("i"); bar.style.height = `${clamp(Math.round((val / maxVal) * 90), 12, 95)}px`;
+      col.append(el("span", "val", `${val}`), bar, el("span", "lbl", `#${idx + 1}`)); chart.appendChild(col);
     });
     statsCard.appendChild(chart);
 
@@ -1913,257 +1594,151 @@ function renderTrain(){
     expBtn.onclick = () => {
       const csv = ["index,type,avg_rt_ms,early_clicks", ...logs.map((x, i) => `${i+1},${x.type},${x.avgRt},${x.early||0}`)].join("\n");
       const blob = new Blob([csv], { type:"text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "focus-iq-test-30d-stats.csv";
-      a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "focus-iq-test-30d-stats.csv"; a.click();
     };
     const clrBtn = el("button", "danger", t("clearStats"));
     clrBtn.onclick = () => { localStorage.removeItem("fp-rt-logs"); renderStatsBox(); };
-    row.append(expBtn, clrBtn);
-    statsCard.appendChild(row);
+    row.append(expBtn, clrBtn); statsCard.appendChild(row);
   }
 
   renderStatsBox();
-  card.append(st, pad, fb);
+  card.append(st, pad, fb, diagBox);
   app.replaceChildren(card, statsCard);
 }
 
 function renderIqPage(){
   const cfg = getCfg();
-  if (!cfg.iqEnabled){
-    const c = el("section", "card center");
-    c.append(el("h2", "", t("iqTitle")), el("p", "muted", t("iqDisabledByAdmin")));
-    app.replaceChildren(c);
-    return;
-  }
+  if (!cfg.iqEnabled){ const c = el("section", "card center"); c.append(el("h2", "", t("iqTitle")), el("p", "muted", t("iqDisabledByAdmin"))); app.replaceChildren(c); return; }
   if (!isPro()){
     const c = el("section", "card center");
-    const lTitle = el("h2", "", t("iqLockedTitle"));
-    lTitle.style.marginTop = "8px";
+    const lTitle = el("h2", "", t("iqLockedTitle")); lTitle.style.marginTop = "8px";
     c.append(el("span", "badge pro", "PRO"), lTitle, el("p", "muted", t("iqLockedText")));
-    const b = el("button", "gold block", t("goProPage")); b.onclick = () => go("events");
-    c.append(b);
-    app.replaceChildren(c);
-    return;
+    const b = el("button", "gold block", t("goProPage")); b.onclick = () => go("events"); c.append(b); app.replaceChildren(c); return;
   }
 
   if (!iqRunState){
-    const qs = pickIqSession15();
-    addUsedIqIds(qs.map(x => x.idx));
+    const qs = pickIqSession15(); addUsedIqIds(qs.map(x => x.idx));
     iqRunState = { qs, idx: 0, correct: 0, times: [], answered: false, lastPick: null };
   }
-
-  const st = iqRunState;
-  const card = el("section", "card");
+  const st = iqRunState, card = el("section", "card");
 
   if (st.idx >= st.qs.length){
     const avgSec = st.times.length ? mean(st.times) : 3.5;
     const ratio = st.correct / st.qs.length;
-    const speedBonus = clamp((3.5 - avgSec) * 2.2, -5, 6);
-    const estIq = Math.round(clamp(75 + ratio * 69 + speedBonus, 65, 150));
-
+    const estIq = Math.round(clamp(75 + ratio * 69 + clamp((3.5 - avgSec) * 2.2, -5, 6), 65, 150));
     let rating = t("iqLvlLow");
-    if (estIq >= 135) rating = t("iqLvlHigh");
-    else if (estIq >= 118) rating = t("iqLvlGood");
-    else if (estIq >= 95) rating = t("iqLvlMid");
+    if (estIq >= 135) rating = t("iqLvlHigh"); else if (estIq >= 118) rating = t("iqLvlGood"); else if (estIq >= 95) rating = t("iqLvlMid");
 
     card.append(el("h1", "", t("iqResultTitle")));
     const g = el("div", "grid2");
-
-    const b1 = el("div", "stat-box center");
-    b1.append(el("span", "muted small", t("iqEstLabel")), el("div", "iq-num", `${estIq} / 150`));
-
-    const b2 = el("div", "stat-box");
-    const rBig = el("div", "num-big", rating); rBig.style.fontSize = "1.05rem";
-    b2.append(el("span", "muted small", t("iqRatingLabel")), rBig);
-
-    const b3 = el("div", "stat-box");
-    b3.append(el("span", "muted small", t("iqCorrectLabel")), el("div", "num-big", `${st.correct} / ${st.qs.length}`));
-
-    const b4 = el("div", "stat-box");
-    b4.append(el("span", "muted small", t("iqAvgTimeLabel")), el("div", "num-big", t("sec", { a: avgSec.toFixed(1) })));
-
+    const b1 = el("div", "stat-box center"); b1.append(el("span", "muted small", t("iqEstLabel")), el("div", "iq-num", `${estIq} / 150`));
+    const b2 = el("div", "stat-box"); const rBig = el("div", "num-big", rating); rBig.style.fontSize = "1.05rem"; b2.append(el("span", "muted small", t("iqRatingLabel")), rBig);
+    const b3 = el("div", "stat-box"); b3.append(el("span", "muted small", t("iqCorrectLabel")), el("div", "num-big", `${st.correct} / ${st.qs.length}`));
+    const b4 = el("div", "stat-box"); b4.append(el("span", "muted small", t("iqAvgTimeLabel")), el("div", "num-big", t("sec", { a: avgSec.toFixed(1) })));
     g.append(b1, b2, b3, b4);
+
+    const fixBox = el("div", "explain-box");
+    const wrongCount = st.qs.length - st.correct;
+    fixBox.innerHTML = `<strong>${t("advice")}</strong><div class="small muted" style="margin-top:6px">• ${lang === "ar"
+      ? `عدد الأخطاء: ${wrongCount}. التصحيح: خصّص ثوانٍ إضافية لفحص العلاقة بين الحدود قبل اختيار الإجابة، وتدرّب على المتتاليات الحسابية والهندسية.`
+      : `Errors: ${wrongCount}. Fix: verify the rule across two consecutive steps before answering.`
+    }</div>`;
 
     const retryBtn = el("button", "primary block", t("iqRetry"));
     retryBtn.onclick = () => { iqRunState = null; renderIqPage(); };
-
-    card.append(g, el("p", "notice small", t("iqNote")), retryBtn);
-    app.replaceChildren(card);
-    return;
+    card.append(g, fixBox, el("p", "notice small", t("iqNote")), retryBtn); app.replaceChildren(card); return;
   }
 
-  const q = st.qs[st.idx];
-  const qStart = performance.now();
-  const stBar = el("div", "status");
-  stBar.style.marginTop = "12px";
+  const q = st.qs[st.idx], qStart = performance.now();
+  const stBar = el("div", "status"); stBar.style.marginTop = "12px";
   stBar.appendChild(el("span", "badge", t("iqQNum", { a: st.idx + 1, b: st.qs.length })));
-  const qHeading = el("h2", "", lang === "ar" ? q.qAr : q.qEn);
-  qHeading.style.marginTop = "8px";
+  const qHeading = el("h2", "", lang === "ar" ? q.qAr : q.qEn); qHeading.style.marginTop = "8px";
   card.append(el("h1", "", t("iqTitle")), el("p", "muted small", t("iqSub")), stBar, qHeading);
 
-  const ansGrid = el("div", "answers");
-  const explainBox = el("div", "explain-box");
-  explainBox.hidden = true;
-
+  const ansGrid = el("div", "answers"); const explainBox = el("div", "explain-box"); explainBox.hidden = true;
   q.opts.forEach((optText, i) => {
-    const b = el("button", "", optText);
-    b.type = "button";
+    const b = el("button", "", optText); b.type = "button";
     b.onclick = () => {
-      if (st.answered) return;
-      st.answered = true;
-      st.lastPick = i;
-      const dt = (performance.now() - qStart) / 1000;
-      st.times.push(dt);
-      const isRight = i === q.ans;
-      if (isRight) st.correct++;
-
+      if (st.answered) return; st.answered = true; st.lastPick = i;
+      st.times.push((performance.now() - qStart) / 1000);
+      const isRight = i === q.ans; if (isRight) st.correct++;
       Array.from(ansGrid.children).forEach((child, idx) => {
         child.disabled = true;
         if (idx === q.ans) child.style.borderColor = "#34d399";
         else if (idx === i && !isRight) child.style.borderColor = "#f87171";
       });
-
-      explainBox.hidden = false;
-      explainBox.innerHTML = "";
-      const whyP = el("p", "muted small", `${t("iqWhy")} ${lang === "ar" ? q.whyAr : q.whyEn}`);
-      whyP.style.marginTop = "6px";
-      explainBox.append(
-        el("p", isRight ? "ok" : "bad", isRight ? t("correct") : t("wrong")),
-        el("p", "small", t("iqYourAns", { a: q.opts[i] })),
-        el("p", "small", t("iqRightAns", { a: q.opts[q.ans] })),
-        whyP
-      );
-
+      explainBox.hidden = false; explainBox.innerHTML = "";
+      const whyP = el("p", "muted small", `${t("iqWhy")} ${lang === "ar" ? q.whyAr : q.whyEn}`); whyP.style.marginTop = "6px";
+      explainBox.append(el("p", isRight ? "ok" : "bad", isRight ? t("correct") : t("wrong")), el("p", "small", t("iqYourAns", { a: q.opts[i] })), el("p", "small", t("iqRightAns", { a: q.opts[q.ans] })), whyP);
       const nextBtn = el("button", "primary block", st.idx + 1 < st.qs.length ? t("iqNextQ") : t("iqShowFinal"));
-      nextBtn.onclick = () => {
-        st.idx++;
-        st.answered = false;
-        st.lastPick = null;
-        renderIqPage();
-      };
+      nextBtn.onclick = () => { st.idx++; st.answered = false; st.lastPick = null; renderIqPage(); };
       explainBox.appendChild(nextBtn);
     };
     ansGrid.appendChild(b);
   });
-
-  card.append(ansGrid, explainBox);
-  app.replaceChildren(card);
+  card.append(ansGrid, explainBox); app.replaceChildren(card);
 }
 
 function renderEventsPage(){
-  const cfg = getCfg();
-  const card = el("section", "card");
+  const cfg = getCfg(), card = el("section", "card");
   card.append(el("h1", "", t("evTitle")), el("p", "muted", t("evSub")));
-
   const grid = el("div", "grid3");
-  [
-    [cfg.ev1, t("ev1B"), t("ev1T"), t("ev1D")],
-    [cfg.ev2, t("ev2B"), t("ev2T"), t("ev2D")],
-    [cfg.ev3, t("ev3B"), t("ev3T"), t("ev3D")]
-  ].forEach(([en, bdg, title, desc]) => {
-    if (!en) return;
-    const tile = el("div", "tile");
-    tile.append(el("span", "badge", bdg), el("b", "", title), el("p", "muted small", desc));
-    grid.appendChild(tile);
+  [[cfg.ev1, t("ev1B"), t("ev1T"), t("ev1D")], [cfg.ev2, t("ev2B"), t("ev2T"), t("ev2D")], [cfg.ev3, t("ev3B"), t("ev3T"), t("ev3D")]].forEach(([en, bdg, title, desc]) => {
+    if (!en) return; const tile = el("div", "tile"); tile.append(el("span", "badge", bdg), el("b", "", title), el("p", "muted small", desc)); grid.appendChild(tile);
   });
   card.appendChild(grid);
 
   const labCard = el("section", "card");
   labCard.append(el("h2", "", t("proLabTitle")), el("p", "muted", t("proLabSub")));
   if (!isPro()) labCard.append(el("p", "notice", t("proLabLocked")));
-
   const labGrid = el("div", "grid2");
-  [
-    ["p1", t("p1T"), t("p1D")],
-    ["p2", t("p2T"), t("p2D")],
-    ["p3", t("p3T"), t("p3D")],
-    ["p4", t("p4T"), t("p4D")]
-  ].forEach(([id, title, desc]) => {
-    const tile = el("div", "tile");
-    tile.append(el("b", "", title), el("p", "muted small", desc));
+  [["p1", t("p1T"), t("p1D")], ["p2", t("p2T"), t("p2D")], ["p3", t("p3T"), t("p3D")], ["p4", t("p4T"), t("p4D")]].forEach(([id, title, desc]) => {
+    const tile = el("div", "tile"); tile.append(el("b", "", title), el("p", "muted small", desc));
     const btn = el("button", isPro() ? "primary" : "", isPro() ? t("playBtn") : t("lockedBtn"));
-    btn.onclick = () => {
-      if (!isPro()) return;
-      activeProGame = id;
-      view = "prolab";
-      renderView();
-    };
-    tile.appendChild(btn);
-    labGrid.appendChild(tile);
+    btn.onclick = () => { if (!isPro()) return; activeProGame = id; view = "prolab"; renderView(); };
+    tile.appendChild(btn); labGrid.appendChild(tile);
   });
   labCard.appendChild(labGrid);
 
   const payCard = el("section", "card");
   if (isPro()){
-    const actTitle = el("h2", "", t("proActiveTitle"));
-    actTitle.style.marginTop = "8px";
-    payCard.append(
-      el("span", "badge pro", "PRO ACTIVE"),
-      actTitle,
-      el("p", "muted", t("proActiveText", { d: new Date(getProExp()).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US") }))
-    );
+    const actTitle = el("h2", "", t("proActiveTitle")); actTitle.style.marginTop = "8px";
+    payCard.append(el("span", "badge pro", "PRO ACTIVE"), actTitle, el("p", "muted", t("proActiveText", { d: new Date(getProExp()).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US") })));
   } else {
     payCard.append(el("h2", "", t("redeemTitle")), el("p", "muted", t("redeemSub")));
     const payRow = el("div", "row");
-    const gBtn = el("button", "", t("payGlobalBtn"));
-    gBtn.onclick = () => window.open(PAYMENT_CFG.globalUrl, "_blank", "noopener,noreferrer");
-
+    const gBtn = el("button", "", t("payGlobalBtn")); gBtn.onclick = () => window.open(PAYMENT_CFG.globalUrl, "_blank", "noopener,noreferrer");
     payRow.append(gBtn);
-
-    const inp = document.createElement("input");
-    inp.className = "txt"; inp.placeholder = t("redeemPlaceholder");
+    const inp = document.createElement("input"); inp.className = "txt"; inp.placeholder = t("redeemPlaceholder");
     const msg = el("p", "feedback");
     const actBtn = el("button", "gold block", t("redeemBtn"));
     actBtn.onclick = async () => {
-      if (isPro()){
-        msg.className = "feedback bad"; msg.textContent = t("redeemAlreadyPro");
-        return;
-      }
+      if (isPro()){ msg.className = "feedback bad"; msg.textContent = t("redeemAlreadyPro"); return; }
       const code = inp.value.trim().toUpperCase();
       if (!code){ msg.className = "feedback bad"; msg.textContent = t("redeemBad"); return; }
-
       if (fbDb){
         try {
-          const ref = fbDb.collection("codes").doc(code);
-          const snap = await ref.get();
+          const ref = fbDb.collection("codes").doc(code), snap = await ref.get();
           if (snap.exists){
             const data = snap.data();
-            if (data.used){
-              msg.className = "feedback bad"; msg.textContent = t("redeemBad");
-              return;
-            }
+            if (data.used){ msg.className = "feedback bad"; msg.textContent = t("redeemBad"); return; }
             const days = Number(data.days) || 30;
             await ref.set({ used: true, usedAt: Date.now() }, { merge: true });
-            const localList = getCodes().filter(x => x.code !== code);
-            saveCodes(localList);
+            saveCodes(getCodes().filter(x => x.code !== code));
             activateProDays(days);
             msg.className = "feedback ok"; msg.textContent = t("redeemOk", { d: days });
-            updateHeader();
-            setTimeout(() => renderView(), 500);
-            return;
+            updateHeader(); setTimeout(() => renderView(), 500); return;
           }
         } catch(e){}
       }
-
-      const codes = getCodes();
-      const idx = codes.findIndex(x => x.code === code);
-      if (idx === -1){
-        msg.className = "feedback bad"; msg.textContent = t("redeemBad");
-        return;
-      }
-      const days = Number(codes[idx].days) || 30;
-      codes.splice(idx, 1);
-      saveCodes(codes);
-      activateProDays(days);
+      const codes = getCodes(), idx = codes.findIndex(x => x.code === code);
+      if (idx === -1){ msg.className = "feedback bad"; msg.textContent = t("redeemBad"); return; }
+      const days = Number(codes[idx].days) || 30; codes.splice(idx, 1); saveCodes(codes); activateProDays(days);
       msg.className = "feedback ok"; msg.textContent = t("redeemOk", { d: days });
-      updateHeader();
-      setTimeout(() => renderView(), 500);
+      updateHeader(); setTimeout(() => renderView(), 500);
     };
     payCard.append(payRow, inp, actBtn, msg);
   }
-
   app.replaceChildren(card, labCard, payCard);
 }
 
@@ -2182,8 +1757,8 @@ function renderProLabGame(){
 
   if (activeProGame === "p1"){
     card.append(el("h1", "", t("p1T")), el("p", "muted", t("p1H")));
-    const ROUNDS = 5;
-    let r = 1, okCount = 0, rts = [], mode = "single", waitTimer = null, goTime = 0, state = "idle", clickCount = 0, clickWin = null;
+    const ROUNDS = 5, GREEN_LOSS_MS = 2000;
+    let r = 1, okCount = 0, timeouts = 0, misses = 0, mode = "single", waitTimer = null, greenLossTimer = null, distIv = null, goTime = 0, state = "idle", clickCount = 0, clickWin = null;
     const st = el("div", "status");
     const rLbl = el("span", "", t("round", { a: r, b: ROUNDS }));
     const oLbl = el("span", "", `${t("correct")}: 0/${ROUNDS}`);
@@ -2193,109 +1768,113 @@ function renderProLabGame(){
     const banner = el("div", "rule-banner", ""); banner.hidden = true;
     pad.appendChild(banner);
     const fb = el("p", "feedback");
+    const diagBox = el("div", "explain-box"); diagBox.hidden = true;
 
     function clearAll(){
-      clearTimeout(waitTimer); clearTimeout(clickWin);
+      clearTimeout(waitTimer); clearTimeout(greenLossTimer); clearTimeout(clickWin); clearInterval(distIv);
+      waitTimer = greenLossTimer = clickWin = distIv = null;
       pad.querySelectorAll(".distractor-pop").forEach(x => x.remove());
     }
     function spawnDistractors(){
-      const words = ["WAIT!", "NOW!", "STOP!", "TAP!", "300ms", "FOCUS"];
-      for (let i = 0; i < 3; i++){
+      pad.querySelectorAll(".distractor-pop").forEach(x => x.remove());
+      const words = ["WAIT!", "NOW!", "STOP!", "TAP!", "2.0s!", "FAKE!", "FOCUS", "RUSH!"];
+      for (let i = 0; i < 6; i++){
         const d = el("span", "distractor-pop", words[Math.floor(Math.random()*words.length)]);
-        d.style.top = `${26 + Math.random()*52}%`;
-        d.style.left = `${12 + Math.random()*65}%`;
+        d.style.top = `${24 + Math.random()*58}%`;
+        d.style.left = `${8 + Math.random()*74}%`;
         pad.appendChild(d);
       }
     }
     function armP1(){
       clearAll();
-      state = "wait";
-      clickCount = 0;
-      pad.className = "pad wait";
-      pad.firstChild.textContent = t("waitG");
+      state = "wait"; clickCount = 0;
+      pad.className = "pad wait"; pad.firstChild.textContent = t("waitG");
       banner.hidden = false;
-      mode = Math.random() < 0.45 ? "double" : "single";
+      mode = Math.random() < 0.5 ? "double" : "single";
       banner.textContent = mode === "double" ? t("ruleDouble") : t("ruleNormal");
       spawnDistractors();
+      distIv = setInterval(() => { if (state === "wait" || state === "go") spawnDistractors(); }, 480);
+
       waitTimer = setTimeout(() => {
-        state = "go";
-        pad.className = "pad go";
-        pad.firstChild.textContent = t("goNow");
+        if (state !== "wait") return;
+        state = "go"; pad.className = "pad go"; pad.firstChild.textContent = t("goNow");
         goTime = performance.now();
+        greenLossTimer = setTimeout(() => {
+          if (state !== "go") return;
+          clearAll(); state = "done"; timeouts++;
+          fb.className = "feedback bad"; fb.textContent = t("ruleTimeout2s");
+          nextP1();
+        }, GREEN_LOSS_MS);
         if (mode === "double"){
           clickWin = setTimeout(() => {
             if (state === "go"){
-              state = "done";
+              clearAll(); state = "done"; misses++;
               fb.className = "feedback bad"; fb.textContent = t("ruleMissed");
               nextP1();
             }
-          }, 850);
+          }, 950);
         }
-      }, 1000 + Math.random() * 1400);
+      }, 950 + Math.random() * 1300);
     }
 
-    const retryP1Btn = el("button", "primary block", t("retryTest"));
-    retryP1Btn.hidden = true;
+    const retryP1Btn = el("button", "primary block", t("retryTest")); retryP1Btn.hidden = true;
     retryP1Btn.onclick = () => {
-      retryP1Btn.hidden = true;
-      pad.hidden = false;
-      r = 1; okCount = 0; rts = []; state = "idle";
-      rLbl.textContent = t("round", { a: r, b: ROUNDS });
-      oLbl.textContent = `${t("correct")}: 0/${ROUNDS}`;
-      fb.textContent = "";
-      pad.className = "pad";
-      pad.firstChild.textContent = t("tapStart");
-      banner.hidden = true;
+      retryP1Btn.hidden = true; diagBox.hidden = true; pad.hidden = false;
+      r = 1; okCount = 0; timeouts = 0; misses = 0; state = "idle";
+      rLbl.textContent = t("round", { a: r, b: ROUNDS }); oLbl.textContent = `${t("correct")}: 0/${ROUNDS}`;
+      fb.textContent = ""; pad.className = "pad"; pad.firstChild.textContent = t("tapStart"); banner.hidden = true;
     };
 
     function nextP1(){
       oLbl.textContent = `${t("correct")}: ${okCount}/${ROUNDS}`;
-      if (r < ROUNDS){
-        r++;
-        rLbl.textContent = t("round", { a: r, b: ROUNDS });
-        setTimeout(() => { if (view === "prolab") armP1(); }, 650);
-      } else {
-        clearAll();
-        state = "finished";
+      if (r < ROUNDS){ r++; rLbl.textContent = t("round", { a: r, b: ROUNDS }); setTimeout(() => { if (view === "prolab") armP1(); }, 650); }
+      else {
+        clearAll(); state = "finished";
         const sc = Math.round((okCount / ROUNDS) * 100);
-        fb.className = "feedback ok";
-        fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${sc}/100)`;
-        banner.hidden = true;
-        pad.hidden = true;
-        retryP1Btn.hidden = false;
+        fb.className = "feedback ok"; fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${sc}/100)`;
+        banner.hidden = true; pad.hidden = true; retryP1Btn.hidden = false;
+        diagBox.hidden = false;
+        diagBox.innerHTML = `<strong>${t("advice")}</strong>
+          <div class="small muted" style="margin-top:6px">• ${lang === "ar" ? `انتهاء وقت 2.0ث بعد الأخضر: ${timeouts} | أخطاء/تسرع: ${misses}` : `2.0s Green timeouts: ${timeouts} | Rule/early misses: ${misses}`}</div>
+          <div class="small muted" style="margin-top:4px">• ${lang === "ar" ? "التصحيح: تجاهل الملصقات الوهمية داخل اللوحة، وراقب تغير الخلفية إلى الأخضر فقط ثم نفّذ النقرة المفردة أو المزدوجة خلال 2.0 ثانية." : "Fix: ignore pop-up distractors, watch for Green only, and complete single/double tap within 2.0s."}</div>`;
       }
     }
 
-    pad.addEventListener("pointerdown", e => {
-      e.preventDefault();
+    function handleP1Action(){
       if (state === "finished") return;
       if (state === "idle"){ armP1(); return; }
       if (state === "wait"){
-        clearAll(); state = "done";
-        fb.className = "feedback bad"; fb.textContent = t("ruleMissed");
-        nextP1(); return;
+        clearAll(); state = "done"; misses++;
+        fb.className = "feedback bad"; fb.textContent = t("ruleMissed"); nextP1(); return;
       }
       if (state === "go"){
         const dt = performance.now() - goTime;
+        if (dt > GREEN_LOSS_MS){ clearAll(); state = "done"; timeouts++; fb.className = "feedback bad"; fb.textContent = t("ruleTimeout2s"); nextP1(); return; }
         if (mode === "single"){
-          clearAll(); state = "done";
-          okCount++; rts.push(dt);
-          fb.className = "feedback ok"; fb.textContent = `${t("ruleOk")} (${Math.round(dt)} ms)`;
-          nextP1();
+          clearAll(); state = "done"; okCount++;
+          fb.className = "feedback ok"; fb.textContent = `${t("ruleOk")} (${Math.round(dt)} ms)`; nextP1();
         } else {
           clickCount++;
           if (clickCount >= 2){
-            clearAll(); state = "done";
-            okCount++; rts.push(dt);
-            fb.className = "feedback ok"; fb.textContent = `${t("ruleOk")} (${Math.round(dt)} ms)`;
-            nextP1();
+            clearAll(); state = "done"; okCount++;
+            fb.className = "feedback ok"; fb.textContent = `${t("ruleOk")} (${Math.round(dt)} ms)`; nextP1();
           }
         }
       }
-    });
-    stopFn = clearAll; onAway = armP1;
-    card.append(st, pad, fb, retryP1Btn, backBtn);
-    app.replaceChildren(card);
+    }
+
+    pad.addEventListener("pointerdown", e => { e.preventDefault(); handleP1Action(); });
+    const onP1Key = e => {
+      if (e.code === "Space" || e.key === " "){
+        const tag = (e.target && e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        e.preventDefault(); if (e.repeat) return; handleP1Action();
+      }
+    };
+    document.addEventListener("keydown", onP1Key);
+    stopFn = () => { clearAll(); document.removeEventListener("keydown", onP1Key); };
+    onAway = armP1;
+    card.append(st, pad, fb, diagBox, retryP1Btn, backBtn); app.replaceChildren(card);
     return;
   }
 
@@ -2303,59 +1882,25 @@ function renderProLabGame(){
     card.append(el("h1", "", t("p2T")), el("p", "muted", t("p2H")));
     const TOTAL_R = 6, palette = ["#6366f1","#10b981","#f59e0b","#ef4444","#06b6d4","#a855f7","#ec4899","#84cc16","#3b82f6"];
     let round = 1, seq = [], userIdx = 0, phase = "watch", okRounds = 0, timers = [];
-    const st = el("div", "status");
-    const rLbl = el("span", "", t("patternRound", { a: round }));
-    const pLbl = el("span", "", "");
-    st.append(rLbl, pLbl);
-
-    const grid = el("div", "pattern-grid");
-    const cells = [];
-    for (let i = 0; i < 9; i++){
-      const c = el("button", "pattern-cell", "");
-      c.type = "button";
-      c.onclick = () => tapCell(i);
-      cells.push(c);
-      grid.appendChild(c);
-    }
-    const fb = el("p", "feedback");
+    const st = el("div", "status"); const rLbl = el("span", "", t("patternRound", { a: round })); const pLbl = el("span", "", ""); st.append(rLbl, pLbl);
+    const grid = el("div", "pattern-grid"); const cells = [];
+    for (let i = 0; i < 9; i++){ const c = el("button", "pattern-cell", ""); c.type = "button"; c.onclick = () => tapCell(i); cells.push(c); grid.appendChild(c); }
+    const fb = el("p", "feedback"); const diagBox = el("div", "explain-box"); diagBox.hidden = true;
 
     function clrP2(){ timers.forEach(clearTimeout); timers = []; }
-    const retryP2Btn = el("button", "primary block", t("retryTest"));
-    retryP2Btn.hidden = true;
-    retryP2Btn.onclick = () => {
-      retryP2Btn.hidden = true;
-      grid.hidden = false;
-      round = 1; okRounds = 0;
-      fb.textContent = "";
-      playSeq();
-    };
+    const retryP2Btn = el("button", "primary block", t("retryTest")); retryP2Btn.hidden = true;
+    retryP2Btn.onclick = () => { retryP2Btn.hidden = true; diagBox.hidden = true; grid.hidden = false; round = 1; okRounds = 0; fb.textContent = ""; playSeq(); };
 
     function playSeq(){
-      clrP2();
-      phase = "watch";
-      userIdx = 0;
-      fb.textContent = "";
+      clrP2(); phase = "watch"; userIdx = 0; fb.textContent = "";
       cells.forEach(c => { c.classList.remove("lit"); c.style.background = "#111521"; c.style.borderColor = "#2d354d"; });
-      pLbl.textContent = t("patternWatch");
-      rLbl.textContent = t("patternRound", { a: round });
-      seq = [];
-      const len = 2 + round;
-      for (let i = 0; i < len; i++) seq.push(Math.floor(Math.random() * 9));
+      pLbl.textContent = t("patternWatch"); rLbl.textContent = t("patternRound", { a: round });
+      seq = Array.from({ length: 2 + round }, () => Math.floor(Math.random() * 9));
       seq.forEach((cellIdx, step) => {
-        const onT = setTimeout(() => {
-          cells[cellIdx].classList.add("lit");
-          cells[cellIdx].style.background = palette[cellIdx % palette.length];
-        }, step * 560 + 250);
-        const offT = setTimeout(() => {
-          cells[cellIdx].classList.remove("lit");
-          cells[cellIdx].style.background = "#111521";
-        }, step * 560 + 580);
-        timers.push(onT, offT);
+        timers.push(setTimeout(() => { cells[cellIdx].classList.add("lit"); cells[cellIdx].style.background = palette[cellIdx % palette.length]; }, step * 560 + 250));
+        timers.push(setTimeout(() => { cells[cellIdx].classList.remove("lit"); cells[cellIdx].style.background = "#111521"; }, step * 560 + 580));
       });
-      timers.push(setTimeout(() => {
-        phase = "play";
-        pLbl.textContent = t("patternPlay");
-      }, seq.length * 560 + 300));
+      timers.push(setTimeout(() => { phase = "play"; pLbl.textContent = t("patternPlay"); }, seq.length * 560 + 300));
     }
 
     function tapCell(i){
@@ -2364,59 +1909,35 @@ function renderProLabGame(){
       setTimeout(() => { cells[i].style.background = "#111521"; }, 180);
       if (seq[userIdx] === i){
         userIdx++;
-        if (userIdx === seq.length){
-          okRounds++;
-          phase = "done";
-          fb.className = "feedback ok"; fb.textContent = t("patternOk");
-          advanceP2();
-        }
+        if (userIdx === seq.length){ okRounds++; phase = "done"; fb.className = "feedback ok"; fb.textContent = t("patternOk"); advanceP2(); }
       } else {
-        phase = "done";
-        fb.className = "feedback bad"; fb.textContent = t("patternFail");
+        phase = "done"; fb.className = "feedback bad"; fb.textContent = t("patternFail");
         cells.forEach(c => { c.style.background = "#dc2626"; c.style.borderColor = "#f87171"; });
-        const redT = setTimeout(() => {
-          cells.forEach(c => { c.style.background = "#111521"; c.style.borderColor = "#2d354d"; });
-          advanceP2();
-        }, 1000);
-        timers.push(redT);
+        timers.push(setTimeout(() => { cells.forEach(c => { c.style.background = "#111521"; c.style.borderColor = "#2d354d"; }); advanceP2(); }, 1000));
       }
     }
 
     function advanceP2(){
-      if (round < TOTAL_R){
-        round++;
-        setTimeout(() => { if (view === "prolab") playSeq(); }, 700);
-      } else {
-        grid.hidden = true;
-        const sc = Math.round((okRounds / TOTAL_R) * 100);
-        fb.className = "feedback ok";
-        fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${okRounds}/${TOTAL_R})`;
+      if (round < TOTAL_R){ round++; setTimeout(() => { if (view === "prolab") playSeq(); }, 700); }
+      else {
+        grid.hidden = true; const sc = Math.round((okRounds / TOTAL_R) * 100);
+        fb.className = "feedback ok"; fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${okRounds}/${TOTAL_R})`;
+        diagBox.hidden = false;
+        diagBox.innerHTML = `<strong>${t("advice")}</strong><div class="small muted" style="margin-top:6px">• ${lang === "ar" ? "التصحيح: اربط المواقع داخل الشبكة 3×3 بأشكال هندسية بسيطة (مثل زاوية + وسط) بدل محاولة حفظ كل مربع منفرداً." : "Fix: group positions into simple 3×3 shapes rather than isolated cells."}</div>`;
         retryP2Btn.hidden = false;
       }
     }
-
     stopFn = clrP2; onAway = playSeq;
-    card.append(st, grid, fb, retryP2Btn, backBtn);
-    app.replaceChildren(card);
-    playSeq();
-    return;
+    card.append(st, grid, fb, diagBox, retryP2Btn, backBtn); app.replaceChildren(card); playSeq(); return;
   }
 
   if (activeProGame === "p3"){
     card.append(el("h1", "", t("p3T")), el("p", "muted", t("p3H")));
     const ROUNDS = 10, LIMIT = 2.2;
     let r = 0, ok = 0, left = LIMIT, iv = null, done = false;
-    const st = el("div", "status");
-    const rLbl = el("span", "", t("round", { a: 1, b: ROUNDS }));
-    const tmLbl = el("span", "countdown-pill", t("timeLeft", { a: left.toFixed(1) }));
-    st.append(rLbl, tmLbl);
-
-    const stage = el("div", "stage");
-    const wordEl = el("div", "word");
-    stage.appendChild(wordEl);
-
-    const ans = el("div", "answers");
-    const fb = el("p", "feedback");
+    const st = el("div", "status"); const rLbl = el("span", "", t("round", { a: 1, b: ROUNDS })); const tmLbl = el("span", "countdown-pill", t("timeLeft", { a: left.toFixed(1) })); st.append(rLbl, tmLbl);
+    const stage = el("div", "stage"); const wordEl = el("div", "word"); stage.appendChild(wordEl);
+    const ans = el("div", "answers"); const fb = el("p", "feedback"); const diagBox = el("div", "explain-box"); diagBox.hidden = true;
 
     function clrP3(){ clearInterval(iv); iv = null; }
     function nextR(){
@@ -2424,139 +1945,81 @@ function renderProLabGame(){
       if (r >= ROUNDS){
         const sc = Math.round((ok / ROUNDS) * 100);
         stage.style.display = "none"; ans.style.display = "none";
-        fb.className = "feedback ok";
-        fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${ok}/${ROUNDS})`;
+        fb.className = "feedback ok"; fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${ok}/${ROUNDS})`;
+        diagBox.hidden = false;
+        diagBox.innerHTML = `<strong>${t("advice")}</strong><div class="small muted" style="margin-top:6px">• ${lang === "ar" ? "التصحيح: ثبّت نظرك على الحرف الأول من الكلمة بلون الخط ولا تقرأ الكلمة كاملة." : "Fix: anchor your gaze on the ink stroke without reading the word."}</div>`;
         return;
       }
-      done = false;
-      fb.textContent = "";
-      const item = STROOP_POOL[r % STROOP_POOL.length];
-      rLbl.textContent = t("round", { a: r + 1, b: ROUNDS });
-      wordEl.textContent = t(item.word);
+      done = false; fb.textContent = ""; const item = STROOP_POOL[r % STROOP_POOL.length];
+      rLbl.textContent = t("round", { a: r + 1, b: ROUNDS }); wordEl.textContent = t(item.word);
       wordEl.style.color = item.ink === "red" ? "#f87171" : item.ink === "blue" ? "#60a5fa" : item.ink === "green" ? "#34d399" : "#facc15";
       ans.innerHTML = "";
       ["red","blue","green","yellow"].forEach(c => {
         const b = el("button", "", t(c)); b.type = "button";
         b.onclick = () => {
-          if (done) return;
-          done = true; clrP3();
-          if (c === item.ink){ ok++; fb.className = "feedback ok"; fb.textContent = t("correct"); }
-          else { fb.className = "feedback bad"; fb.textContent = t("wrong"); }
-          r++;
-          setTimeout(nextR, 350);
+          if (done) return; done = true; clrP3();
+          if (c === item.ink){ ok++; fb.className = "feedback ok"; fb.textContent = t("correct"); } else { fb.className = "feedback bad"; fb.textContent = t("wrong"); }
+          r++; setTimeout(nextR, 350);
         };
         ans.appendChild(b);
       });
-      left = LIMIT;
-      tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
+      left = LIMIT; tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
       iv = setInterval(() => {
-        left = Math.max(0, left - 0.1);
-        tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
-        if (left <= 0){
-          clrP3();
-          if (!done){
-            done = true;
-            fb.className = "feedback bad"; fb.textContent = t("timeOutLoss");
-            r++;
-            setTimeout(nextR, 400);
-          }
-        }
+        left = Math.max(0, left - 0.1); tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
+        if (left <= 0){ clrP3(); if (!done){ done = true; fb.className = "feedback bad"; fb.textContent = t("timeOutLoss"); r++; setTimeout(nextR, 400); } }
       }, 100);
     }
-
     stopFn = clrP3; onAway = nextR;
-    card.append(st, stage, ans, fb, backBtn);
-    app.replaceChildren(card);
-    nextR();
-    return;
+    card.append(st, stage, ans, fb, diagBox, backBtn); app.replaceChildren(card); nextR(); return;
   }
 
   card.append(el("h1", "", t("p4T")), el("p", "muted", t("p4H")));
-  const STAGES = 4, stageSec = Number(getCfg().pairSec) || 10;
+  const STAGES = 4, stageSec = Number(getCfg().pairSec) || 7;
   let stageIdx = 0, okStages = 0, left = stageSec, iv = null, firstIdx = null, locked = false;
-  const st = el("div", "status");
-  const sLbl = el("span", "", t("pairRound", { a: 1, b: STAGES }));
-  const tmLbl = el("span", "countdown-pill", t("timeLeft", { a: left.toFixed(1) }));
-  st.append(sLbl, tmLbl);
-
-  const grid = el("div", "hunt");
-  const fb = el("p", "feedback");
+  const st = el("div", "status"); const sLbl = el("span", "", t("pairRound", { a: 1, b: STAGES })); const tmLbl = el("span", "countdown-pill", t("timeLeft", { a: left.toFixed(1) })); st.append(sLbl, tmLbl);
+  const grid = el("div", "hunt"); const fb = el("p", "feedback"); const diagBox = el("div", "explain-box"); diagBox.hidden = true;
 
   function clrP4(){ clearInterval(iv); iv = null; }
   function buildStage(){
     clrP4();
     if (stageIdx >= STAGES){
       const sc = Math.round((okStages / STAGES) * 100);
-      grid.innerHTML = "";
-      fb.className = "feedback ok";
-      fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${okStages}/${STAGES})`;
+      grid.innerHTML = ""; fb.className = "feedback ok"; fb.textContent = `${t("rateTitle")}: ${buildProRating(sc)} (${okStages}/${STAGES})`;
+      diagBox.hidden = false;
+      diagBox.innerHTML = `<strong>${t("advice")}</strong><div class="small muted" style="margin-top:6px">• ${lang === "ar" ? "التصحيح: في شبكة الـ 9 مكعبات، ابدأ بالصف العلوي ثم الأوسط لمسح الرموز المكررة بسرعة قبل انتهاء 7 ثوانٍ." : "Fix: scan the 9-tile grid systematically row-by-row within 7s."}</div>`;
       return;
     }
-    firstIdx = null; locked = false; fb.textContent = "";
-    sLbl.textContent = t("pairRound", { a: stageIdx + 1, b: STAGES });
-    const count = 8;
+    firstIdx = null; locked = false; fb.textContent = ""; sLbl.textContent = t("pairRound", { a: stageIdx + 1, b: STAGES });
+    const count = 9;
     const pool = PAIRS.slice().sort(() => Math.random() - 0.5).slice(0, count - 1);
-    const twin = pool[0][0];
     const items = pool.map(p => p[0]);
-    items.push(twin);
+    items.push(pool[0][0]);
     const deck = items.sort(() => Math.random() - 0.5);
 
-    grid.style.gridTemplateColumns = "repeat(3, 1fr)";
-    grid.innerHTML = "";
+    grid.style.gridTemplateColumns = "repeat(3, 1fr)"; grid.innerHTML = "";
     deck.forEach((sym, i) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = sym;
+      const b = document.createElement("button"); b.type = "button"; b.textContent = sym;
       b.onclick = () => {
         if (locked) return;
-        if (firstIdx === null){
-          firstIdx = i;
-          b.className = "hit";
-          fb.className = "feedback muted"; fb.textContent = t("pairFirst");
-        } else if (firstIdx === i){
-          firstIdx = null;
-          b.className = "";
-          fb.textContent = "";
-        } else {
+        if (firstIdx === null){ firstIdx = i; b.className = "hit"; fb.className = "feedback muted"; fb.textContent = t("pairFirst"); }
+        else if (firstIdx === i){ firstIdx = null; b.className = ""; fb.textContent = ""; }
+        else {
           if (deck[firstIdx] === deck[i]){
-            locked = true; clrP4();
-            okStages++;
-            grid.children[firstIdx].className = "hit";
-            b.className = "hit";
-            fb.className = "feedback ok"; fb.textContent = t("correct");
-            stageIdx++;
-            setTimeout(buildStage, 500);
-          } else {
-            grid.children[firstIdx].className = "wrong";
-            firstIdx = null;
-            fb.className = "feedback bad"; fb.textContent = t("pairMismatch");
-          }
+            locked = true; clrP4(); okStages++; grid.children[firstIdx].className = "hit"; b.className = "hit";
+            fb.className = "feedback ok"; fb.textContent = t("correct"); stageIdx++; setTimeout(buildStage, 500);
+          } else { grid.children[firstIdx].className = "wrong"; firstIdx = null; fb.className = "feedback bad"; fb.textContent = t("pairMismatch"); }
         }
       };
       grid.appendChild(b);
     });
-
-    left = stageSec;
-    tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
+    left = stageSec; tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
     iv = setInterval(() => {
-      left = Math.max(0, left - 0.1);
-      tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
-      if (left <= 0){
-        clrP4();
-        if (!locked){
-          locked = true;
-          fb.className = "feedback bad"; fb.textContent = t("pairTimeout");
-          stageIdx++;
-          setTimeout(buildStage, 550);
-        }
-      }
+      left = Math.max(0, left - 0.1); tmLbl.textContent = t("timeLeft", { a: left.toFixed(1) });
+      if (left <= 0){ clrP4(); if (!locked){ locked = true; fb.className = "feedback bad"; fb.textContent = t("pairTimeout"); stageIdx++; setTimeout(buildStage, 550); } }
     }, 100);
   }
-
   stopFn = clrP4; onAway = buildStage;
-  card.append(st, grid, fb, backBtn);
-  app.replaceChildren(card);
-  buildStage();
+  card.append(st, grid, fb, diagBox, backBtn); app.replaceChildren(card); buildStage();
 }
 
 let adminUnlocked = false;
@@ -2565,85 +2028,59 @@ function renderAdminPage(){
     const c = el("section", "card");
     c.append(el("h1", "", t("adminTitle")), el("p", "muted", t("adminSub")));
     const inp = document.createElement("input");
-    inp.className = "txt"; inp.type = "password"; inp.placeholder = t("adminPinPh");
+    inp.className = "txt"; inp.type = "text"; inp.autocomplete = "off"; inp.spellcheck = false; inp.placeholder = t("adminPinPh");
     const msg = el("p", "feedback");
     const btn = el("button", "primary block", t("adminEnter"));
     btn.onclick = () => {
-      if (inp.value.trim() === getAdminPin()){
-        adminUnlocked = true;
-        renderAdminPage();
-      } else {
-        msg.className = "feedback bad"; msg.textContent = t("adminWrong");
-      }
+      if (inp.value.trim() === getAdminPin()){ adminUnlocked = true; renderAdminPage(); }
+      else { msg.className = "feedback bad"; msg.textContent = t("adminWrong"); }
     };
     inp.addEventListener("keydown", e => { if (e.key === "Enter") btn.click(); });
-    c.append(inp, btn, msg);
-    app.replaceChildren(c);
-    return;
+    c.append(inp, btn, msg); app.replaceChildren(c); return;
   }
 
-  const cfg = getCfg();
-  const localStats = getJSON("fp-global-stats", { totalVisits: 1, uniqueDevices: 1 });
-  const c = el("section", "card");
+  const cfg = getCfg(), localStats = getJSON("fp-global-stats", { totalVisits: 1, uniqueDevices: 1 }), c = el("section", "card");
   c.append(el("h1", "", t("adminTitle")));
 
-  const vBox = el("div", "section");
-  vBox.append(el("h2", "", t("adminVisitsTitle")));
+  const vBox = el("div", "section"); vBox.append(el("h2", "", t("adminVisitsTitle")));
   const vg = el("div", "grid2");
   const v1 = el("div", "stat-box"); v1.append(el("span", "muted small", t("adminTotalVisits")), el("div", "num-big", fmt(localStats.totalVisits || 1)));
   const v2 = el("div", "stat-box"); v2.append(el("span", "muted small", t("adminUniqueDevices")), el("div", "num-big", fmt(localStats.uniqueDevices || 1)));
-  vg.append(v1, v2);
-  vBox.appendChild(vg);
+  vg.append(v1, v2); vBox.appendChild(vg);
   if (fbDb){
     fbDb.collection("meta").doc("analytics").get().then(snap => {
-      if (snap.exists){
-        const d = snap.data();
-        v1.querySelector(".num-big").textContent = fmt(d.totalVisits || localStats.totalVisits || 1);
-        v2.querySelector(".num-big").textContent = fmt(d.uniqueDevices || localStats.uniqueDevices || 1);
-      }
+      if (snap.exists){ const d = snap.data(); v1.querySelector(".num-big").textContent = fmt(d.totalVisits || localStats.totalVisits || 1); v2.querySelector(".num-big").textContent = fmt(d.uniqueDevices || localStats.uniqueDevices || 1); }
     }).catch(()=>{});
   }
   c.appendChild(vBox);
 
   const codeBox = el("div", "section");
   const genRow = el("div", "row");
-  const durSel = document.createElement("select");
-  durSel.style.cssText = "padding:8px 12px;border-radius:10px;background:#10141f;border:1px solid var(--line)";
-  [[30, t("codeDays30")], [60, t("codeDays60")], [90, t("codeDays90")]].forEach(([val, lbl]) => {
-    const o = document.createElement("option"); o.value = String(val); o.textContent = lbl; durSel.appendChild(o);
-  });
-  const genBtn = el("button", "primary", t("adminGen"));
-  genRow.append(durSel, genBtn);
-
+  const durSel = document.createElement("select"); durSel.style.cssText = "padding:8px 12px;border-radius:10px;background:#10141f;border:1px solid var(--line)";
+  [[30, t("codeDays30")], [60, t("codeDays60")], [90, t("codeDays90")]].forEach(([val, lbl]) => { const o = document.createElement("option"); o.value = String(val); o.textContent = lbl; durSel.appendChild(o); });
+  const genBtn = el("button", "primary", t("adminGen")); genRow.append(durSel, genBtn);
   const listEl = el("div", "row");
   function refreshCodes(){
-    listEl.innerHTML = "";
-    const codes = getCodes();
+    listEl.innerHTML = ""; const codes = getCodes();
     if (!codes.length) listEl.append(el("span", "muted small", t("adminNoCodes")));
     else codes.forEach(item => {
       const wrap = el("span", "code-pill", `${item.code} (${item.days}d)`);
-      const delBtn = el("button", "danger", t("deleteBtn"));
-      delBtn.style.cssText = "padding:2px 8px;min-height:28px;font-size:.78rem;margin-inline-start:6px";
+      const delBtn = el("button", "danger", t("deleteBtn")); delBtn.style.cssText = "padding:2px 8px;min-height:28px;font-size:.78rem;margin-inline-start:6px";
       delBtn.onclick = () => { deleteCode(item.code); refreshCodes(); };
-      wrap.appendChild(delBtn);
-      listEl.appendChild(wrap);
+      wrap.appendChild(delBtn); listEl.appendChild(wrap);
     });
   }
   genBtn.onclick = () => { genNewCode(Number(durSel.value) || 30); refreshCodes(); };
   refreshCodes();
-  const codesLbl = el("p", "muted small", t("adminCodes"));
-  codesLbl.style.marginTop = "10px";
-  codeBox.append(genRow, codesLbl, listEl);
-  c.appendChild(codeBox);
+  const codesLbl = el("p", "muted small", t("adminCodes")); codesLbl.style.marginTop = "10px";
+  codeBox.append(genRow, codesLbl, listEl); c.appendChild(codeBox);
 
-  const subBox = el("div", "section");
-  subBox.append(el("h2", "", t("adminSubCtrl")));
+  const subBox = el("div", "section"); subBox.append(el("h2", "", t("adminSubCtrl")));
   const sRow = el("div", "row");
   const bAct = el("button", "gold", t("adminAct30")); bAct.onclick = () => { activatePro30Days(); updateHeader(); alert(t("adminDone")); };
   const bEnd = el("button", "danger", t("adminCancel")); bEnd.onclick = () => { adminEndPro(); updateHeader(); alert(t("adminDone")); };
   const bRst = el("button", "", t("adminResetLim")); bRst.onclick = () => { resetDailyLimits(); alert(t("adminDone")); };
-  sRow.append(bAct, bEnd, bRst);
-  subBox.appendChild(sRow);
+  sRow.append(bAct, bEnd, bRst); subBox.appendChild(sRow);
 
   const limRow = el("div", "grid2");
   const ftInp = document.createElement("input"); ftInp.className = "txt"; ftInp.type = "number"; ftInp.min = "1"; ftInp.max = "50"; ftInp.value = cfg.freeTests;
@@ -2651,16 +2088,15 @@ function renderAdminPage(){
   limRow.append(ftInp, trInp);
 
   const tmRow = el("div", "grid3");
-  const stInp = document.createElement("input"); stInp.className = "txt"; stInp.type = "number"; stInp.step = "0.5"; stInp.min = "1.5"; stInp.max = "15"; stInp.value = cfg.stroopSec;
-  const srInp = document.createElement("input"); srInp.className = "txt"; srInp.type = "number"; srInp.step = "0.5"; stInp.min = "4"; srInp.max = "30"; srInp.value = cfg.searchSec;
-  const prInp = document.createElement("input"); prInp.className = "txt"; prInp.type = "number"; prInp.step = "1"; prInp.min = "4"; prInp.max = "30"; prInp.value = cfg.pairSec;
+  const stInp = document.createElement("input"); stInp.className = "txt"; stInp.type = "number"; stInp.step = "0.1"; stInp.min = "0.6"; stInp.max = "15"; stInp.value = cfg.stroopSec;
+  const srInp = document.createElement("input"); srInp.className = "txt"; srInp.type = "number"; srInp.step = "0.5"; srInp.min = "2"; srInp.max = "30"; srInp.value = cfg.searchSec;
+  const prInp = document.createElement("input"); prInp.className = "txt"; prInp.type = "number"; prInp.step = "1"; prInp.min = "3"; prInp.max = "30"; prInp.value = cfg.pairSec;
   tmRow.append(stInp, srInp, prInp);
 
   const iqRow = el("div", "row");
   const iqTog = el("button", "", `${t("adminToggleIq")}: ${cfg.iqEnabled ? "ON" : "OFF"}`);
   iqTog.onclick = () => { cfg.iqEnabled = !cfg.iqEnabled; saveCfg(cfg); iqTog.textContent = `${t("adminToggleIq")}: ${cfg.iqEnabled ? "ON" : "OFF"}`; };
-  const iqRst = el("button", "", t("adminResetIqPool"));
-  iqRst.onclick = () => { resetUsedIqIds(); alert(t("adminDone")); };
+  const iqRst = el("button", "", t("adminResetIqPool")); iqRst.onclick = () => { resetUsedIqIds(); alert(t("adminDone")); };
   iqRow.append(iqTog, iqRst);
 
   const evRow = el("div", "row");
@@ -2674,23 +2110,19 @@ function renderAdminPage(){
   saveParamsBtn.onclick = () => {
     cfg.freeTests = clamp(Number(ftInp.value) || 2, 1, 50);
     cfg.freeTrains = clamp(Number(trInp.value) || 3, 1, 50);
-    cfg.stroopSec = clamp(Number(stInp.value) || 2.8, 1.5, 15);
-    cfg.searchSec = clamp(Number(srInp.value) || 4.5, 4, 30);
-    cfg.pairSec = clamp(Number(prInp.value) || 10, 4, 30);
-    saveCfg(cfg);
-    alert(t("adminDone"));
+    cfg.stroopSec = clamp(Number(stInp.value) || 1.2, 0.6, 15);
+    cfg.searchSec = clamp(Number(srInp.value) || 4.5, 2, 30);
+    cfg.pairSec = clamp(Number(prInp.value) || 7, 3, 30);
+    saveCfg(cfg); alert(t("adminDone"));
   };
 
   const l1 = el("p", "muted small", t("adminLimLbl")); l1.style.marginTop = "12px";
   const l2 = el("p", "muted small", t("adminTimersLbl")); l2.style.marginTop = "12px";
   const l3 = el("p", "muted small", t("adminIqPoolInfo", { a: getUsedIqIds().length, b: IQ_BANK.length })); l3.style.marginTop = "10px";
   const l4 = el("p", "muted small", t("adminEventsCtrl")); l4.style.marginTop = "12px";
+  subBox.append(l1, limRow, l2, tmRow, l3, iqRow, l4, evRow, saveParamsBtn); c.appendChild(subBox);
 
-  subBox.append(l1, limRow, l2, tmRow, l3, iqRow, l4, evRow, saveParamsBtn);
-  c.appendChild(subBox);
-
-  const adBox = el("div", "section");
-  adBox.append(el("h2", "", t("adminAdsCtrl")));
+  const adBox = el("div", "section"); adBox.append(el("h2", "", t("adminAdsCtrl")));
   const adTog = el("button", "", `${t("adminAdToggle")}: ${cfg.adEnabled ? "ON" : "OFF"}`);
   adTog.onclick = () => { cfg.adEnabled = !cfg.adEnabled; saveCfg(cfg); adTog.textContent = `${t("adminAdToggle")}: ${cfg.adEnabled ? "ON" : "OFF"}`; };
   const adTInp = document.createElement("input"); adTInp.className = "txt"; adTInp.placeholder = t("adminAdTitlePh"); adTInp.value = cfg.adTitle || "";
@@ -2698,32 +2130,20 @@ function renderAdminPage(){
   const adUInp = document.createElement("input"); adUInp.className = "txt"; adUInp.placeholder = t("adminAdUrlPh"); adUInp.value = cfg.adUrl || "";
   const adBtnInp = document.createElement("input"); adBtnInp.className = "txt"; adBtnInp.placeholder = t("adminAdBtnPh"); adBtnInp.value = cfg.adBtn || "";
   const adSave = el("button", "primary", t("adminAdSave"));
-  adSave.onclick = () => {
-    cfg.adTitle = adTInp.value.trim();
-    cfg.adBody = adBInp.value.trim();
-    cfg.adUrl = adUInp.value.trim();
-    cfg.adBtn = adBtnInp.value.trim();
-    saveCfg(cfg);
-    alert(t("adminDone"));
-  };
+  adSave.onclick = () => { cfg.adTitle = adTInp.value.trim(); cfg.adBody = adBInp.value.trim(); cfg.adUrl = adUInp.value.trim(); cfg.adBtn = adBtnInp.value.trim(); saveCfg(cfg); alert(t("adminDone")); };
   const adNote = el("p", "muted small", t("adminAdRuleNote")); adNote.style.marginTop = "8px";
-  adBox.append(adTog, adTInp, adBInp, adUInp, adBtnInp, adSave, adNote);
-  c.appendChild(adBox);
+  adBox.append(adTog, adTInp, adBInp, adUInp, adBtnInp, adSave, adNote); c.appendChild(adBox);
 
-  const pinBox = el("div", "section");
-  pinBox.append(el("h2", "", t("adminChangePinTitle")));
-  const newPinInp = document.createElement("input"); newPinInp.className = "txt"; newPinInp.type = "password"; newPinInp.placeholder = t("adminNewPinPh");
+  const pinBox = el("div", "section"); pinBox.append(el("h2", "", t("adminChangePinTitle")));
+  const newPinInp = document.createElement("input"); newPinInp.className = "txt"; newPinInp.type = "text"; newPinInp.autocomplete = "off"; newPinInp.placeholder = t("adminNewPinPh");
   const pinMsg = el("p", "feedback");
   const pinBtn = el("button", "", t("adminSavePinBtn"));
   pinBtn.onclick = () => {
     const val = newPinInp.value.trim();
     if (val.length < 4){ pinMsg.className = "feedback bad"; pinMsg.textContent = t("adminPinShort"); return; }
-    setAdminPin(val);
-    newPinInp.value = "";
-    pinMsg.className = "feedback ok"; pinMsg.textContent = t("adminPinSaved");
+    setAdminPin(val); newPinInp.value = ""; pinMsg.className = "feedback ok"; pinMsg.textContent = t("adminPinSaved");
   };
-  pinBox.append(newPinInp, pinBtn, pinMsg);
-  c.appendChild(pinBox);
+  pinBox.append(newPinInp, pinBtn, pinMsg); c.appendChild(pinBox);
 
   app.replaceChildren(c);
 }
