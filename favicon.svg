@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Focus &amp; IQ Test Brain Icon">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1d2b53" />
+      <stop offset="65%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#050811" />
+    </radialGradient>
+    <linearGradient id="brainGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="124" fill="url(#bgGlow)" />
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="18 14" opacity="0.32" />
+  <g filter="url(#glow)" fill="none" stroke="url(#brainGrad)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="18" d="M248 134c-38-28-96-14-114 32-18 12-28 36-22 60-18 22-18 58 2 80-4 32 18 64 52 72 18 24 54 32 82 18" />
+    <path stroke-width="11" d="M248 178c-26-10-58-4-74 16" />
+    <path stroke-width="11" d="M138 232c22-4 42 8 54 26" />
+    <path stroke-width="11" d="M132 298c28 2 52 14 68 34" />
+    <path stroke-width="10" d="M248 246h-48l-28 28" />
+    <path stroke-width="18" d="M264 134c38-28 96-14 114 32 18 12 28 36 22 60 18 22 18 58-2 80 4 32-18 64-52 72-18 24-54 32-82 18" />
+    <path stroke-width="11" d="M264 178c26-10 58-4 74 16" />
+    <path stroke-width="11" d="M374 232c-22-4-42 8-54 26" />
+    <path stroke-width="11" d="M380 298c-28 2-52 14-68 34" />
+    <path stroke-width="10" d="M264 246h48l28 28" />
+    <line x1="256" y1="126" x2="256" y2="394" stroke-width="12" opacity="0.85" />
+  </g>
+  <g filter="url(#glow)">
+    <circle cx="256" cy="246" r="18" fill="#ffffff" />
+    <circle cx="256" cy="246" r="9" fill="#38bdf8" />
+    <circle cx="174" cy="194" r="11" fill="url(#sparkGrad)" />
+    <circle cx="338" cy="194" r="11" fill="url(#sparkGrad)" />
+    <circle cx="172" cy="274" r="10" fill="#38bdf8" />
+    <circle cx="340" cy="274" r="10" fill="#c084fc" />
+    <circle cx="200" cy="332" r="10" fill="#818cf8" />
+    <circle cx="312" cy="332" r="10" fill="#38bdf8" />
+  </g>
+</svg>
